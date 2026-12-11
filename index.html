@@ -2640,6 +2640,260 @@ p {
   gap: 10px;
 }
 
+/* Quick Year Switcher Pills (2026 | 2027 | +) */
+.journal-year-pills {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 3px;
+  background: #EBE4D6;
+  border: 1px solid #D5C9B5;
+  border-radius: 10px;
+}
+.journal-year-pill {
+  padding: 4px 12px;
+  border-radius: 7px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  font-variant-numeric: tabular-nums;
+  transition: all 0.14s var(--ease);
+}
+.journal-year-pill:hover {
+  color: var(--text);
+  background: rgba(255, 255, 255, 0.55);
+}
+.journal-year-pill.active {
+  background: #FFFFFF;
+  color: var(--primary);
+  box-shadow: var(--shadow-xs);
+}
+
+/* Year at a Glance — 31-Day Direct-Write Editorial Grid (Left Jan–Jun / Right Jul–Dec) */
+.glance-top-banner {
+  background: linear-gradient(90deg, #544B43 0%, #64594E 50%, #544B43 100%);
+  color: #FFFDF8;
+  padding: 10px 16px;
+  border-radius: 10px 10px 0 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.glance-banner-title {
+  font-size: 0.96rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+}
+.glance-legend-strip {
+  background: #FAF6EE;
+  border: 1px solid #E2D9C8;
+  border-top: none;
+  border-radius: 0 0 10px 10px;
+  padding: 7px 12px;
+  margin-bottom: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.glance-stamp-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 8px;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  color: var(--text-secondary);
+  background: #FFFFFF;
+  border: 1px solid #E2D8C7;
+  transition: all 0.13s ease;
+}
+.glance-stamp-btn:hover {
+  border-color: var(--gold);
+  background: #FFFBF0;
+  color: var(--text);
+  transform: translateY(-1px);
+}
+.glance-stamp-btn.active {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: #FFFFFF;
+  font-weight: 600;
+}
+
+.journal-page.glance-page {
+  padding: 16px 14px 14px;
+  gap: 10px;
+}
+.journal-page-left.glance-page {
+  padding-right: 22px;
+}
+.journal-page-right.glance-page {
+  padding-left: 22px;
+}
+
+.glance-table-scroll {
+  overflow-x: auto;
+  max-width: 100%;
+  border: 1px solid #D6CBB8;
+  border-radius: 9px;
+  background: #FFFFFF;
+}
+
+.glance-grid-table {
+  width: 100%;
+  min-width: 470px;
+  border-collapse: collapse;
+  table-layout: fixed;
+  font-size: 0.71rem;
+}
+
+.glance-grid-table th,
+.glance-grid-table td {
+  border: 1px solid #E6DEC9;
+  padding: 0;
+  vertical-align: middle;
+}
+
+.glance-month-th {
+  background: #E4DDD1;
+  color: #3B342D;
+  font-weight: 600;
+  font-size: 0.77rem;
+  padding: 6px 3px !important;
+  text-align: center;
+  border-bottom: 1.5px solid #C8BCA8 !important;
+}
+.glance-month-link {
+  color: inherit;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  width: 100%;
+}
+.glance-month-link:hover {
+  color: var(--primary);
+  text-decoration: underline;
+}
+
+.glance-sub-th {
+  background: #EFEBE2;
+  color: #6E655B;
+  font-size: 0.59rem;
+  font-weight: 500;
+  padding: 3px 2px !important;
+  text-align: center;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.glance-head-cell {
+  background: #FFFDF8;
+  padding: 1px 2px !important;
+}
+.glance-head-input {
+  width: 100%;
+  border: none;
+  background: transparent;
+  text-align: center;
+  font-size: 0.71rem;
+  padding: 3px 2px;
+  color: var(--text);
+}
+.glance-head-input.en-line {
+  font-size: 0.67rem;
+  color: var(--text-secondary);
+}
+.glance-head-input:focus {
+  outline: none;
+  background: #FFF8E6;
+}
+
+.glance-day-cell {
+  height: 24px;
+  background: #FFFFFF;
+  position: relative;
+}
+.glance-day-cell.is-weekend {
+  background: #EFEBE4;
+}
+.glance-day-cell.is-invalid {
+  background: #E8E3DA;
+  opacity: 0.65;
+}
+.glance-day-cell.is-today {
+  background: rgba(82, 109, 130, 0.12);
+}
+.glance-day-cell.has-entry {
+  box-shadow: inset 2.5px 0 0 var(--dim-color, #2B5F8C);
+}
+
+.glance-cell-inner {
+  display: flex;
+  align-items: center;
+  height: 24px;
+  width: 100%;
+  min-width: 0;
+}
+.glance-day-num {
+  width: 18px;
+  flex-shrink: 0;
+  text-align: center;
+  font-size: 0.63rem;
+  color: #8A8177;
+  font-variant-numeric: tabular-nums;
+  user-select: none;
+  border-right: 1px solid rgba(214, 203, 184, 0.45);
+  height: 100%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.glance-day-cell.is-today .glance-day-num {
+  background: var(--primary);
+  color: #FFFFFF;
+  font-weight: 700;
+}
+.glance-cell-input {
+  flex: 1;
+  min-width: 0;
+  width: 100%;
+  height: 100%;
+  border: none;
+  background: transparent;
+  padding: 0 3px;
+  font-size: 0.69rem;
+  color: var(--text);
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.glance-cell-input:focus {
+  outline: none;
+  background: #FFFDF2;
+  box-shadow: inset 0 0 0 1.5px var(--primary);
+  position: relative;
+  z-index: 3;
+}
+
+/* Custom Monthly Habit Manager Row */
+.habit-manager-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 140px auto;
+  gap: 8px;
+  align-items: center;
+  padding: 8px 10px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--dim-color, #2B5F8C);
+  border-radius: 10px;
+}
+
 /* ==========================================================================
    Responsive Breakpoints (Desktop Symmetry · Z Fold Inner · Z Fold Outer)
    ========================================================================== */
@@ -2781,6 +3035,14 @@ p {
   .quarter-month-thumb {
     width: 74px;
     height: 74px;
+  }
+  .journal-page.glance-page,
+  .journal-page-left.glance-page,
+  .journal-page-right.glance-page {
+    padding: 12px 10px;
+  }
+  .habit-manager-row {
+    grid-template-columns: 1fr;
   }
 }
 
@@ -3569,6 +3831,46 @@ function getDaysInMonth(year, month) {
   return new Date(Number(year), Number(month), 0).getDate();
 }
 
+function isWeekendDate(year, month, day) {
+  const dow = new Date(Number(year), Number(month) - 1, Number(day)).getDay();
+  return dow === 0 || dow === 6;
+}
+
+function clampJournalYearMonth(year, month) {
+  const minY = typeof JOURNAL_MIN_YEAR !== 'undefined' ? JOURNAL_MIN_YEAR : 2026;
+  const minM = typeof JOURNAL_MIN_MONTH !== 'undefined' ? JOURNAL_MIN_MONTH : 9;
+  let y = Number(year || minY);
+  let m = Number(month || minM);
+  if (y < minY) { y = minY; m = minM; }
+  if (y === minY && m < minM) { m = minM; }
+  if (m < 1) m = 1;
+  if (m > 12) m = 12;
+  return { year: y, month: m };
+}
+
+function clampJournalYearQuarter(year, quarter) {
+  const minY = typeof JOURNAL_MIN_YEAR !== 'undefined' ? JOURNAL_MIN_YEAR : 2026;
+  let y = Number(year || minY);
+  let q = quarter || 'Q3';
+  if (!['Q1', 'Q2', 'Q3', 'Q4'].includes(q)) q = 'Q3';
+  if (y < minY) { y = minY; q = 'Q3'; }
+  if (y === minY && (q === 'Q1' || q === 'Q2')) q = 'Q3';
+  return { year: y, quarter: q };
+}
+
+function inferGlanceDimension(text) {
+  const s = String(text || '');
+  if (!s) return '';
+  if (s.includes('✈️')) return 'dim_travel';
+  if (s.includes('🌟') || s.includes('💼')) return 'dim_career';
+  if (s.includes('📖')) return 'dim_growth';
+  if (s.includes('🎈') || s.includes('🎂')) return 'dim_relationships';
+  if (s.includes('✅')) return 'dim_health';
+  if (s.includes('🌙') || s.includes('🌱')) return 'dim_wellbeing';
+  if (s.includes('☕')) return 'dim_lifestyle';
+  return 'dim_career';
+}
+
 function formatDateYMD(year, month, day) {
   return `${Number(year)}-${String(Number(month)).padStart(2, '0')}-${String(Number(day)).padStart(2, '0')}`;
 }
@@ -3607,36 +3909,11 @@ function getUnifiedMonthlyHabits(state, bp, year, month) {
   const y = Number(year);
   const m = Number(month);
   const daysInMonth = getDaysInMonth(y, m);
-  const mData = (bp && bp.months && bp.months[m]) ? bp.months[m] : { habits: [], habitChecks: {} };
+  const mData = (bp && bp.months && bp.months[m]) ? bp.months[m] : { habits: [], habitChecks: {}, includeGoalHabits: true };
+  const includeGoalHabits = mData.includeGoalHabits !== false;
   const rows = [];
 
-  // 1. Active Life Blueprint habit-type goals (live two-way sync with goal.habitLogs)
-  const habitGoals = (state.goals || []).filter((g) => g.type === 'habit' && g.status !== 'archived');
-  for (const g of habitGoals) {
-    const logs = new Set(Array.isArray(g.habitLogs) ? g.habitLogs : []);
-    const checkedDays = {};
-    let count = 0;
-    for (let d = 1; d <= daysInMonth; d++) {
-      const ds = formatDateYMD(y, m, d);
-      if (logs.has(ds)) {
-        checkedDays[d] = true;
-        count++;
-      }
-    }
-    rows.push({
-      id: g.id,
-      name: g.title,
-      dimensionId: g.dimensionId,
-      source: 'goal',
-      goalId: g.id,
-      checkedDays,
-      checkedCount: count,
-      daysInMonth,
-      percent: Math.round((count / daysInMonth) * 1000) / 10,
-    });
-  }
-
-  // 2. Custom Monthly Journal micro-habits
+  // 1. Custom Monthly Journal micro-habits (user-redefinable order, name & dimension color)
   const checksMap = mData.habitChecks || {};
   for (const h of (mData.habits || [])) {
     const hChecks = checksMap[h.id] || {};
@@ -3660,6 +3937,34 @@ function getUnifiedMonthlyHabits(state, bp, year, month) {
     });
   }
 
+  // 2. Optional active Life Blueprint habit-type goals (user can toggle on/off per month)
+  if (includeGoalHabits) {
+    const habitGoals = (state.goals || []).filter((g) => g.type === 'habit' && g.status !== 'archived');
+    for (const g of habitGoals) {
+      const logs = new Set(Array.isArray(g.habitLogs) ? g.habitLogs : []);
+      const checkedDays = {};
+      let count = 0;
+      for (let d = 1; d <= daysInMonth; d++) {
+        const ds = formatDateYMD(y, m, d);
+        if (logs.has(ds)) {
+          checkedDays[d] = true;
+          count++;
+        }
+      }
+      rows.push({
+        id: g.id,
+        name: g.title,
+        dimensionId: g.dimensionId,
+        source: 'goal',
+        goalId: g.id,
+        checkedDays,
+        checkedCount: count,
+        daysInMonth,
+        percent: Math.round((count / daysInMonth) * 1000) / 10,
+      });
+    }
+  }
+
   const dailyTotals = Array.from({ length: daysInMonth }, (_, idx) => {
     const dayNum = idx + 1;
     let sum = 0;
@@ -3673,6 +3978,7 @@ function getUnifiedMonthlyHabits(state, bp, year, month) {
 
   return {
     daysInMonth,
+    includeGoalHabits,
     rows,
     dailyTotals,
     totalChecked,
@@ -3705,6 +4011,27 @@ function getEventsForMonth(state, bp, year, month) {
           kind: 'note',
         });
       }
+    }
+  }
+
+  // 1b. Direct-written Year at a Glance day entries (synced smoothly into Monthly Calendar)
+  if (mData && mData.glanceDays) {
+    for (const [dayKey, rawText] of Object.entries(mData.glanceDays)) {
+      const txt = String(rawText || '').trim();
+      if (!txt) continue;
+      const dayNum = Number(dayKey);
+      if (!dayNum || dayNum < 1 || dayNum > 31) continue;
+      const dateStr = formatDateYMD(year, month, dayNum);
+      const existing = byDate[dateStr] || [];
+      if (existing.some((e) => txt.includes(e.text) || e.text.includes(txt))) continue;
+      push(dateStr, {
+        id: `gl_${year}_${month}_${dayNum}`,
+        dateStr,
+        tag: '',
+        text: txt,
+        dimensionId: inferGlanceDimension(txt) || 'dim_lifestyle',
+        kind: 'glance',
+      });
     }
   }
 
@@ -3775,8 +4102,11 @@ function getEventsForMonth(state, bp, year, month) {
 function getAnnualHabitTotalCheckins(state, bp) {
   if (!bp) return 0;
   const year = Number(bp.year);
+  const startMonth = year === (typeof JOURNAL_MIN_YEAR !== 'undefined' ? JOURNAL_MIN_YEAR : 2026)
+    ? (typeof JOURNAL_MIN_MONTH !== 'undefined' ? JOURNAL_MIN_MONTH : 9)
+    : 1;
   let total = 0;
-  for (let m = 1; m <= 12; m++) {
+  for (let m = startMonth; m <= 12; m++) {
     const stats = getUnifiedMonthlyHabits(state, bp, year, m);
     total += stats.totalChecked;
   }
@@ -3792,36 +4122,39 @@ function getAnnualHabitTotalCheckins(state, bp) {
    ========================================================================== */
 
 const DB_NAME = 'LifeBlueprintDB';
-const DB_SCHEMA_VERSION = 4;
+const DB_SCHEMA_VERSION = 5;
 const PREFS_KEY = 'life_blueprint_prefs_v1';
 const FALLBACK_KEY = 'life_blueprint_fallback_db_v2';
 
+const JOURNAL_MIN_YEAR = 2026;
+const JOURNAL_MIN_MONTH = 9; // Monthly tracking starts from 2026/09
+
 const JOURNAL_EVENT_TAGS = [
-  { icon: '🌟', label: '里程碑 / 目標' },
-  { icon: '✈️', label: '旅遊體驗' },
+  { icon: '🌟', label: '里程碑/目標' },
+  { icon: '✈️', label: '旅遊' },
   { icon: '✅', label: '達成目標' },
-  { icon: '🎂', label: '生日紀念' },
-  { icon: '🎈', label: '活動聚會' },
-  { icon: '🌙', label: '休息充電' },
+  { icon: '🎂', label: '生日' },
+  { icon: '🎈', label: '活動' },
+  { icon: '🌙', label: '休息' },
   { icon: '🌱', label: '新開始' },
-  { icon: '💼', label: '工作會議' },
-  { icon: '📖', label: '閱讀學習' },
-  { icon: '☕', label: '生活日常' },
+  { icon: '💼', label: '會議/面試' },
+  { icon: '📖', label: '讀書/考試' },
+  { icon: '☕', label: '週末假日' },
 ];
 
 const JOURNAL_MONTH_META = [
-  { month: 1, en: 'JAN', defaultTitle: '啟程與寒冬' },
-  { month: 2, en: 'FEB', defaultTitle: '迎春與歸鄉' },
-  { month: 3, en: 'MAR', defaultTitle: '初萌與甦醒' },
-  { month: 4, en: 'APR', defaultTitle: '芳菲與微雨' },
-  { month: 5, en: 'MAY', defaultTitle: '薰風與立夏' },
-  { month: 6, en: 'JUN', defaultTitle: '盛開與向陽' },
-  { month: 7, en: 'JUL', defaultTitle: '盛夏與晴朗' },
-  { month: 8, en: 'AUG', defaultTitle: '晚夏與蟬鳴' },
-  { month: 9, en: 'SEP', defaultTitle: '澄秋與微光' },
-  { month: 10, en: 'OCT', defaultTitle: '深秋與熟成' },
-  { month: 11, en: 'NOV', defaultTitle: '霜降與初冬' },
-  { month: 12, en: 'DEC', defaultTitle: '歲暮與回望' },
+  { month: 1, en: 'JAN', fullEn: 'January', defaultTitle: '啟程與寒冬' },
+  { month: 2, en: 'FEB', fullEn: 'February', defaultTitle: '迎春與歸鄉' },
+  { month: 3, en: 'MAR', fullEn: 'March', defaultTitle: '初萌與甦醒' },
+  { month: 4, en: 'APR', fullEn: 'April', defaultTitle: '芳菲與微雨' },
+  { month: 5, en: 'MAY', fullEn: 'May', defaultTitle: '薰風與立夏' },
+  { month: 6, en: 'JUN', fullEn: 'June', defaultTitle: '盛開與向陽' },
+  { month: 7, en: 'JUL', fullEn: 'July', defaultTitle: '盛夏與晴朗' },
+  { month: 8, en: 'AUG', fullEn: 'August', defaultTitle: '晚夏與蟬鳴' },
+  { month: 9, en: 'SEP', fullEn: 'September', defaultTitle: '澄秋與微光' },
+  { month: 10, en: 'OCT', fullEn: 'October', defaultTitle: '深秋與熟成' },
+  { month: 11, en: 'NOV', fullEn: 'November', defaultTitle: '霜降與初冬' },
+  { month: 12, en: 'DEC', fullEn: 'December', defaultTitle: '歲暮與回望' },
 ];
 
 const JOURNAL_QUARTER_META = {
@@ -3964,10 +4297,10 @@ function getEmptyState() {
     goals: [],
     projects: [],
     kpis: [],
-    annualBlueprints: [createBlankAnnualBlueprint(currentYear)],
+    annualBlueprints: [createBlankAnnualBlueprint(2026), createBlankAnnualBlueprint(2027)],
     archive: [],
     recycleBin: [],
-    migrationLog: [{ version: DB_SCHEMA_VERSION, date: new Date().toISOString(), note: 'Initialized Life Blueprint v2 schema' }],
+    migrationLog: [{ version: DB_SCHEMA_VERSION, date: new Date().toISOString(), note: 'Initialized Life Blueprint v5 schema' }],
     syncConfig: {
       provider: 'none',
       enabled: false,
@@ -3978,7 +4311,7 @@ function getEmptyState() {
 
 function createBlankMonthJournal(month) {
   const m = Number(month);
-  const meta = JOURNAL_MONTH_META[m - 1] || { month: m, en: `M${m}`, defaultTitle: '' };
+  const meta = JOURNAL_MONTH_META[m - 1] || { month: m, en: `M${m}`, fullEn: `Month ${m}`, defaultTitle: '' };
   return {
     month: m,
     subtitle: meta.defaultTitle,
@@ -3989,10 +4322,12 @@ function createBlankMonthJournal(month) {
     photo: '',
     footerQuote: '這個月只看全貌，不安排到小時。',
     rightFooterQuote: '每一步微小的累積，都是時間贈予生活最踏實的溫柔。',
+    glanceDays: {}, // { [dayNum 1..31]: '✈️北海道' } — direct-writable Year at a Glance cells
+    includeGoalHabits: true, // toggleable per month so user can redefine 100% custom habits
     calendarNotes: {}, // { 'YYYY-MM-DD': [{ id, tag, text, dimensionId }] }
     highlights: [], // [{ id, date, text, dimensionId }]
     todos: [], // [{ id, text, note, done, dimensionId }]
-    habits: [], // [{ id, name, dimensionId }] (in addition to synced habit-type Life Blueprint goals)
+    habits: [], // [{ id, name, dimensionId }]
     habitChecks: {}, // { [habitId]: { [dayNumber]: true } }
     review: {
       moment1: '',
@@ -4225,6 +4560,8 @@ function ensureBlueprintJournalShape(bp) {
       ...baseM,
       ...curM,
       month: m,
+      glanceDays: curM.glanceDays && typeof curM.glanceDays === 'object' ? curM.glanceDays : {},
+      includeGoalHabits: curM.includeGoalHabits !== false,
       calendarNotes: curM.calendarNotes && typeof curM.calendarNotes === 'object' ? curM.calendarNotes : {},
       highlights: Array.isArray(curM.highlights) ? curM.highlights : [],
       todos: Array.isArray(curM.todos) ? curM.todos : [],
@@ -5249,7 +5586,7 @@ function createDemoState() {
   bpCur.reflection = '今年上半年的關鍵字是「節奏」。當不再試圖同時討好所有方向，而是清楚知道哪些事真正屬於我的人生藍圖，焦慮感大幅下降。';
 
   // Rich Analog Book Journal Demo Content (all tagged under bpCur.isDemo = true)
-  const curMonth = new Date().getMonth() + 1;
+  const curMonth = currentYear <= JOURNAL_MIN_YEAR ? Math.max(JOURNAL_MIN_MONTH, new Date().getMonth() + 1) : (new Date().getMonth() + 1);
   bpCur.myYear = {
     keyword: '靜中積勢',
     keywordSub: '以歲月涵養內在，在平靜中積蓄向前的力量',
@@ -5544,22 +5881,28 @@ function createDemoState() {
     expeditionLine: '帶著輕盈、澄澈、溫潤與篤定，繼續向理想人生穩步前行。',
   };
 
+  // Demo sample Year at a Glance entries (editable directly in Annual -> Year at a Glance)
+  bpCur.months[1].glanceDays = { 1: '🌱新年提案', 10: '🌟世界觀啟動' };
+  bpCur.months[2].glanceDays = { 14: '🎈家人團聚', 28: '✅人物設定完成' };
+  bpCur.months[4].glanceDays = { 10: '✈️北歐獨旅', 11: '✈️北歐獨旅', 12: '✈️北歐獨旅', 18: '✅獨旅10國達成' };
+  bpCur.months[5].glanceDays = { 5: '🌟小說第一章開筆' };
+  bpCur.months[7].glanceDays = { 15: '🌟初稿達25,000字', 31: '✅被動收入2萬' };
+  bpCur.months[9].glanceDays = { 6: '📖書店慢遊', 19: '🎈戶外充電日', 25: '☕愉快獨處日' };
+  bpCur.months[10].glanceDays = { 10: '🎈秋日露營', 11: '🎈秋日露營' };
+  bpCur.months[11].glanceDays = { 15: '📖原著閱讀達成' };
+  bpCur.months[12].glanceDays = { 10: '🎂生日慶祝', 28: '🌙歲末覆盤' };
+
   bpCur.isDemo = true;
 
-  const bpPrev = createBlankAnnualBlueprint(currentYear - 1);
-  bpPrev.theme = '扎根與突破 · Grounded Breakthrough';
-  bpPrev.vision = '在職涯與語言學習上跨出關鍵一階，同時為未來三年的創作與財務藍圖打底。';
-  bpPrev.topFive = [
-    { id: 't5_p1', title: '晉升資深產品策略主管', completed: true, goalId: 'goal_demo_past_promo' },
-    { id: 't5_p2', title: '通過日文檢定 JLPT N2', completed: true, goalId: 'goal_demo_past_n2' },
-    { id: 't5_p3', title: '建立每月 14,000 元穩定被動現金流', completed: true, goalId: '' },
-    { id: 't5_p4', title: '維持規律重訓與睡眠品質', completed: true, goalId: '' },
-    { id: 't5_p5', title: '啟動長篇小說靈感蒐集', completed: true, goalId: '' },
-  ];
-  bpPrev.reflection = '非常豐收的一年！完成了職涯晉升與 N2 考試兩座大山，也更確信自己想走「策略專業 × 獨立創作」的雙軌人生。';
-  bpPrev.isDemo = true;
+  // Ready-to-write 2027 Annual Blueprint (with blank writable 2027 Year at a Glance sheet!)
+  const nextYearNum = Math.max(2027, currentYear + 1);
+  const bpNext = createBlankAnnualBlueprint(nextYearNum);
+  bpNext.theme = '輕盈、澄澈、溫潤與篤定';
+  bpNext.myYear.keyword = '蘊・舒・透・定';
+  bpNext.myYear.keywordSub = '沉澱內在，從容自在迎向新的一年';
+  bpNext.isDemo = false;
 
-  base.annualBlueprints = [bpCur, bpPrev];
+  base.annualBlueprints = [bpCur, bpNext];
   return base;
 }
 
@@ -5645,7 +5988,7 @@ const StorageEngine = {
           goals,
           projects,
           kpis,
-          annualBlueprints: annualBlueprints.sort((a, b) => Number(b.year) - Number(a.year)),
+          annualBlueprints: annualBlueprints.sort((a, b) => Number(a.year) - Number(b.year)),
           archive: archive.sort((a, b) => String(b.completedDate || '').localeCompare(String(a.completedDate || ''))),
           recycleBin: recycleBin.sort((a, b) => String(b.deletedAt || '').localeCompare(String(a.deletedAt || ''))),
           migrationLog: mainMeta.migrationLog || [],
@@ -5687,17 +6030,26 @@ const StorageEngine = {
     if (!Array.isArray(s.goals)) s.goals = [];
     if (!Array.isArray(s.projects)) s.projects = [];
     if (!Array.isArray(s.kpis)) s.kpis = [];
-    if (!Array.isArray(s.annualBlueprints) || s.annualBlueprints.length === 0) {
-      s.annualBlueprints = [createBlankAnnualBlueprint(new Date().getFullYear())];
-    } else {
-      s.annualBlueprints = s.annualBlueprints.map((bp) => ensureBlueprintJournalShape(bp));
+    if (!Array.isArray(s.annualBlueprints)) {
+      s.annualBlueprints = [];
     }
+    // Remove pre-2026 journal years (no 2025 tracking needed) and ensure both 2026 and 2027 exist
+    s.annualBlueprints = s.annualBlueprints
+      .filter((bp) => bp && Number(bp.year) >= JOURNAL_MIN_YEAR)
+      .map((bp) => ensureBlueprintJournalShape(bp));
+    for (const requiredYear of [2026, 2027]) {
+      if (!s.annualBlueprints.some((bp) => Number(bp.year) === requiredYear)) {
+        s.annualBlueprints.push(createBlankAnnualBlueprint(requiredYear));
+      }
+    }
+    s.annualBlueprints.sort((a, b) => Number(a.year) - Number(b.year));
+
     if (prevVersion < DB_SCHEMA_VERSION) {
       s.migrationLog = Array.isArray(s.migrationLog) ? s.migrationLog : [];
       s.migrationLog.push({
         version: DB_SCHEMA_VERSION,
         date: new Date().toISOString(),
-        note: `Migrated data schema from v${prevVersion} to v${DB_SCHEMA_VERSION} (integrated monthly/quarterly/annual book spreads)`,
+        note: `Migrated data schema from v${prevVersion} to v${DB_SCHEMA_VERSION} (2026 & 2027 Year at a Glance direct-write tables, custom monthly habits, >=2026/09 tracking)`,
       });
       s.schemaVersion = DB_SCHEMA_VERSION;
     }
@@ -7349,34 +7701,36 @@ const ViewsMain = {
 
         <!-- Analog Journal Book Opener Strip (月視角 · 季視角 · 年視角) -->
         ${(() => {
-          const curMonth = new Date().getMonth() + 1;
-          const curQKey = `Q${Math.ceil(curMonth / 3)}`;
-          const curBp = ensureBlueprintJournalShape((state.annualBlueprints || []).find((b) => Number(b.year) === currentYear) || createBlankAnnualBlueprint(currentYear));
-          const curHabitStat = getUnifiedMonthlyHabits(state, curBp, currentYear, curMonth);
-          const qMeta = JOURNAL_QUARTER_META[curQKey];
+          const rawMonth = new Date().getMonth() + 1;
+          const clampedM = clampJournalYearMonth(currentYear, rawMonth);
+          const clampedQ = clampJournalYearQuarter(currentYear, `Q${Math.ceil(rawMonth / 3)}`);
+          const bookYear = Math.max(JOURNAL_MIN_YEAR, currentYear);
+          const curBp = ensureBlueprintJournalShape((state.annualBlueprints || []).find((b) => Number(b.year) === clampedM.year) || createBlankAnnualBlueprint(clampedM.year));
+          const curHabitStat = getUnifiedMonthlyHabits(state, curBp, clampedM.year, clampedM.month);
+          const qMeta = JOURNAL_QUARTER_META[clampedQ.quarter];
           return `
             <section class="overview-journal-strip" aria-label="手帳書頁視角快速入口">
-              <button type="button" class="journal-quick-card q-month" data-action="goto-journal-month" data-year="${currentYear}" data-month="${curMonth}">
+              <button type="button" class="journal-quick-card q-month" data-action="goto-journal-month" data-year="${clampedM.year}" data-month="${clampedM.month}">
                 <div style="min-width:0">
                   <div style="font-size:0.68rem;letter-spacing:0.08em;color:#2B5F8C;font-weight:600">MONTHLY JOURNAL · 翻開書頁</div>
-                  <div style="font-size:0.98rem;font-weight:600;color:var(--text);margin-top:2px">月視角手帳｜${currentYear} 年 ${curMonth} 月</div>
-                  <div style="font-size:0.76rem;color:var(--text-secondary);margin-top:3px">微習慣達成 <strong class="num" style="color:#2E8B57">${curHabitStat.overallRate}%</strong>（${curHabitStat.totalChecked} 次打卡）</div>
+                  <div style="font-size:0.98rem;font-weight:600;color:var(--text);margin-top:2px">月視角手帳｜${clampedM.year} 年 ${clampedM.month} 月</div>
+                  <div style="font-size:0.76rem;color:var(--text-secondary);margin-top:3px">微習慣達成 <strong class="num" style="color:#2E8B57">${curHabitStat.overallRate}%</strong>（自 2026/09 起可自訂）</div>
                 </div>
                 <span style="color:#2B5F8C;flex-shrink:0">${icon('notebook', 22)}</span>
               </button>
-              <button type="button" class="journal-quick-card q-quarter" data-action="goto-journal-quarter" data-year="${currentYear}" data-quarter="${curQKey}">
+              <button type="button" class="journal-quick-card q-quarter" data-action="goto-journal-quarter" data-year="${clampedQ.year}" data-quarter="${clampedQ.quarter}">
                 <div style="min-width:0">
                   <div style="font-size:0.68rem;letter-spacing:0.08em;color:#0E8A9E;font-weight:600">QUARTERLY JOURNAL · 季節切片</div>
-                  <div style="font-size:0.98rem;font-weight:600;color:var(--text);margin-top:2px">季視角手帳｜${curQKey} ${qMeta.season}</div>
+                  <div style="font-size:0.98rem;font-weight:600;color:var(--text);margin-top:2px">季視角手帳｜${clampedQ.year} ${clampedQ.quarter} ${qMeta.season}</div>
                   <div style="font-size:0.76rem;color:var(--text-secondary);margin-top:3px">${qMeta.range} · 故事索引與底片記憶牆</div>
                 </div>
                 <span style="color:#0E8A9E;flex-shrink:0">${icon('quarterGrid', 22)}</span>
               </button>
-              <button type="button" class="journal-quick-card q-annual" data-action="goto-annual-year" data-year="${currentYear}">
+              <button type="button" class="journal-quick-card q-annual" data-action="goto-annual-year" data-year="${bookYear}">
                 <div style="min-width:0">
-                  <div style="font-size:0.68rem;letter-spacing:0.08em;color:#C4831D;font-weight:600">ANNUAL BOOK · 年度紀念冊</div>
-                  <div style="font-size:0.98rem;font-weight:600;color:var(--text);margin-top:2px">年視角紀念冊｜${currentYear} MY YEAR</div>
-                  <div style="font-size:0.76rem;color:var(--text-secondary);margin-top:3px">${curBp.myYear?.keyword ? `代表字「${escapeHtml(curBp.myYear.keyword)}」` : `年度達成率 ${annualStats.rate}%`} · 五大章節</div>
+                  <div style="font-size:0.68rem;letter-spacing:0.08em;color:#C4831D;font-weight:600">ANNUAL BOOK · 2026 & 2027 一覽表</div>
+                  <div style="font-size:0.98rem;font-weight:600;color:var(--text);margin-top:2px">年視角紀念冊｜${bookYear} 全年一覽</div>
+                  <div style="font-size:0.76rem;color:var(--text-secondary);margin-top:3px">31日手寫一覽表 · ${curBp.myYear?.keyword ? `代表字「${escapeHtml(curBp.myYear.keyword)}」` : `達成率 ${annualStats.rate}%`}</div>
                 </div>
                 <span style="color:#C4831D;flex-shrink:0">${icon('bookOpen', 22)}</span>
               </button>
@@ -9380,7 +9734,7 @@ const ViewsJournal = {
     `;
   },
 
-  renderBookShell({ activeView, flipControlsHtml, subBarHtml = '', leftPageHtml, rightPageHtml, state }) {
+  renderBookShell({ activeView, flipControlsHtml, subBarHtml = '', bookHeaderHtml = '', pageExtraClass = '', leftPageHtml, rightPageHtml, state }) {
     return `
       <div class="journal-page-wrap">
         ${ViewsMain.renderDemoBanner(state)}
@@ -9412,13 +9766,14 @@ const ViewsJournal = {
 
         <div class="journal-book-cover">
           ${subBarHtml}
+          ${bookHeaderHtml}
           <div class="journal-spread-wrap">
             <div class="journal-bookmark-ribbon" aria-hidden="true"></div>
             <div class="journal-spread">
-              <section class="journal-page journal-page-left" aria-label="手帳左頁">
+              <section class="journal-page journal-page-left ${pageExtraClass}" aria-label="手帳左頁">
                 ${leftPageHtml}
               </section>
-              <section class="journal-page journal-page-right" aria-label="手帳右頁">
+              <section class="journal-page journal-page-right ${pageExtraClass}" aria-label="手帳右頁">
                 ${rightPageHtml}
               </section>
             </div>
@@ -9429,12 +9784,14 @@ const ViewsJournal = {
   },
 
   /* ========================================================================
-     1. MONTHLY JOURNAL SPREAD (月視角｜雙頁月度手帳)
+     1. MONTHLY JOURNAL SPREAD (月視角｜雙頁月度手帳，自 2026/09 起)
      ======================================================================== */
   renderMonthlySpread(state, ui) {
     const now = new Date();
-    const year = Number(ui.journalYear || now.getFullYear());
-    const month = Number(ui.journalMonth || (now.getMonth() + 1));
+    const clamped = clampJournalYearMonth(ui.journalYear || now.getFullYear(), ui.journalMonth || (now.getMonth() + 1));
+    const year = clamped.year;
+    const month = clamped.month;
+    const isAtMinMonth = year === JOURNAL_MIN_YEAR && month <= JOURNAL_MIN_MONTH;
     const bp = this.getBlueprint(state, year);
     const mData = bp.months[month] || createBlankMonthJournal(month);
     const mMeta = JOURNAL_MONTH_META[month - 1] || { en: `M${month}`, defaultTitle: '' };
@@ -9445,15 +9802,22 @@ const ViewsJournal = {
     const monthEvents = getEventsForMonth(state, bp, year, month);
     const habitData = getUnifiedMonthlyHabits(state, bp, year, month);
     const monthlyFocus = (state.goals || []).filter((g) => g.isMonthlyFocus && g.status !== 'archived').slice(0, 3);
-    const availableYears = Array.from(new Set([...(state.annualBlueprints || []).map((b) => Number(b.year)), year, now.getFullYear()])).sort((a, b) => b - a);
+    const availableYears = Array.from(new Set([
+      2026,
+      2027,
+      ...(state.annualBlueprints || []).map((b) => Number(b.year)).filter((y) => y >= JOURNAL_MIN_YEAR),
+      year,
+    ])).sort((a, b) => a - b);
+    const availableMonths = JOURNAL_MONTH_META.filter((mm) => year > JOURNAL_MIN_YEAR || mm.month >= JOURNAL_MIN_MONTH);
 
     const flipControlsHtml = `
-      <button type="button" class="btn btn-secondary btn-sm" data-action="journal-month-step" data-delta="-1" title="翻至上個月">${icon('arrowLeft', 14)} 上月</button>
+      <button type="button" class="btn btn-secondary btn-sm" data-action="journal-month-step" data-delta="-1"
+        ${isAtMinMonth ? 'disabled style="opacity:0.45"' : ''} title="${isAtMinMonth ? '月視角追蹤從 2026/09 開始' : '翻至上個月'}">${icon('arrowLeft', 14)} 上月</button>
       <select class="select" style="width:auto;min-height:32px;padding:4px 10px;font-size:0.82rem" data-action="journal-select-year" aria-label="選擇年份">
         ${availableYears.map((y) => `<option value="${y}" ${y === year ? 'selected' : ''}>${y} 年</option>`).join('')}
       </select>
       <select class="select" style="width:auto;min-height:32px;padding:4px 10px;font-size:0.82rem" data-action="journal-select-month" aria-label="選擇月份">
-        ${JOURNAL_MONTH_META.map((mm) => `<option value="${mm.month}" ${mm.month === month ? 'selected' : ''}>${mm.month} 月 · ${mm.en}</option>`).join('')}
+        ${availableMonths.map((mm) => `<option value="${mm.month}" ${mm.month === month ? 'selected' : ''}>${mm.month} 月 · ${mm.en}</option>`).join('')}
       </select>
       <button type="button" class="btn btn-secondary btn-sm" data-action="journal-month-step" data-delta="1" title="翻至下個月">下月 ${icon('arrowRight', 14)}</button>
       <button type="button" class="btn btn-soft btn-sm" data-action="goto-journal-quarter" data-year="${year}" data-quarter="${quarterKey}">前往 ${quarterKey} 季視角</button>
@@ -9628,8 +9992,9 @@ const ViewsJournal = {
             <div class="journal-section-title">✨ 日常微習慣打卡矩陣</div>
           </div>
           <div style="display:flex;gap:4px;flex-wrap:wrap">
-            <button type="button" class="btn btn-ghost btn-sm" data-action="copy-prev-month-habits" data-year="${year}" data-month="${month}" title="承接上個月的自訂微習慣">承接上月</button>
-            <button type="button" class="btn btn-soft btn-sm" data-action="open-month-habit-modal" data-year="${year}" data-month="${month}">${icon('plus', 13)} 新增習慣</button>
+            ${!isAtMinMonth ? `<button type="button" class="btn btn-ghost btn-sm" data-action="copy-prev-month-habits" data-year="${year}" data-month="${month}" title="承接上個月的自訂微習慣">承接上月</button>` : ''}
+            <button type="button" class="btn btn-secondary btn-sm" data-action="open-habit-manager" data-year="${year}" data-month="${month}" title="改名、改色、排序或隱藏連動項目">${icon('edit', 13)} 重新定義習慣</button>
+            <button type="button" class="btn btn-soft btn-sm" data-action="open-month-habit-modal" data-year="${year}" data-month="${month}">${icon('plus', 13)} 新增</button>
           </div>
         </div>
 
@@ -9649,14 +10014,15 @@ const ViewsJournal = {
         </div>
 
         ${habitData.rows.length === 0
-          ? `<div class="journal-dot-box" style="text-align:center;font-size:0.82rem;color:var(--text-muted)">
-              尚無微習慣項目。新增微習慣（或在人生維度建立習慣型目標）即可開啟每日方塊打卡！
+          ? `<div class="journal-dot-box" style="text-align:center;font-size:0.82rem;color:var(--text-muted);gap:8px;align-items:center">
+              <span>尚無本月習慣追蹤項目。點擊下方按鈕自由定義屬於這個月的微習慣！</span>
+              <button type="button" class="btn btn-primary btn-sm" data-action="open-habit-manager" data-year="${year}" data-month="${month}">${icon('edit', 13)} 自訂本月習慣清單</button>
             </div>`
           : `<div class="habit-matrix-wrap">
               <table class="habit-matrix-table">
                 <thead>
                   <tr>
-                    <th class="habit-name-col">習慣項目（依維度著色）</th>
+                    <th class="habit-name-col">習慣項目（點選可自訂）</th>
                     ${dayNumbers.map((d) => `<th class="num">${d}</th>`).join('')}
                     <th class="habit-prog-col">進度</th>
                   </tr>
@@ -9667,11 +10033,14 @@ const ViewsJournal = {
                     return `
                       <tr>
                         <td class="habit-name-col">
-                          <div style="display:flex;align-items:center;gap:6px;min-width:0">
+                          <div style="display:flex;align-items:center;gap:5px;min-width:0">
                             <span class="journal-dim-dot" style="--dim-color:${escapeHtml(dim.color)}" title="${escapeHtml(dim.zh)}"></span>
-                            <span style="flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:500" title="${escapeHtml(row.name)}">${escapeHtml(row.name)}</span>
+                            <button type="button" style="flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:500;text-align:left;font-size:0.72rem"
+                              data-action="${row.source === 'goal' ? 'edit-goal' : 'open-habit-manager'}"
+                              data-id="${escapeHtml(row.id)}" data-year="${year}" data-month="${month}"
+                              title="${escapeHtml(row.name)}（點擊重新定義）">${escapeHtml(row.name)}</button>
                             ${row.source === 'goal'
-                              ? `<span style="font-size:0.6rem;padding:1px 4px;border-radius:4px;background:color-mix(in srgb,${escapeHtml(dim.color)} 15%,#FFF);color:${escapeHtml(dim.color)}" title="與人生目標雙向即時連動">連動</span>`
+                              ? `<span style="font-size:0.58rem;padding:1px 4px;border-radius:4px;background:color-mix(in srgb,${escapeHtml(dim.color)} 15%,#FFF);color:${escapeHtml(dim.color)}" title="與人生目標雙向連動（可在「重新定義習慣」中隱藏）">連動</span>`
                               : `<button type="button" class="btn btn-ghost btn-icon" style="width:18px;height:18px;min-height:18px;color:var(--text-muted)"
                                   data-action="delete-month-habit" data-year="${year}" data-month="${month}" data-id="${escapeHtml(row.id)}" title="移除此習慣">${icon('close', 10)}</button>`
                             }
@@ -9856,17 +10225,25 @@ const ViewsJournal = {
   },
 
   /* ========================================================================
-     2. QUARTERLY JOURNAL SPREAD (季視角｜雙頁季度手帳)
+     2. QUARTERLY JOURNAL SPREAD (季視角｜雙頁季度手帳，自 2026 Q3 / 09月起)
      ======================================================================== */
   renderQuarterlySpread(state, ui) {
     const now = new Date();
-    const year = Number(ui.journalYear || now.getFullYear());
-    const qKey = ui.journalQuarter || `Q${Math.ceil((now.getMonth() + 1) / 3)}`;
-    const qMeta = JOURNAL_QUARTER_META[qKey] || JOURNAL_QUARTER_META.Q1;
+    const clamped = clampJournalYearQuarter(ui.journalYear || now.getFullYear(), ui.journalQuarter || `Q${Math.ceil((now.getMonth() + 1) / 3)}`);
+    const year = clamped.year;
+    const qKey = clamped.quarter;
+    const isAtMinQuarter = year === JOURNAL_MIN_YEAR && qKey === 'Q3';
+    const qMeta = JOURNAL_QUARTER_META[qKey] || JOURNAL_QUARTER_META.Q3;
     const bp = this.getBlueprint(state, year);
     const qPlan = (bp.quarters && bp.quarters[qKey]) || { focus: '', items: [] };
     const qDet = (bp.quarterDetails && bp.quarterDetails[qKey]) || createBlankQuarterDetail(qKey);
-    const availableYears = Array.from(new Set([...(state.annualBlueprints || []).map((b) => Number(b.year)), year, now.getFullYear()])).sort((a, b) => b - a);
+    const availableYears = Array.from(new Set([
+      2026,
+      2027,
+      ...(state.annualBlueprints || []).map((b) => Number(b.year)).filter((y) => y >= JOURNAL_MIN_YEAR),
+      year,
+    ])).sort((a, b) => a - b);
+    const availableQuarters = year === JOURNAL_MIN_YEAR ? ['Q3', 'Q4'] : ['Q1', 'Q2', 'Q3', 'Q4'];
     const activeDims = (state.dimensions || []).filter((d) => !d.archived);
 
     // Aggregate real Life Blueprint milestones & archive achievements falling in this quarter's 3 months
@@ -9901,16 +10278,19 @@ const ViewsJournal = {
     const lessonDim = lesson ? this.getDimension(state, lesson.dimensionId) : activeDims[0];
 
     const flipControlsHtml = `
-      <button type="button" class="btn btn-secondary btn-sm" data-action="journal-quarter-step" data-delta="-1">${icon('arrowLeft', 14)} 上一季</button>
-      <select class="select" style="width:auto;min-height:32px;padding:4px 10px;font-size:0.82rem" data-action="journal-select-year" aria-label="選擇年份">
-        ${availableYears.map((y) => `<option value="${y}" ${y === year ? 'selected' : ''}>${y} 年</option>`).join('')}
-      </select>
+      <button type="button" class="btn btn-secondary btn-sm" data-action="journal-quarter-step" data-delta="-1"
+        ${isAtMinQuarter ? 'disabled style="opacity:0.45"' : ''}>${icon('arrowLeft', 14)} 上一季</button>
+      <div class="journal-year-pills" aria-label="切換年度">
+        ${availableYears.map((y) => `
+          <button type="button" class="journal-year-pill ${y === year ? 'active' : ''}" data-action="journal-pick-year" data-year="${y}">${y}</button>
+        `).join('')}
+      </div>
       <button type="button" class="btn btn-secondary btn-sm" data-action="journal-quarter-step" data-delta="1">下一季 ${icon('arrowRight', 14)}</button>
     `;
 
     const subBarHtml = `
       <div class="journal-chapter-bar" role="tablist" aria-label="季度切換">
-        ${['Q1', 'Q2', 'Q3', 'Q4'].map((k) => {
+        ${availableQuarters.map((k) => {
           const m = JOURNAL_QUARTER_META[k];
           return `
             <button type="button" class="journal-chapter-btn ${qKey === k ? 'active' : ''}"
@@ -9955,12 +10335,13 @@ const ViewsJournal = {
             <div class="journal-section-kicker">3-Month Story Slice</div>
             <div class="journal-section-title">🎞️ 本季三個月故事索引</div>
           </div>
-          <span style="font-size:0.72rem;color:var(--text-muted)">點照片上傳底片・點按鈕翻開月手帳</span>
+          <span style="font-size:0.72rem;color:var(--text-muted)">月視角自 2026/09 起追蹤</span>
         </div>
         <div style="display:flex;flex-direction:column;gap:10px">
           ${qMeta.months.map((mNum) => {
             const md = bp.months[mNum] || createBlankMonthJournal(mNum);
             const mm = JOURNAL_MONTH_META[mNum - 1];
+            const isTrackedMonth = year > JOURNAL_MIN_YEAR || mNum >= JOURNAL_MIN_MONTH;
             const hStat = getUnifiedMonthlyHabits(state, bp, year, mNum);
             const evCount = Object.values(getEventsForMonth(state, bp, year, mNum)).reduce((a, b) => a + b.length, 0);
             return `
@@ -9979,13 +10360,15 @@ const ViewsJournal = {
                         value="${escapeHtml(md.subtitle || '')}" placeholder="月度題名"
                         data-action="journal-month-field" data-year="${year}" data-month="${mNum}" data-field="subtitle"/>
                     </div>
-                    <button type="button" class="btn btn-soft btn-sm" style="min-height:26px;padding:3px 9px;font-size:0.73rem"
-                      data-action="goto-journal-month" data-year="${year}" data-month="${mNum}">翻開月手帳 →</button>
+                    ${isTrackedMonth
+                      ? `<button type="button" class="btn btn-soft btn-sm" style="min-height:26px;padding:3px 9px;font-size:0.73rem"
+                          data-action="goto-journal-month" data-year="${year}" data-month="${mNum}">翻開月手帳 →</button>`
+                      : `<span style="font-size:0.69rem;color:var(--text-muted)">於年度一覽表記錄</span>`
+                    }
                   </div>
                   <div style="display:flex;gap:8px;font-size:0.71rem;color:var(--text-muted);flex-wrap:wrap">
-                    <span>習慣達成 <strong class="num" style="color:#2E8B57">${hStat.overallRate}%</strong></span>
-                    <span>·</span>
-                    <span>月曆紀錄 <strong class="num" style="color:#2B5F8C">${evCount} 筆</strong></span>
+                    ${isTrackedMonth ? `<span>習慣達成 <strong class="num" style="color:#2E8B57">${hStat.overallRate}%</strong></span><span>·</span>` : ''}
+                    <span>日誌紀錄 <strong class="num" style="color:#2B5F8C">${evCount} 筆</strong></span>
                   </div>
                   <input type="text" class="journal-inline-input" style="font-size:0.79rem"
                     value="${escapeHtml(md.quote || '')}" placeholder="金句：記下這個月的一句心境..."
@@ -10208,16 +10591,20 @@ const ViewsJournal = {
      3. ANNUAL JOURNAL SPREAD (年視角｜年度人生紀念冊 5 大章節雙頁翻閱)
      ======================================================================== */
   renderAnnualSpread(state, ui) {
-    const currentYear = new Date().getFullYear();
-    const availableYears = Array.from(new Set([...(state.annualBlueprints || []).map((b) => Number(b.year)), currentYear])).sort((a, b) => b - a);
-    const year = Number(ui.selectedAnnualYear || availableYears[0] || currentYear);
+    const availableYears = Array.from(new Set([
+      2026,
+      2027,
+      ...(state.annualBlueprints || []).map((b) => Number(b.year)).filter((y) => y >= JOURNAL_MIN_YEAR),
+    ])).sort((a, b) => a - b);
+    const rawYear = Number(ui.selectedAnnualYear || 2026);
+    const year = rawYear >= JOURNAL_MIN_YEAR ? rawYear : 2026;
     const bp = this.getBlueprint(state, year);
-    const chapter = ui.annualChapter || 'myyear';
+    const chapter = ui.annualChapter || 'glance';
     const ageInYear = calculateAgeForYear(state.profile.birthdate, year);
 
     const chapters = [
-      { id: 'myyear', num: '01', label: '扉頁 MY YEAR' },
-      { id: 'glance', num: '02', label: '全年一覽 12M' },
+      { id: 'glance', num: '01', label: '全年一覽表 Year at a Glance' },
+      { id: 'myyear', num: '02', label: '扉頁 MY YEAR' },
       { id: 'goals', num: '03', label: '年度目標 & 延續' },
       { id: 'wrapped', num: '04', label: '年度總結 & 對話' },
       { id: 'letter', num: '05', label: `家書 & HELLO ${year + 1}` },
@@ -10225,9 +10612,11 @@ const ViewsJournal = {
     const chIdx = Math.max(0, chapters.findIndex((c) => c.id === chapter));
 
     const flipControlsHtml = `
-      <select class="select" style="width:auto;min-height:32px;padding:4px 10px;font-size:0.82rem" data-action="select-annual-year" aria-label="切換年度">
-        ${availableYears.map((y) => `<option value="${y}" ${y === year ? 'selected' : ''}>${y} 年度紀念冊</option>`).join('')}
-      </select>
+      <div class="journal-year-pills" aria-label="快速切換年度（2026 / 2027）">
+        ${availableYears.map((y) => `
+          <button type="button" class="journal-year-pill ${y === year ? 'active' : ''}" data-action="journal-pick-annual-year" data-year="${y}">${y}</button>
+        `).join('')}
+      </div>
       <button type="button" class="btn btn-secondary btn-sm" data-action="create-annual-year">${icon('plus', 13)} 新年度</button>
       <button type="button" class="btn btn-secondary btn-sm" data-action="annual-chapter-step" data-delta="-1" ${chIdx === 0 ? 'disabled style="opacity:0.45"' : ''}>${icon('arrowLeft', 13)} 上章</button>
       <button type="button" class="btn btn-secondary btn-sm" data-action="annual-chapter-step" data-delta="1" ${chIdx === chapters.length - 1 ? 'disabled style="opacity:0.45"' : ''}>下章 ${icon('arrowRight', 13)}</button>
@@ -10245,19 +10634,29 @@ const ViewsJournal = {
     `;
 
     let pages;
+    let bookHeaderHtml = '';
+    let pageExtraClass = '';
     switch (chapter) {
-      case 'glance': pages = this._renderAnnualGlance(state, bp, year); break;
+      case 'myyear': pages = this._renderAnnualMyYear(state, bp, year, ageInYear); break;
       case 'goals': pages = this._renderAnnualGoals(state, bp, year); break;
       case 'wrapped': pages = this._renderAnnualWrapped(state, bp, year); break;
       case 'letter': pages = this._renderAnnualLetterHello(state, bp, year); break;
-      case 'myyear':
-      default: pages = this._renderAnnualMyYear(state, bp, year, ageInYear); break;
+      case 'glance':
+      default: {
+        const res = this._renderAnnualGlance(state, bp, year, ui);
+        pages = { left: res.left, right: res.right };
+        bookHeaderHtml = res.bookHeaderHtml || '';
+        pageExtraClass = res.pageExtraClass || '';
+        break;
+      }
     }
 
     return this.renderBookShell({
       activeView: 'annual',
       flipControlsHtml,
       subBarHtml,
+      bookHeaderHtml,
+      pageExtraClass,
       leftPageHtml: pages.left,
       rightPageHtml: pages.right,
       state,
@@ -10449,109 +10848,225 @@ const ViewsJournal = {
     return { left, right };
   },
 
-  /* Annual Chapter 02: YEAR AT A GLANCE & 12 MONTHS (6 Left / 6 Right) */
-  _renderAnnualGlance(state, bp, year) {
-    const renderMonthHalf = (monthNums) => monthNums.map((mNum) => {
-      const md = bp.months[mNum] || createBlankMonthJournal(mNum);
-      const mm = JOURNAL_MONTH_META[mNum - 1];
-      const mr = (bp.monthlyReviews || []).find((x) => Number(x.month) === mNum) || { month: mNum, rating: 0 };
-      const eventsMap = getEventsForMonth(state, bp, year, mNum);
-      const flatEvents = Object.entries(eventsMap)
-        .sort(([a], [b]) => a.localeCompare(b))
-        .flatMap(([dateStr, items]) => items.map((it) => ({ ...it, dayNum: Number(dateStr.slice(8, 10)) })));
-      const hStat = getUnifiedMonthlyHabits(state, bp, year, mNum);
+  /* Annual Chapter 01: YEAR AT A GLANCE — Direct-Write 31-Day Spreadsheet (Jan–Jun Left / Jul–Dec Right) */
+  _renderAnnualGlance(state, bp, year, ui = {}) {
+    const mode = ui.glanceViewMode || 'sheet'; // 'sheet' (default 31-day grid) or 'cards'
+    const activeStamp = ui.activeGlanceStamp || '';
+    const today = todayISO();
 
-      return `
-        <div class="glance-month-card">
-          <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap">
-            <div style="display:flex;align-items:center;gap:7px">
-              <strong style="color:var(--primary);font-size:0.9rem">${mm.en}｜${mNum} 月</strong>
-              <span style="font-size:0.8rem;color:var(--text-secondary)">${escapeHtml(md.subtitle || mm.defaultTitle)}</span>
-              ${md.keyword ? `<span class="badge" style="background:var(--bg-soft);color:var(--gold-deep);font-size:0.68rem">${escapeHtml(md.keyword)}</span>` : ''}
+    const bookHeaderHtml = `
+      <div class="glance-top-banner">
+        <div class="glance-banner-title">${year} YEAR AT A GLANCE ｜ 全年生活日誌・年度一覽</div>
+        <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap">
+          <div class="segmented" style="background:rgba(255,255,255,0.14);border-color:rgba(255,255,255,0.22);padding:2px">
+            <button type="button" class="segmented-btn ${mode === 'sheet' ? 'active' : ''}"
+              style="padding:3px 10px;font-size:0.74rem;${mode !== 'sheet' ? 'color:rgba(255,255,255,0.85)' : ''}"
+              data-action="set-glance-mode" data-mode="sheet">📅 31日一覽表（直接寫）</button>
+            <button type="button" class="segmented-btn ${mode === 'cards' ? 'active' : ''}"
+              style="padding:3px 10px;font-size:0.74rem;${mode !== 'cards' ? 'color:rgba(255,255,255,0.85)' : ''}"
+              data-action="set-glance-mode" data-mode="cards">🎞️ 12個月故事索引</button>
+          </div>
+        </div>
+      </div>
+      <div class="glance-legend-strip" aria-label="快捷圖示印章列">
+        ${JOURNAL_EVENT_TAGS.map((t) => `
+          <button type="button" class="glance-stamp-btn ${activeStamp === t.icon ? 'active' : ''}"
+            data-action="pick-glance-stamp" data-stamp="${escapeHtml(t.icon)}"
+            title="點選印章後再點日期格即可快速帶入「${t.icon}」">
+            <span>${t.icon}</span><span>${escapeHtml(t.label)}</span>
+          </button>
+        `).join('')}
+        ${activeStamp ? `<button type="button" class="glance-stamp-btn" style="color:var(--danger);border-color:rgba(180,114,107,0.4)" data-action="pick-glance-stamp" data-stamp="">取消印章</button>` : ''}
+      </div>
+    `;
+
+    if (mode === 'cards') {
+      const renderMonthHalf = (monthNums) => monthNums.map((mNum) => {
+        const md = bp.months[mNum] || createBlankMonthJournal(mNum);
+        const mm = JOURNAL_MONTH_META[mNum - 1];
+        const mr = (bp.monthlyReviews || []).find((x) => Number(x.month) === mNum) || { month: mNum, rating: 0 };
+        const isTrackedMonth = year > JOURNAL_MIN_YEAR || mNum >= JOURNAL_MIN_MONTH;
+        const eventsMap = getEventsForMonth(state, bp, year, mNum);
+        const flatEvents = Object.entries(eventsMap)
+          .sort(([a], [b]) => a.localeCompare(b))
+          .flatMap(([dateStr, items]) => items.map((it) => ({ ...it, dayNum: Number(dateStr.slice(8, 10)) })));
+        const hStat = getUnifiedMonthlyHabits(state, bp, year, mNum);
+
+        return `
+          <div class="glance-month-card">
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap">
+              <div style="display:flex;align-items:center;gap:7px">
+                <strong style="color:var(--primary);font-size:0.9rem">${mm.en}｜${mNum} 月</strong>
+                <span style="font-size:0.8rem;color:var(--text-secondary)">${escapeHtml(md.subtitle || mm.defaultTitle)}</span>
+                ${md.keyword ? `<span class="badge" style="background:var(--bg-soft);color:var(--gold-deep);font-size:0.68rem">${escapeHtml(md.keyword)}</span>` : ''}
+              </div>
+              <div style="display:flex;align-items:center;gap:5px">
+                ${mr.rating ? `<span class="badge num" style="background:var(--gold-soft);color:#7D6239;font-size:0.68rem">${mr.rating}/10</span>` : ''}
+                <button type="button" class="btn btn-ghost btn-sm" style="min-height:24px;padding:2px 7px;font-size:0.71rem"
+                  data-action="edit-monthly-review" data-year="${year}" data-month="${mNum}">評分</button>
+                ${isTrackedMonth ? `<button type="button" class="btn btn-soft btn-sm" style="min-height:24px;padding:2px 8px;font-size:0.71rem"
+                  data-action="goto-journal-month" data-year="${year}" data-month="${mNum}">翻開月手帳 →</button>` : ''}
+              </div>
             </div>
-            <div style="display:flex;align-items:center;gap:5px">
-              ${mr.rating ? `<span class="badge num" style="background:var(--gold-soft);color:#7D6239;font-size:0.68rem">${mr.rating}/10</span>` : ''}
-              <button type="button" class="btn btn-ghost btn-sm" style="min-height:24px;padding:2px 7px;font-size:0.71rem"
-                data-action="edit-monthly-review" data-year="${year}" data-month="${mNum}">評分</button>
-              <button type="button" class="btn btn-soft btn-sm" style="min-height:24px;padding:2px 8px;font-size:0.71rem"
-                data-action="goto-journal-month" data-year="${year}" data-month="${mNum}">翻開月手帳 →</button>
+            ${md.quote ? `<div style="font-size:0.77rem;color:var(--text-secondary);font-style:italic">「${escapeHtml(md.quote)}」</div>` : ''}
+            <div style="display:flex;flex-wrap:wrap;gap:4px">
+              ${flatEvents.slice(0, 4).map((ev) => {
+                const dim = this.getDimension(state, ev.dimensionId);
+                return `
+                  <span class="cal-event-pill" style="--dim-color:${escapeHtml(dim.color)};max-width:165px;font-size:0.68rem;padding:2px 6px">
+                    <strong class="num">${ev.dayNum}日</strong> ${escapeHtml(ev.tag)} ${escapeHtml(ev.text)}
+                  </span>
+                `;
+              }).join('')}
+              ${flatEvents.length === 0 ? `<span style="font-size:0.74rem;color:var(--text-muted)">${escapeHtml(md.eventsSummary || '尚無紀錄')}</span>` : ''}
+            </div>
+            <div style="display:flex;justify-content:space-between;align-items:center;font-size:0.7rem;color:var(--text-muted);padding-top:3px;border-top:1px dashed #EFE8DB">
+              <span>${escapeHtml(md.moodKeywords || '—')}</span>
+              <span class="num">${isTrackedMonth ? `微習慣 ${hStat.overallRate}% · ` : ''}${flatEvents.length} 筆日誌</span>
             </div>
           </div>
+        `;
+      }).join('');
 
-          ${md.quote ? `<div style="font-size:0.77rem;color:var(--text-secondary);font-style:italic">「${escapeHtml(md.quote)}」</div>` : ''}
+      return {
+        bookHeaderHtml,
+        pageExtraClass: '',
+        left: `
+          <div class="journal-page-folio"><span>${year} · 12 MONTHS STORY INDEX</span><span>上半年｜JAN – JUN</span></div>
+          <div style="display:flex;flex-direction:column;gap:9px">${renderMonthHalf([1, 2, 3, 4, 5, 6])}</div>
+          <div class="journal-page-footer"><span>「十二個月份，像是十二個章節，在翻頁之間，生活悄悄豐滿。」</span><span class="journal-page-num">— 01 —</span></div>
+        `,
+        right: `
+          <div class="journal-page-folio"><span>${year} · 12 MONTHS STORY INDEX</span><span>下半年｜JUL – DEC</span></div>
+          <div style="display:flex;flex-direction:column;gap:9px">${renderMonthHalf([7, 8, 9, 10, 11, 12])}</div>
+          <div class="journal-section" style="margin-top:4px">
+            <div class="journal-section-head"><div class="journal-section-title" style="font-size:0.86rem">✍️ ${year} 年度心得與反思</div></div>
+            <textarea class="journal-inline-textarea" rows="3" placeholder="寫下這一年的深刻體悟與感謝..."
+              data-action="update-annual-field" data-year="${year}" data-field="reflection">${escapeHtml(bp.reflection || '')}</textarea>
+          </div>
+          <div class="journal-page-footer"><span>「每一天的認真記錄，都是對生活的溫柔致敬。」</span><span class="journal-page-num">— 02 —</span></div>
+        `,
+      };
+    }
 
-          <div style="display:flex;flex-wrap:wrap;gap:4px">
-            ${flatEvents.slice(0, 4).map((ev) => {
-              const dim = this.getDimension(state, ev.dimensionId);
+    // DEFAULT MODE: Interactive 31-Day Direct-Write Spreadsheet (6 Months Left / 6 Months Right)
+    const renderHalfSheet = (monthNums) => {
+      const monthInfo = monthNums.map((mNum) => {
+        const md = bp.months[mNum] || createBlankMonthJournal(mNum);
+        const mm = JOURNAL_MONTH_META[mNum - 1];
+        const daysInMonth = getDaysInMonth(year, mNum);
+        const isTrackedMonth = year > JOURNAL_MIN_YEAR || mNum >= JOURNAL_MIN_MONTH;
+        return { mNum, md, mm, daysInMonth, isTrackedMonth };
+      });
+
+      const dayRows = Array.from({ length: 31 }, (_, idx) => {
+        const dayNum = idx + 1;
+        return `
+          <tr>
+            ${monthInfo.map(({ mNum, md, daysInMonth }) => {
+              if (dayNum > daysInMonth) {
+                return `<td class="glance-day-cell is-invalid"><div class="glance-cell-inner"></div></td>`;
+              }
+              const dateStr = formatDateYMD(year, mNum, dayNum);
+              const isWk = isWeekendDate(year, mNum, dayNum);
+              const isToday = dateStr === today;
+              // Direct glanceDays entry takes priority; falls back gently to first monthly calendarNote if present
+              const rawGlance = md.glanceDays && md.glanceDays[dayNum] !== undefined ? md.glanceDays[dayNum] : '';
+              const fallbackNote = !rawGlance && md.calendarNotes && md.calendarNotes[dateStr] && md.calendarNotes[dateStr][0]
+                ? `${md.calendarNotes[dateStr][0].tag || ''}${md.calendarNotes[dateStr][0].text || ''}`
+                : '';
+              const cellVal = rawGlance || fallbackNote;
+              const dimId = cellVal ? inferGlanceDimension(cellVal) : '';
+              const dim = dimId ? this.getDimension(state, dimId) : null;
               return `
-                <span class="cal-event-pill" style="--dim-color:${escapeHtml(dim.color)};max-width:165px;font-size:0.68rem;padding:2px 6px">
-                  <strong class="num">${ev.dayNum}日</strong> ${escapeHtml(ev.tag)} ${escapeHtml(ev.text)}
-                </span>
+                <td class="glance-day-cell ${isWk ? 'is-weekend' : ''} ${isToday ? 'is-today' : ''} ${cellVal ? 'has-entry' : ''}"
+                  ${dim ? `style="--dim-color:${escapeHtml(dim.color)}"` : ''}>
+                  <div class="glance-cell-inner">
+                    <span class="glance-day-num">${dayNum}</span>
+                    <input type="text" class="glance-cell-input"
+                      value="${escapeHtml(cellVal)}"
+                      aria-label="${year}年${mNum}月${dayNum}日"
+                      title="${year}/${mNum}/${dayNum}${cellVal ? `：${escapeHtml(cellVal)}` : '（點擊直接輸入）'}"
+                      data-action="update-glance-cell"
+                      data-year="${year}" data-month="${mNum}" data-day="${dayNum}"/>
+                  </div>
+                </td>
               `;
             }).join('')}
-            ${flatEvents.length === 0 && md.eventsSummary
-              ? `<span style="font-size:0.75rem;color:var(--text-muted)">${escapeHtml(md.eventsSummary)}</span>`
-              : ''
-            }
-            ${flatEvents.length === 0 && !md.eventsSummary
-              ? `<span style="font-size:0.74rem;color:var(--text-muted)">尚無紀錄 — 點擊右側翻開 ${mNum} 月手帳開始記錄</span>`
-              : ''
-            }
-          </div>
+          </tr>
+        `;
+      }).join('');
 
-          <div style="display:flex;justify-content:space-between;align-items:center;font-size:0.7rem;color:var(--text-muted);padding-top:3px;border-top:1px dashed #EFE8DB">
-            <span>${escapeHtml(md.moodKeywords || '—')}</span>
-            <span class="num">微習慣 ${hStat.overallRate}% · ${flatEvents.length} 筆日誌</span>
-          </div>
+      return `
+        <div class="glance-table-scroll">
+          <table class="glance-grid-table">
+            <thead>
+              <tr>
+                ${monthInfo.map(({ mNum, mm, isTrackedMonth }) => `
+                  <th class="glance-month-th">
+                    ${isTrackedMonth
+                      ? `<button type="button" class="glance-month-link" data-action="goto-journal-month" data-year="${year}" data-month="${mNum}" title="點擊翻開 ${year} 年 ${mNum} 月手帳">${mm.fullEn}</button>`
+                      : `<span>${mm.fullEn}</span>`
+                    }
+                  </th>
+                `).join('')}
+              </tr>
+              <tr>
+                ${monthInfo.map(() => `<th class="glance-sub-th">當月主要事項/目標/語錄</th>`).join('')}
+              </tr>
+              <tr>
+                ${monthInfo.map(({ mNum, md }) => `
+                  <td class="glance-head-cell">
+                    <input type="text" class="glance-head-input" value="${escapeHtml(md.subtitle || '')}"
+                      placeholder="月主題..." aria-label="${year}年${mNum}月主題"
+                      data-action="journal-month-field" data-year="${year}" data-month="${mNum}" data-field="subtitle"/>
+                  </td>
+                `).join('')}
+              </tr>
+              <tr>
+                ${monthInfo.map(({ mNum, md }) => `
+                  <td class="glance-head-cell">
+                    <input type="text" class="glance-head-input en-line" value="${escapeHtml(md.keyword || '')}"
+                      placeholder="Keyword..." aria-label="${year}年${mNum}月關鍵字"
+                      data-action="journal-month-field" data-year="${year}" data-month="${mNum}" data-field="keyword"/>
+                  </td>
+                `).join('')}
+              </tr>
+            </thead>
+            <tbody>
+              ${dayRows}
+            </tbody>
+          </table>
         </div>
       `;
-    }).join('');
+    };
 
-    const left = `
-      <div class="journal-page-folio">
-        <span>${year} YEAR AT A GLANCE · 12 MONTHS</span>
-        <span>上半年｜JAN – JUN</span>
-      </div>
-      <div class="journal-page-hero">
-        <div class="journal-page-title"><span>${year} 全年一覽｜上半年（1–6 月）</span></div>
-        <div class="journal-page-subtitle">🌟 里程碑  ✈️ 旅遊  ✅ 達成  🎂 生日  🎈 聚會  🌙 休息  📖 閱讀 — 點任一月份直達月視角手帳</div>
-      </div>
-      <div style="display:flex;flex-direction:column;gap:9px">
-        ${renderMonthHalf([1, 2, 3, 4, 5, 6])}
-      </div>
-      <div class="journal-page-footer">
-        <span>「十二個月份，像是十二個章節，在翻頁之間，生活悄悄豐滿。」</span>
-        <span class="journal-page-num">— 03 —</span>
-      </div>
-    `;
-
-    const right = `
-      <div class="journal-page-folio">
-        <span>${year} YEAR AT A GLANCE · 12 MONTHS</span>
-        <span>下半年｜JUL – DEC</span>
-      </div>
-      <div class="journal-page-hero">
-        <div class="journal-page-title"><span>${year} 全年一覽｜下半年（7–12 月）</span></div>
-        <div class="journal-page-subtitle">整合每個月的日誌事件、習慣達成率、月度金句與個人滿意度評分</div>
-      </div>
-      <div style="display:flex;flex-direction:column;gap:9px">
-        ${renderMonthHalf([7, 8, 9, 10, 11, 12])}
-      </div>
-      <div class="journal-section" style="margin-top:4px">
-        <div class="journal-section-head">
-          <div class="journal-section-title" style="font-size:0.86rem">✍️ ${year} 年度心得與反思</div>
+    return {
+      bookHeaderHtml,
+      pageExtraClass: 'glance-page',
+      left: `
+        <div class="journal-page-folio">
+          <span>${year} YEAR AT A GLANCE · JAN – JUN</span>
+          <span>上半年｜點任一格直接書寫</span>
         </div>
-        <textarea class="journal-inline-textarea" rows="3"
-          placeholder="寫下這一年的深刻體悟、感謝的人事物，以及想帶往明年的智慧..."
-          data-action="update-annual-field" data-year="${year}" data-field="reflection">${escapeHtml(bp.reflection || '')}</textarea>
-      </div>
-      <div class="journal-page-footer">
-        <span>「每一天的認真記錄，都是對生活的溫柔致敬。」</span>
-        <span class="journal-page-num">— 04 —</span>
-      </div>
-    `;
-
-    return { left, right };
+        ${renderHalfSheet([1, 2, 3, 4, 5, 6])}
+        <div class="journal-page-footer">
+          <span>底色標示週六與週日・輸入後自動儲存並跨裝置即時同步</span>
+          <span class="journal-page-num">— 01 —</span>
+        </div>
+      `,
+      right: `
+        <div class="journal-page-folio">
+          <span>${year} YEAR AT A GLANCE · JUL – DEC</span>
+          <span>下半年｜點月份標題可開月手帳</span>
+        </div>
+        ${renderHalfSheet([7, 8, 9, 10, 11, 12])}
+        <div class="journal-page-footer">
+          <span>每一天的認真記錄，都是對生活的溫柔致敬。</span>
+          <span class="journal-page-num">— 02 —</span>
+        </div>
+      `,
+    };
   },
 
   /* Annual Chapter 03: GOALS 2026 & Carry-Over Tracking (4 Dimensions Left / 4 Right) */
@@ -12284,7 +12799,7 @@ const Modals = {
   renderMonthHabitModal(year, month, state) {
     const activeDims = (state.dimensions || []).filter((d) => !d.archived);
     const body = `
-      <p style="font-size:0.82rem;color:var(--text-secondary)">新增本月想追蹤的微習慣（人生維度中的「習慣型目標」已自動雙向連動，無需重複建立）。</p>
+      <p style="font-size:0.82rem;color:var(--text-secondary)">新增本月想追蹤的自訂微習慣，並選擇所屬人生維度色彩。</p>
       <form id="month-habit-form" data-year="${year}" data-month="${month}">
         <div class="form-grid">
           <div class="form-field full">
@@ -12305,6 +12820,72 @@ const Modals = {
       <button type="submit" form="month-habit-form" class="btn btn-primary">${icon('check', 14)} 加入習慣矩陣</button>
     `;
     return this.wrap(`新增 ${year} 年 ${month} 月微習慣`, '', body, footer, 'narrow');
+  },
+
+  renderMonthHabitManagerModal(year, month, state) {
+    const bp = ensureBlueprintJournalShape((state.annualBlueprints || []).find((b) => Number(b.year) === Number(year)) || createBlankAnnualBlueprint(year));
+    const mData = bp.months[Number(month)] || createBlankMonthJournal(month);
+    const activeDims = (state.dimensions || []).filter((d) => !d.archived);
+    const customHabits = mData.habits || [];
+    const includeGoalHabits = mData.includeGoalHabits !== false;
+    const goalHabitsCount = (state.goals || []).filter((g) => g.type === 'habit' && g.status !== 'archived').length;
+
+    const body = `
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;padding:11px 13px;background:var(--bg);border:1px solid var(--border);border-radius:11px;flex-wrap:wrap">
+        <label style="display:inline-flex;align-items:center;gap:8px;font-size:0.84rem;cursor:pointer">
+          <input type="checkbox" ${includeGoalHabits ? 'checked' : ''}
+            data-action="toggle-month-include-goal-habits" data-year="${year}" data-month="${month}"/>
+          <span>同時顯示人生維度裡的「習慣型目標」（目前 ${goalHabitsCount} 項雙向連動）</span>
+        </label>
+        <span style="font-size:0.74rem;color:var(--text-muted)">取消勾選即可只顯示下方完全自訂的本月習慣</span>
+      </div>
+
+      <div style="display:flex;flex-direction:column;gap:8px">
+        <div style="font-size:0.83rem;font-weight:600;color:var(--text-secondary)">本月自訂微習慣清單（共 ${customHabits.length} 項，可直接改名、換維度色、調整順序）</div>
+        ${customHabits.length === 0
+          ? `<div style="font-size:0.81rem;color:var(--text-muted);padding:12px;background:var(--bg);border-radius:9px;text-align:center">目前尚未建立本月自訂習慣，請直接在下方新增。</div>`
+          : `<div style="display:flex;flex-direction:column;gap:7px;max-height:42vh;overflow-y:auto">
+              ${customHabits.map((h, idx) => {
+                const dim = activeDims.find((d) => d.id === h.dimensionId) || activeDims[0];
+                return `
+                  <div class="habit-manager-row" style="--dim-color:${escapeHtml(dim?.color || '#2B5F8C')}">
+                    <input type="text" class="input" style="min-height:34px;padding:5px 9px;font-size:0.85rem"
+                      value="${escapeHtml(h.name || '')}" placeholder="輸入習慣名稱..."
+                      data-action="update-month-habit-field" data-year="${year}" data-month="${month}" data-id="${escapeHtml(h.id)}" data-field="name"/>
+                    <select class="select" style="min-height:34px;padding:4px 8px;font-size:0.8rem"
+                      data-action="update-month-habit-field" data-year="${year}" data-month="${month}" data-id="${escapeHtml(h.id)}" data-field="dimensionId">
+                      ${activeDims.map((d) => `<option value="${escapeHtml(d.id)}" ${d.id === h.dimensionId ? 'selected' : ''}>${escapeHtml(d.zh)}</option>`).join('')}
+                    </select>
+                    <div style="display:flex;align-items:center;gap:3px;justify-content:flex-end">
+                      <button type="button" class="btn btn-ghost btn-icon" style="width:28px;height:28px;min-height:28px;${idx === 0 ? 'opacity:0.35' : ''}" ${idx === 0 ? 'disabled' : ''}
+                        data-action="move-month-habit" data-year="${year}" data-month="${month}" data-id="${escapeHtml(h.id)}" data-dir="-1" title="上移">${icon('chevronUp', 14)}</button>
+                      <button type="button" class="btn btn-ghost btn-icon" style="width:28px;height:28px;min-height:28px;${idx === customHabits.length - 1 ? 'opacity:0.35' : ''}" ${idx === customHabits.length - 1 ? 'disabled' : ''}
+                        data-action="move-month-habit" data-year="${year}" data-month="${month}" data-id="${escapeHtml(h.id)}" data-dir="1" title="下移">${icon('chevronDown', 14)}</button>
+                      <button type="button" class="btn btn-ghost btn-icon" style="width:28px;height:28px;min-height:28px;color:var(--danger)"
+                        data-action="delete-month-habit" data-year="${year}" data-month="${month}" data-id="${escapeHtml(h.id)}" title="刪除習慣">${icon('trash', 14)}</button>
+                    </div>
+                  </div>
+                `;
+              }).join('')}
+            </div>`
+        }
+      </div>
+
+      <form id="month-habit-manager-add-form" data-year="${year}" data-month="${month}" style="border-top:1px solid var(--border);padding-top:14px">
+        <div style="font-size:0.82rem;font-weight:600;margin-bottom:8px">快速新增一項習慣</div>
+        <div class="habit-manager-row" style="--dim-color:var(--primary);border-left-color:var(--primary)">
+          <input type="text" class="input" name="name" required style="min-height:36px;padding:6px 10px;font-size:0.85rem" placeholder="例如：每日鋼琴15分鐘、閱讀沉浸、充足睡眠8小時..."/>
+          <select class="select" name="dimensionId" style="min-height:36px;padding:4px 8px;font-size:0.8rem">
+            ${activeDims.map((d) => `<option value="${escapeHtml(d.id)}">${escapeHtml(d.zh)}</option>`).join('')}
+          </select>
+          <button type="submit" class="btn btn-primary btn-sm" style="min-height:36px">${icon('plus', 14)} 加入</button>
+        </div>
+      </form>
+    `;
+    const footer = `
+      <button type="button" class="btn btn-primary" data-action="close-modal">${icon('check', 14)} 完成設定</button>
+    `;
+    return this.wrap(`重新定義 ${year} 年 ${month} 月習慣追蹤`, '自由改名、變更八大維度顏色、排序、新增或隱藏系統連動項目，全部即時儲存同步', body, footer, 'wide');
   },
 
   renderMonthCultureModal(year, month) {
@@ -12443,17 +13024,20 @@ const App = {
     blFilterDim: 'all',
     blFilterPriority: 'all',
     blShowCompleted: false,
-    selectedAnnualYear: new Date().getFullYear(),
-    journalYear: new Date().getFullYear(),
-    journalMonth: new Date().getMonth() + 1,
-    journalQuarter: `Q${Math.ceil((new Date().getMonth() + 1) / 3)}`,
-    annualChapter: 'myyear',
+    selectedAnnualYear: Math.max(2026, new Date().getFullYear()),
+    journalYear: Math.max(2026, new Date().getFullYear()),
+    journalMonth: new Date().getFullYear() <= 2026 ? Math.max(9, new Date().getMonth() + 1) : (new Date().getMonth() + 1),
+    journalQuarter: new Date().getFullYear() <= 2026 ? (`Q${Math.max(3, Math.ceil((new Date().getMonth() + 1) / 3))}`) : (`Q${Math.ceil((new Date().getMonth() + 1) / 3)}`),
+    annualChapter: 'glance',
+    glanceViewMode: 'sheet',
+    activeGlanceStamp: '',
     archFilterYear: 'all',
     archFilterDim: 'all',
     archOnlyFirsts: false,
     mobileMoreOpen: false,
   },
   pendingPhotoTarget: null,
+  glanceSaveTimer: null,
   modal: null, // { type, payload }
   pendingConfirm: null,
   csvWizard: { headers: [], rows: [], mapping: [], dupStrategy: 'skip' },
@@ -12467,6 +13051,14 @@ const App = {
     }
     if (this.prefs.radarMode) this.ui.radarMode = this.prefs.radarMode;
     if (this.prefs.timelinePerspective) this.ui.timelinePerspective = this.prefs.timelinePerspective;
+
+    // Normalize initial journal view dates to >= 2026/09 and >= 2026 Q3
+    const initM = clampJournalYearMonth(this.ui.journalYear, this.ui.journalMonth);
+    const initQ = clampJournalYearQuarter(this.ui.journalYear, this.ui.journalQuarter);
+    this.ui.journalYear = initM.year;
+    this.ui.journalMonth = initM.month;
+    this.ui.journalQuarter = initQ.quarter;
+    this.ui.selectedAnnualYear = Math.max(JOURNAL_MIN_YEAR, this.ui.selectedAnnualYear || 2026);
 
     this.state = await StorageEngine.loadState();
 
@@ -12829,6 +13421,9 @@ const App = {
       case 'month-habit':
         html = Modals.renderMonthHabitModal(payload.year, payload.month, this.state);
         break;
+      case 'month-habit-manager':
+        html = Modals.renderMonthHabitManagerModal(payload.year, payload.month, this.state);
+        break;
       case 'month-culture':
         html = Modals.renderMonthCultureModal(payload.year, payload.month);
         break;
@@ -13103,17 +13698,62 @@ const App = {
   },
 
   ensureAnnualBlueprint(year, { markEdited = false } = {}) {
-    const y = Number(year);
+    const y = Math.max(JOURNAL_MIN_YEAR, Number(year || JOURNAL_MIN_YEAR));
     let bp = this.state.annualBlueprints.find((b) => Number(b.year) === y);
     if (!bp) {
       bp = createBlankAnnualBlueprint(y);
-      this.state.annualBlueprints.unshift(bp);
-      this.state.annualBlueprints.sort((a, b) => Number(b.year) - Number(a.year));
+      this.state.annualBlueprints.push(bp);
+      this.state.annualBlueprints.sort((a, b) => Number(a.year) - Number(b.year));
     } else {
       ensureBlueprintJournalShape(bp);
     }
     if (markEdited) bp.isDemo = false;
     return bp;
+  },
+
+  saveGlanceCellInput(el, { immediate = false } = {}) {
+    const y = Number(el.dataset.year);
+    const m = Number(el.dataset.month);
+    const d = Number(el.dataset.day);
+    if (!y || !m || !d) return;
+    const bp = this.ensureAnnualBlueprint(y, { markEdited: true });
+    bp.months[m].glanceDays = bp.months[m].glanceDays || {};
+    const raw = String(el.value || '');
+    const trimmed = raw.trim();
+    if (trimmed) {
+      bp.months[m].glanceDays[d] = raw;
+    } else {
+      delete bp.months[m].glanceDays[d];
+    }
+
+    // Update parent cell visual tint live without re-rendering (keeps focus & Tab flow seamless)
+    const td = el.closest('.glance-day-cell');
+    if (td) {
+      if (trimmed) {
+        const dimId = inferGlanceDimension(trimmed);
+        const dim = (this.state.dimensions || []).find((x) => x.id === dimId);
+        td.classList.add('has-entry');
+        if (dim?.color) td.style.setProperty('--dim-color', dim.color);
+        el.title = `${y}/${m}/${d}：${trimmed}`;
+      } else {
+        td.classList.remove('has-entry');
+        td.style.removeProperty('--dim-color');
+        el.title = `${y}/${m}/${d}（點擊直接輸入）`;
+      }
+    }
+
+    if (this.glanceSaveTimer) {
+      clearTimeout(this.glanceSaveTimer);
+      this.glanceSaveTimer = null;
+    }
+    if (immediate) {
+      this.persist();
+    } else {
+      this.glanceSaveTimer = setTimeout(() => {
+        this.glanceSaveTimer = null;
+        this.persist();
+      }, 380);
+    }
   },
 
   bindGlobalEvents() {
@@ -13197,6 +13837,18 @@ const App = {
       this.dragData = null;
     });
 
+    // Emoji quick-stamp auto-insert on focusing a Year at a Glance cell
+    document.addEventListener('focusin', (e) => {
+      const el = e.target.closest('.glance-cell-input');
+      if (!el || !this.ui.activeGlanceStamp) return;
+      const stamp = this.ui.activeGlanceStamp;
+      if (!String(el.value || '').startsWith(stamp)) {
+        el.value = `${stamp}${el.value || ''}`;
+        try { el.setSelectionRange(el.value.length, el.value.length); } catch (_) {}
+        this.saveGlanceCellInput(el, { immediate: true });
+      }
+    });
+
     // Click Event Delegation
     document.addEventListener('click', (e) => {
       const el = e.target.closest('[data-action]');
@@ -13219,7 +13871,9 @@ const App = {
       const el = e.target.closest('[data-action]');
       if (!el) return;
       const action = el.dataset.action;
-      if (['dim-filter-search', 'tl-filter-year', 'tl-filter-age'].includes(action)) {
+      if (action === 'update-glance-cell') {
+        this.saveGlanceCellInput(el, { immediate: false });
+      } else if (['dim-filter-search', 'tl-filter-year', 'tl-filter-age'].includes(action)) {
         this.handleChangeAction(action, el);
       } else if (action === 'update-dim-satisfaction') {
         const d = this.state.dimensions.find((x) => x.id === el.dataset.id);
@@ -13642,82 +14296,123 @@ const App = {
       }
 
       // Annual, Quarterly & Monthly Analog Book Journal Spreads
-      case 'goto-annual-year':
+      case 'goto-annual-year': {
+        const y = Math.max(JOURNAL_MIN_YEAR, Number(el.dataset.year || 2026));
+        this.ensureAnnualBlueprint(y);
         this.ui.page = 'annual';
-        this.ui.selectedAnnualYear = Number(el.dataset.year);
-        this.ui.journalYear = Number(el.dataset.year);
+        this.ui.selectedAnnualYear = y;
+        this.ui.journalYear = y;
         if (el.dataset.chapter) this.ui.annualChapter = el.dataset.chapter;
         StorageEngine.savePrefs({ lastPage: 'annual' });
         this.render();
         window.scrollTo({ top: 0, behavior: 'smooth' });
         break;
+      }
       case 'goto-or-create-next-year': {
-        const y = Number(el.dataset.year);
+        const y = Math.max(JOURNAL_MIN_YEAR, Number(el.dataset.year || 2027));
         this.ensureAnnualBlueprint(y);
         this.ui.page = 'annual';
         this.ui.selectedAnnualYear = y;
         this.ui.journalYear = y;
-        this.ui.annualChapter = 'myyear';
-        this.persist(`已開啟 ${y} 年度紀念冊`);
+        this.ui.annualChapter = 'glance';
+        this.persist(`已開啟 ${y} 年度紀念冊與全年一覽表`);
         this.render();
         window.scrollTo({ top: 0, behavior: 'smooth' });
         break;
       }
-      case 'goto-journal-month':
+      case 'journal-pick-annual-year': {
+        const y = Math.max(JOURNAL_MIN_YEAR, Number(el.dataset.year || 2026));
+        this.ensureAnnualBlueprint(y);
+        this.ui.selectedAnnualYear = y;
+        this.ui.journalYear = y;
+        this.render();
+        break;
+      }
+      case 'journal-pick-year': {
+        const y = Math.max(JOURNAL_MIN_YEAR, Number(el.dataset.year || 2026));
+        const clampedM = clampJournalYearMonth(y, this.ui.journalMonth || 9);
+        const clampedQ = clampJournalYearQuarter(y, this.ui.journalQuarter || 'Q3');
+        this.ui.journalYear = y;
+        this.ui.journalMonth = clampedM.month;
+        this.ui.journalQuarter = clampedQ.quarter;
+        this.ui.selectedAnnualYear = y;
+        this.render();
+        break;
+      }
+      case 'set-glance-mode':
+        this.ui.glanceViewMode = el.dataset.mode === 'cards' ? 'cards' : 'sheet';
+        this.render();
+        break;
+      case 'pick-glance-stamp': {
+        const st = el.dataset.stamp || '';
+        this.ui.activeGlanceStamp = this.ui.activeGlanceStamp === st ? '' : st;
+        this.render();
+        break;
+      }
+      case 'goto-journal-month': {
+        const clamped = clampJournalYearMonth(Number(el.dataset.year), Number(el.dataset.month));
         this.ui.page = 'monthly';
-        this.ui.journalYear = Number(el.dataset.year);
-        this.ui.journalMonth = Number(el.dataset.month);
-        this.ui.selectedAnnualYear = Number(el.dataset.year);
+        this.ui.journalYear = clamped.year;
+        this.ui.journalMonth = clamped.month;
+        this.ui.selectedAnnualYear = clamped.year;
         StorageEngine.savePrefs({ lastPage: 'monthly' });
         this.render();
         window.scrollTo({ top: 0, behavior: 'smooth' });
         break;
-      case 'goto-journal-quarter':
+      }
+      case 'goto-journal-quarter': {
+        const clamped = clampJournalYearQuarter(Number(el.dataset.year), el.dataset.quarter || 'Q3');
         this.ui.page = 'quarterly';
-        this.ui.journalYear = Number(el.dataset.year);
-        this.ui.journalQuarter = el.dataset.quarter || 'Q1';
-        this.ui.selectedAnnualYear = Number(el.dataset.year);
+        this.ui.journalYear = clamped.year;
+        this.ui.journalQuarter = clamped.quarter;
+        this.ui.selectedAnnualYear = clamped.year;
         StorageEngine.savePrefs({ lastPage: 'quarterly' });
         this.render();
         window.scrollTo({ top: 0, behavior: 'smooth' });
         break;
+      }
       case 'journal-month-step': {
         const delta = Number(el.dataset.delta || 0);
-        let y = Number(this.ui.journalYear || new Date().getFullYear());
-        let m = Number(this.ui.journalMonth || (new Date().getMonth() + 1)) + delta;
+        let y = Number(this.ui.journalYear || JOURNAL_MIN_YEAR);
+        let m = Number(this.ui.journalMonth || JOURNAL_MIN_MONTH) + delta;
         if (m < 1) { m = 12; y -= 1; }
         if (m > 12) { m = 1; y += 1; }
-        this.ui.journalYear = y;
-        this.ui.journalMonth = m;
-        this.ui.selectedAnnualYear = y;
+        const clamped = clampJournalYearMonth(y, m);
+        this.ui.journalYear = clamped.year;
+        this.ui.journalMonth = clamped.month;
+        this.ui.selectedAnnualYear = clamped.year;
         this.render();
         break;
       }
       case 'journal-quarter-step': {
         const delta = Number(el.dataset.delta || 0);
         const order = ['Q1', 'Q2', 'Q3', 'Q4'];
-        let y = Number(this.ui.journalYear || new Date().getFullYear());
-        let idx = order.indexOf(this.ui.journalQuarter || 'Q1') + delta;
+        let y = Number(this.ui.journalYear || JOURNAL_MIN_YEAR);
+        let idx = order.indexOf(this.ui.journalQuarter || 'Q3') + delta;
         if (idx < 0) { idx = 3; y -= 1; }
         if (idx > 3) { idx = 0; y += 1; }
-        this.ui.journalYear = y;
-        this.ui.journalQuarter = order[idx];
-        this.ui.selectedAnnualYear = y;
+        const clamped = clampJournalYearQuarter(y, order[idx]);
+        this.ui.journalYear = clamped.year;
+        this.ui.journalQuarter = clamped.quarter;
+        this.ui.selectedAnnualYear = clamped.year;
         this.render();
         break;
       }
-      case 'journal-select-quarter':
-        this.ui.journalQuarter = el.dataset.quarter;
+      case 'journal-select-quarter': {
+        const clamped = clampJournalYearQuarter(this.ui.journalYear || JOURNAL_MIN_YEAR, el.dataset.quarter);
+        this.ui.journalYear = clamped.year;
+        this.ui.journalQuarter = clamped.quarter;
         this.render();
         break;
+      }
       case 'select-annual-chapter':
         this.ui.annualChapter = el.dataset.chapter;
         this.render();
         window.scrollTo({ top: 0, behavior: 'smooth' });
         break;
       case 'annual-chapter-step': {
-        const chapters = ['myyear', 'glance', 'goals', 'wrapped', 'letter'];
-        const cur = chapters.indexOf(this.ui.annualChapter || 'myyear');
+        const chapters = ['glance', 'myyear', 'goals', 'wrapped', 'letter'];
+        const cur = chapters.indexOf(this.ui.annualChapter || 'glance');
         const next = clamp(cur + Number(el.dataset.delta || 0), 0, chapters.length - 1);
         this.ui.annualChapter = chapters[next];
         this.render();
@@ -13779,6 +14474,24 @@ const App = {
       case 'open-month-habit-modal':
         this.openModal('month-habit', { year: Number(el.dataset.year), month: Number(el.dataset.month) });
         break;
+      case 'open-habit-manager':
+        this.openModal('month-habit-manager', { year: Number(el.dataset.year), month: Number(el.dataset.month) });
+        break;
+      case 'move-month-habit': {
+        const bp = this.ensureAnnualBlueprint(el.dataset.year, { markEdited: true });
+        const m = Number(el.dataset.month);
+        const list = bp.months[m].habits || [];
+        const idx = list.findIndex((h) => h.id === el.dataset.id);
+        const swapIdx = idx + Number(el.dataset.dir || 0);
+        if (idx >= 0 && swapIdx >= 0 && swapIdx < list.length) {
+          const tmp = list[idx];
+          list[idx] = list[swapIdx];
+          list[swapIdx] = tmp;
+          this.persist('已調整習慣排序');
+          this.render();
+        }
+        break;
+      }
       case 'delete-month-habit': {
         const bp = this.ensureAnnualBlueprint(el.dataset.year, { markEdited: true });
         const m = Number(el.dataset.month);
@@ -13792,6 +14505,10 @@ const App = {
         let py = Number(el.dataset.year);
         let pm = Number(el.dataset.month) - 1;
         if (pm < 1) { pm = 12; py -= 1; }
+        if (py < JOURNAL_MIN_YEAR || (py === JOURNAL_MIN_YEAR && pm < JOURNAL_MIN_MONTH)) {
+          this.toast('月視角從 2026 年 9 月開始追蹤');
+          break;
+        }
         const prevBp = this.state.annualBlueprints.find((b) => Number(b.year) === py);
         const prevHabits = prevBp?.months?.[pm]?.habits || [];
         if (prevHabits.length === 0) {
@@ -13922,12 +14639,19 @@ const App = {
         break;
       }
       case 'create-annual-year': {
-        const nextY = window.prompt('請輸入要建立的年度（例如 2027）：', String(new Date().getFullYear() + 1));
+        const maxY = Math.max(2027, ...(this.state.annualBlueprints || []).map((b) => Number(b.year) || 2026));
+        const nextY = window.prompt('請輸入要建立的年度（限 2026 年起，例如 2028）：', String(maxY + 1));
         if (nextY && /^\d{4}$/.test(nextY.trim())) {
-          this.ensureAnnualBlueprint(Number(nextY.trim()));
-          this.ui.selectedAnnualYear = Number(nextY.trim());
-          this.ui.journalYear = Number(nextY.trim());
-          this.persist(`已建立 ${nextY.trim()} 年度紀念冊`);
+          const yNum = Number(nextY.trim());
+          if (yNum < JOURNAL_MIN_YEAR) {
+            this.toast('手帳追蹤從 2026 年開始，請輸入 2026（含）之後的年份');
+            break;
+          }
+          this.ensureAnnualBlueprint(yNum);
+          this.ui.selectedAnnualYear = yNum;
+          this.ui.journalYear = yNum;
+          this.ui.annualChapter = 'glance';
+          this.persist(`已建立 ${yNum} 年度紀念冊與全年一覽表`);
           this.render();
         }
         break;
@@ -14051,10 +14775,13 @@ const App = {
             this.state.projects = this.state.projects.filter((p) => !p.isDemo);
             this.state.kpis = this.state.kpis.filter((k) => !k.isDemo);
             this.state.archive = this.state.archive.filter((a) => !a.isDemo);
-            this.state.annualBlueprints = this.state.annualBlueprints.filter((b) => !b.isDemo);
-            if (this.state.annualBlueprints.length === 0) {
-              this.state.annualBlueprints.push(createBlankAnnualBlueprint(new Date().getFullYear()));
+            this.state.annualBlueprints = this.state.annualBlueprints.filter((b) => !b.isDemo && Number(b.year) >= JOURNAL_MIN_YEAR);
+            for (const reqY of [2026, 2027]) {
+              if (!this.state.annualBlueprints.some((b) => Number(b.year) === reqY)) {
+                this.state.annualBlueprints.push(createBlankAnnualBlueprint(reqY));
+              }
             }
+            this.state.annualBlueprints.sort((a, b) => Number(a.year) - Number(b.year));
             this.ui.selectedProjectId = null;
             this.persist('已清除所有示範資料，現在可以自由建立您的人生藍圖！');
             this.render();
@@ -14281,20 +15008,65 @@ const App = {
         this.ui.blShowCompleted = el.checked;
         this.render();
         break;
-      case 'select-annual-year':
-        this.ui.selectedAnnualYear = Number(el.value);
-        this.ui.journalYear = Number(el.value);
+      case 'select-annual-year': {
+        const y = Math.max(JOURNAL_MIN_YEAR, Number(el.value || JOURNAL_MIN_YEAR));
+        this.ensureAnnualBlueprint(y);
+        this.ui.selectedAnnualYear = y;
+        this.ui.journalYear = y;
         this.render();
         break;
-      case 'journal-select-year':
-        this.ui.journalYear = Number(el.value);
-        this.ui.selectedAnnualYear = Number(el.value);
+      }
+      case 'journal-select-year': {
+        const y = Math.max(JOURNAL_MIN_YEAR, Number(el.value || JOURNAL_MIN_YEAR));
+        const clampedM = clampJournalYearMonth(y, this.ui.journalMonth || JOURNAL_MIN_MONTH);
+        const clampedQ = clampJournalYearQuarter(y, this.ui.journalQuarter || 'Q3');
+        this.ui.journalYear = y;
+        this.ui.journalMonth = clampedM.month;
+        this.ui.journalQuarter = clampedQ.quarter;
+        this.ui.selectedAnnualYear = y;
         this.render();
         break;
-      case 'journal-select-month':
-        this.ui.journalMonth = Number(el.value);
+      }
+      case 'journal-select-month': {
+        const clamped = clampJournalYearMonth(this.ui.journalYear || JOURNAL_MIN_YEAR, Number(el.value || JOURNAL_MIN_MONTH));
+        this.ui.journalYear = clamped.year;
+        this.ui.journalMonth = clamped.month;
         this.render();
         break;
+      }
+      case 'update-glance-cell':
+        this.saveGlanceCellInput(el, { immediate: true });
+        break;
+      case 'toggle-month-include-goal-habits': {
+        const bp = this.ensureAnnualBlueprint(el.dataset.year, { markEdited: true });
+        const m = Number(el.dataset.month);
+        bp.months[m].includeGoalHabits = !!el.checked;
+        this.persist(el.checked ? '已開啟人生目標習慣雙向連動' : '已切換為僅顯示自訂習慣清單');
+        this.render();
+        break;
+      }
+      case 'update-month-habit-field': {
+        const bp = this.ensureAnnualBlueprint(el.dataset.year, { markEdited: true });
+        const m = Number(el.dataset.month);
+        const h = (bp.months[m].habits || []).find((x) => x.id === el.dataset.id);
+        if (h) {
+          const field = el.dataset.field;
+          const val = String(el.value || '').trim();
+          if (field === 'name') {
+            if (!val) {
+              this.toast('習慣名稱不可為空白');
+              this.render();
+              break;
+            }
+            h.name = val;
+          } else if (field === 'dimensionId') {
+            h.dimensionId = val || 'dim_wellbeing';
+          }
+          this.persist('已更新習慣設定');
+          this.render();
+        }
+        break;
+      }
       case 'update-annual-field': {
         const bp = this.ensureAnnualBlueprint(el.dataset.year, { markEdited: true });
         bp[el.dataset.field] = el.value;
@@ -15157,6 +15929,23 @@ const App = {
         dimensionId: val('dimensionId') || 'dim_wellbeing',
       });
       this.closeModal();
+      this.persist(`已新增微習慣「${name}」`);
+      this.render();
+      return;
+    }
+
+    if (form.id === 'month-habit-manager-add-form') {
+      const y = Number(form.dataset.year);
+      const m = Number(form.dataset.month);
+      const name = val('name');
+      if (!name) return;
+      const bp = this.ensureAnnualBlueprint(y, { markEdited: true });
+      bp.months[m].habits = bp.months[m].habits || [];
+      bp.months[m].habits.push({
+        id: uid('hb'),
+        name,
+        dimensionId: val('dimensionId') || 'dim_wellbeing',
+      });
       this.persist(`已新增微習慣「${name}」`);
       this.render();
       return;
