@@ -304,22 +304,22 @@ p {
 
 .sidebar-nav {
   flex: 1;
-  padding: 10px 12px;
+  padding: 6px 12px;
   overflow-y: auto;
   display: flex;
   flex-direction: column;
-  gap: 3px;
+  gap: 2px;
 }
 
 .nav-item {
   width: 100%;
   display: flex;
   align-items: center;
-  gap: 11px;
-  padding: 10px 12px;
+  gap: 10px;
+  padding: 7px 11px;
   border-radius: 10px;
   color: var(--text-secondary);
-  font-size: 0.9rem;
+  font-size: 0.87rem;
   font-weight: 500;
   text-align: left;
   transition: background 0.16s var(--ease), color 0.16s var(--ease);
@@ -1853,11 +1853,11 @@ p {
    Vivid 8-Dimension Color Integration · Symmetrical Two-Page Desktop Spread
    ========================================================================== */
 .nav-section-label {
-  font-size: 0.66rem;
-  letter-spacing: 0.1em;
+  font-size: 0.64rem;
+  letter-spacing: 0.09em;
   text-transform: uppercase;
   color: var(--gold-deep);
-  padding: 10px 12px 4px;
+  padding: 6px 12px 2px;
   font-weight: 600;
   display: flex;
   align-items: center;
@@ -1916,7 +1916,7 @@ p {
   gap: 14px;
   flex-wrap: wrap;
   margin-bottom: 0;
-  padding: 0 12px;
+  padding: 0 18px;
 }
 
 .journal-ribbon-tabs {
@@ -1930,16 +1930,16 @@ p {
   display: inline-flex;
   align-items: center;
   gap: 7px;
-  padding: 10px 18px 11px;
+  padding: 9px 17px 10px;
   border-radius: 12px 12px 0 0;
-  font-size: 0.88rem;
+  font-size: 0.86rem;
   font-weight: 500;
   color: var(--text-secondary);
   background: #EBE4D6;
   border: 1px solid #D6CBB8;
   border-bottom: none;
   position: relative;
-  top: 1px;
+  top: 2px;
   transition: all 0.16s var(--ease);
 }
 .journal-ribbon-tab:hover {
@@ -1947,12 +1947,12 @@ p {
   color: var(--text);
 }
 .journal-ribbon-tab.active {
-  background: #FFFDF8;
+  background: linear-gradient(180deg, #FFFDF8 0%, #E2DACB 100%);
   color: var(--primary);
   font-weight: 600;
-  border-color: #CFC3AD;
-  padding-top: 12px;
-  box-shadow: 0 -3px 10px rgba(82, 70, 52, 0.06);
+  border-color: #C6B9A3;
+  padding-top: 11px;
+  box-shadow: 0 -3px 10px rgba(82, 70, 52, 0.08);
   z-index: 4;
 }
 .journal-ribbon-tab.active::before {
@@ -1961,7 +1961,7 @@ p {
   top: 0;
   left: 14px;
   right: 14px;
-  height: 3px;
+  height: 3.5px;
   border-radius: 0 0 4px 4px;
   background: var(--tab-accent, var(--primary));
 }
@@ -1970,7 +1970,7 @@ p {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  padding-bottom: 10px;
+  padding-bottom: 8px;
   flex-wrap: wrap;
 }
 
@@ -1978,26 +1978,27 @@ p {
 .journal-dim-legend {
   display: flex;
   align-items: center;
-  gap: 7px;
+  gap: 5px;
   flex-wrap: wrap;
-  margin: 0 0 14px;
-  padding: 9px 14px;
-  background: rgba(255, 253, 248, 0.9);
+  margin: 0 0 12px;
+  padding: 8px 12px;
+  background: rgba(255, 253, 248, 0.92);
   border: 1px solid #E3DACB;
   border-radius: 12px;
 }
 .journal-dim-pill {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
-  padding: 3px 10px;
+  gap: 5px;
+  padding: 3px 8.5px;
   border-radius: 999px;
-  font-size: 0.74rem;
+  font-size: 0.71rem;
   font-weight: 500;
-  background: color-mix(in srgb, var(--dim-color, #2B5F8C) 13%, #FFFFFF);
+  background: color-mix(in srgb, var(--dim-color, #2B5F8C) 14%, #FFFFFF);
   color: color-mix(in srgb, var(--dim-color, #2B5F8C) 92%, #1A1E24);
-  border: 1px solid color-mix(in srgb, var(--dim-color, #2B5F8C) 35%, transparent);
+  border: 1px solid color-mix(in srgb, var(--dim-color, #2B5F8C) 36%, transparent);
   cursor: pointer;
+  white-space: nowrap;
   transition: transform 0.14s var(--ease), box-shadow 0.14s var(--ease);
 }
 .journal-dim-pill:hover {
@@ -2005,8 +2006,8 @@ p {
   box-shadow: 0 2px 6px color-mix(in srgb, var(--dim-color, #2B5F8C) 20%, transparent);
 }
 .journal-dim-dot {
-  width: 8px;
-  height: 8px;
+  width: 7.5px;
+  height: 7.5px;
   border-radius: 50%;
   background: var(--dim-color, #2B5F8C);
   flex-shrink: 0;
@@ -2025,10 +2026,14 @@ p {
     inset 0 1px 0 rgba(255, 255, 255, 0.45);
 }
 
+.journal-spread-wrap {
+  position: relative;
+}
+
 /* Silk Bookmark Tail Hanging from Spine */
 .journal-bookmark-ribbon {
   position: absolute;
-  top: 0;
+  top: -12px;
   left: 50%;
   transform: translateX(-50%);
   width: 18px;
@@ -2080,7 +2085,7 @@ p {
 
 .journal-page {
   min-width: 0;
-  padding: 26px 30px 22px;
+  padding: 24px 30px 22px;
   display: flex;
   flex-direction: column;
   gap: 18px;
@@ -2106,10 +2111,16 @@ p {
   gap: 8px;
   padding-bottom: 10px;
   border-bottom: 1px solid #E8DFCE;
-  font-size: 0.72rem;
-  letter-spacing: 0.09em;
+  font-size: 0.71rem;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--gold-deep);
+  min-height: 29px;
+}
+.journal-page-folio span {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .journal-page-hero {
@@ -2154,17 +2165,17 @@ p {
   flex-shrink: 0;
 }
 
-/* Chapter Index Pills inside Annual Book */
+/* Chapter Index Pills inside Book Cover */
 .journal-chapter-bar {
   display: flex;
   align-items: center;
   gap: 6px;
   flex-wrap: wrap;
-  margin-bottom: 14px;
-  padding: 6px;
+  margin-bottom: 10px;
+  padding: 5px 7px;
   background: rgba(255, 253, 248, 0.88);
-  border: 1px solid #E3DACB;
-  border-radius: 13px;
+  border: 1px solid rgba(198, 185, 163, 0.75);
+  border-radius: 11px;
 }
 .journal-chapter-btn {
   padding: 7px 14px;
@@ -9357,7 +9368,7 @@ const ViewsJournal = {
     const activeDims = (state.dimensions || []).filter((d) => !d.archived);
     return `
       <div class="journal-dim-legend" aria-label="八大人生維度色彩圖例">
-        <span style="font-size:0.72rem;color:var(--text-muted);font-weight:600;margin-right:4px">八大維度色彩：</span>
+        <span style="font-size:0.71rem;color:var(--text-muted);font-weight:600;margin-right:2px;white-space:nowrap">維度色：</span>
         ${activeDims.map((d) => `
           <button type="button" class="journal-dim-pill" style="--dim-color:${escapeHtml(d.color)}"
             data-action="goto-dimension" data-id="${escapeHtml(d.id)}" title="點擊前往「${escapeHtml(d.zh)}」維度">
@@ -9373,6 +9384,7 @@ const ViewsJournal = {
     return `
       <div class="journal-page-wrap">
         ${ViewsMain.renderDemoBanner(state)}
+        ${this.renderDimensionLegend(state)}
 
         <div class="journal-top-bar">
           <div class="journal-ribbon-tabs" role="tablist" aria-label="手帳時間視角切換">
@@ -9398,18 +9410,18 @@ const ViewsJournal = {
           </div>
         </div>
 
-        ${this.renderDimensionLegend(state)}
-        ${subBarHtml}
-
         <div class="journal-book-cover">
-          <div class="journal-bookmark-ribbon" aria-hidden="true"></div>
-          <div class="journal-spread">
-            <section class="journal-page journal-page-left" aria-label="手帳左頁">
-              ${leftPageHtml}
-            </section>
-            <section class="journal-page journal-page-right" aria-label="手帳右頁">
-              ${rightPageHtml}
-            </section>
+          ${subBarHtml}
+          <div class="journal-spread-wrap">
+            <div class="journal-bookmark-ribbon" aria-hidden="true"></div>
+            <div class="journal-spread">
+              <section class="journal-page journal-page-left" aria-label="手帳左頁">
+                ${leftPageHtml}
+              </section>
+              <section class="journal-page journal-page-right" aria-label="手帳右頁">
+                ${rightPageHtml}
+              </section>
+            </div>
           </div>
         </div>
       </div>
@@ -9604,7 +9616,7 @@ const ViewsJournal = {
     const dayNumbers = Array.from({ length: habitData.daysInMonth }, (_, i) => i + 1);
     const rightPageHtml = `
       <div class="journal-page-folio">
-        <span>DAILY MICRO-HABITS & END-OF-MONTH REFLECTION</span>
+        <span>MICRO-HABITS & REFLECTION</span>
         <span>RIGHT PAGE · 微習慣與覆盤</span>
       </div>
 
@@ -10052,7 +10064,7 @@ const ViewsJournal = {
     // RIGHT PAGE: Quarterly Action Plan + 8 Dimensions Progress + Polaroid Photo Memories + Seasonal Lesson
     const rightPageHtml = `
       <div class="journal-page-folio">
-        <span>QUARTERLY GOALS · 8 DIMENSIONS · PHOTO MEMORIES</span>
+        <span>QUARTERLY GOALS & MEMORIES</span>
         <span>RIGHT PAGE · 行動與底片牆</span>
       </div>
 
