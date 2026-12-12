@@ -87,7 +87,7 @@ body {
   line-height: 1.65;
   letter-spacing: 0.015em;
   -webkit-font-smoothing: antialiased;
-  overflow-x: hidden;
+  overflow-x: clip;
 }
 
 svg text {
@@ -235,20 +235,20 @@ p {
 }
 
 .sidebar-brand {
-  padding: 24px 20px 18px;
+  padding: 20px 15px 16px;
   border-bottom: 1px solid rgba(214, 208, 196, 0.55);
 }
 
 .brand-mark {
   display: flex;
   align-items: center;
-  gap: 11px;
+  gap: 8px;
 }
 
 .brand-emblem {
-  width: 36px;
-  height: 36px;
-  border-radius: 10px;
+  width: 32px;
+  height: 32px;
+  border-radius: 9px;
   background: var(--primary);
   color: #FFFFFF;
   display: flex;
@@ -260,18 +260,20 @@ p {
 
 .brand-title {
   font-family: var(--font-serif);
-  font-size: 1.22rem;
+  font-size: 1.05rem;
   font-weight: 600;
-  letter-spacing: 0.02em;
+  letter-spacing: 0.015em;
   color: var(--text);
   line-height: 1.15;
+  white-space: nowrap;
 }
 
 .brand-sub {
-  font-size: 0.72rem;
+  font-size: 0.69rem;
   color: var(--text-muted);
-  letter-spacing: 0.04em;
+  letter-spacing: 0.03em;
   margin-top: 2px;
+  white-space: nowrap;
 }
 
 .sidebar-profile-pill {
@@ -1054,7 +1056,9 @@ p {
 }
 
 .chart-tooltip {
-  position: absolute;
+  position: fixed;
+  left: -9999px;
+  top: 0;
   pointer-events: none;
   background: rgba(48, 52, 59, 0.94);
   color: #FFFFFF;
@@ -1065,8 +1069,11 @@ p {
   box-shadow: var(--shadow-md);
   opacity: 0;
   transition: opacity 0.14s ease;
-  z-index: 20;
+  z-index: 180;
+  max-width: calc(100vw - 24px);
   white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .radar-node {
@@ -3250,7 +3257,7 @@ p {
 .brand-mark-left {
   display: flex;
   align-items: center;
-  gap: 11px;
+  gap: 9px;
   min-width: 0;
 }
 .brand-emblem {
@@ -3263,13 +3270,13 @@ p {
 .sidebar-search-btn {
   display: inline-flex;
   align-items: center;
-  gap: 4px;
-  padding: 5px 8px;
-  border-radius: 9px;
-  background: rgba(255, 255, 255, 0.82);
+  gap: 3px;
+  padding: 4px 6px;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.85);
   border: 1px solid var(--border-strong);
   color: var(--text-secondary);
-  font-size: 0.7rem;
+  font-size: 0.68rem;
   font-weight: 600;
   flex-shrink: 0;
   transition: all 0.18s var(--ease);
@@ -14111,23 +14118,25 @@ const MotionEngine = {
       raf = null;
       const bar = document.getElementById('scroll-progress-bar');
       if (!bar) return;
-      const doc = document.documentElement;
-      const maxScroll = Math.max(0, doc.scrollHeight - window.innerHeight);
-      if (maxScroll < 80) {
+      const scrollEl = document.scrollingElement || document.documentElement;
+      const scrollY = Math.max(window.scrollY || 0, document.documentElement.scrollTop || 0, document.body.scrollTop || 0);
+      const maxScroll = Math.max(0, scrollEl.scrollHeight - window.innerHeight);
+      if (maxScroll < 60) {
         bar.classList.remove('is-visible');
         bar.style.transform = 'scaleX(0)';
         return;
       }
-      const ratio = clamp(window.scrollY / maxScroll, 0, 1);
+      const ratio = clamp(scrollY / maxScroll, 0, 1);
       bar.style.transform = `scaleX(${ratio.toFixed(4)})`;
-      bar.classList.toggle('is-visible', window.scrollY > 12);
+      bar.classList.toggle('is-visible', scrollY > 12);
     };
-    window.addEventListener('scroll', () => {
+    const schedule = () => {
       if (!raf) raf = window.requestAnimationFrame(update);
-    }, { passive: true });
-    window.addEventListener('resize', () => {
-      if (!raf) raf = window.requestAnimationFrame(update);
-    }, { passive: true });
+    };
+    window.addEventListener('scroll', schedule, { passive: true });
+    document.addEventListener('scroll', schedule, { passive: true, capture: true });
+    window.addEventListener('resize', schedule, { passive: true });
+    this._updateScrollProgress = update;
   },
 
   _bindPointerSpotlight() {
@@ -14447,16 +14456,7 @@ const MotionEngine = {
 
     // Refresh top reading scroll bar after layout settles
     window.requestAnimationFrame(() => {
-      const bar = document.getElementById('scroll-progress-bar');
-      if (!bar) return;
-      const maxScroll = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
-      if (maxScroll < 80 || window.scrollY <= 12) {
-        bar.classList.remove('is-visible');
-        bar.style.transform = 'scaleX(0)';
-      } else {
-        bar.style.transform = `scaleX(${clamp(window.scrollY / maxScroll, 0, 1).toFixed(4)})`;
-        bar.classList.add('is-visible');
-      }
+      if (typeof this._updateScrollProgress === 'function') this._updateScrollProgress();
     });
   },
 };
@@ -15642,20 +15642,28 @@ const App = {
       }
     });
 
-    // Tooltip hover handling for SVG charts
+    // Tooltip hover handling for SVG charts (position: fixed so it never affects scrollWidth)
     const tooltip = document.getElementById('global-tooltip');
+    const hideTooltip = () => {
+      if (!tooltip) return;
+      tooltip.style.opacity = '0';
+      tooltip.style.left = '-9999px';
+    };
     document.addEventListener('mousemove', (e) => {
       if (!tooltip) return;
       const target = e.target.closest('[data-tooltip]');
       if (target) {
         tooltip.textContent = target.dataset.tooltip;
         tooltip.style.opacity = '1';
-        tooltip.style.left = `${Math.min(window.innerWidth - 260, e.clientX + 14)}px`;
+        const tipW = Math.min(280, tooltip.offsetWidth || 220);
+        tooltip.style.left = `${Math.max(12, Math.min(window.innerWidth - tipW - 14, e.clientX + 14))}px`;
         tooltip.style.top = `${Math.max(12, e.clientY - 38)}px`;
       } else {
-        tooltip.style.opacity = '0';
+        hideTooltip();
       }
     });
+    window.addEventListener('resize', hideTooltip, { passive: true });
+    window.addEventListener('scroll', hideTooltip, { passive: true });
 
     // Drag & Drop for Kanban
     document.addEventListener('dragstart', (e) => {
