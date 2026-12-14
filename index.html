@@ -4159,7 +4159,1065 @@ input[type="range"]::-moz-range-thumb {
   .cmd-backdrop { padding-top: 7vh; }
 }
 
-/* 15. Respect OS Reduced Motion Preference */
+/* 15. Overview Hero Greeting, Live Year Progress & 4-Card Symmetrical Journal Strip */
+.hero-vision-card {
+  position: relative;
+}
+.hero-greeting-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 2px 10px;
+  border-radius: 999px;
+  background: rgba(197, 172, 133, 0.22);
+  color: #7D6239;
+  font-size: 0.72rem;
+  font-weight: 600;
+  margin-right: 8px;
+  letter-spacing: 0.02em;
+  text-transform: none;
+}
+.hero-year-progress {
+  padding-top: 8px;
+  border-top: 1px dashed rgba(217, 210, 198, 0.85);
+}
+
+.overview-journal-strip {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+@media (max-width: 1180px) {
+  .overview-journal-strip {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 600px) {
+  .overview-journal-strip {
+    grid-template-columns: 1fr;
+  }
+}
+
+.journal-quick-card.q-mandala {
+  border-left: 4px solid #6E49B3;
+  background: linear-gradient(135deg, #FFFFFF 0%, rgba(110, 73, 179, 0.08) 100%);
+}
+.journal-quick-card.q-mandala:hover {
+  border-color: #6E49B3;
+}
+
+/* 16. Subtle Desktop 3D Perspective Card Tilt */
+@media (hover: hover) and (pointer: fine) {
+  .mandala-core-cell.is-tilting,
+  .dimension-card.is-tilting,
+  .journal-quick-card.is-tilting,
+  .vision-card.is-tilting {
+    transform: perspective(860px) rotateX(var(--tilt-rx, 0deg)) rotateY(var(--tilt-ry, 0deg)) translateY(-3px) !important;
+    transition: transform 0.09s ease-out, box-shadow 0.2s ease, border-color 0.2s ease !important;
+    will-change: transform;
+  }
+}
+
+/* 17. Interactive Journal Dimension Legend Cross-Highlight */
+.journal-page-wrap.journal-dim-filter-hover .journal-book-cover [data-dim-id] {
+  opacity: 0.34;
+  transition: opacity 0.18s ease, transform 0.22s var(--spring), box-shadow 0.22s ease;
+}
+.journal-page-wrap.journal-dim-filter-hover .journal-book-cover [data-dim-id].is-legend-match {
+  opacity: 1 !important;
+  box-shadow: 0 0 0 2px var(--dim-color, var(--primary)), 0 6px 16px rgba(48, 52, 59, 0.12);
+  transform: translateY(-1px);
+  z-index: 3;
+}
+.journal-dim-legend .journal-dim-pill.is-legend-match {
+  transform: translateY(-2px) scale(1.04);
+  box-shadow: 0 4px 12px color-mix(in srgb, var(--dim-color, var(--primary)) 28%, transparent);
+}
+
+/* 18. Full-Width Open-Book Sheet (used by Panoramic 9x9 Mandala) */
+.journal-spread-wrap.is-full-sheet {
+  position: relative;
+}
+.journal-full-sheet {
+  background: linear-gradient(180deg, #FFFDF9 0%, #FFFDF8 85%, #FAF5EB 100%);
+  border: 1px solid #DDD4C3;
+  border-radius: 10px;
+  box-shadow:
+    -4px 0 0 -1px #F5EFE2,
+    -5px 0 0 -1px #D7CEBC,
+    4px 0 0 -1px #F5EFE2,
+    5px 0 0 -1px #D7CEBC,
+    0 6px 20px rgba(62, 52, 38, 0.09);
+  padding: 20px 24px 18px;
+}
+
+/* 19. Annual Mandala 9x9 / 3x3 Life Matrix */
+.mandala-top-banner {
+  background: linear-gradient(135deg, #2D3B49 0%, #3E5368 58%, #4F4569 100%);
+  color: #FFFDF8;
+  border-radius: 11px;
+  padding: 12px 16px;
+  margin-bottom: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  box-shadow: 0 4px 14px rgba(38, 46, 58, 0.16);
+}
+.mandala-banner-left {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  min-width: 0;
+}
+.mandala-banner-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.96rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+.mandala-banner-metrics {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  flex-wrap: wrap;
+}
+.mandala-metric-chip {
+  font-size: 0.72rem;
+  padding: 2px 9px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  color: rgba(255, 253, 248, 0.94);
+}
+.mandala-banner-controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.mandala-sync-btn {
+  background: rgba(255, 253, 248, 0.95);
+  color: #2D3B49;
+  border: 1px solid rgba(255, 255, 255, 0.55);
+  font-size: 0.74rem;
+  padding: 5px 11px;
+  min-height: 30px;
+}
+.mandala-sync-btn:hover {
+  background: #FFFFFF;
+  transform: translateY(-1px);
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.16);
+}
+
+/* Mode A: Left Page 3x3 Core Mandala Grid */
+.mandala-3x3-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.mandala-center-cell {
+  position: relative;
+  border-radius: 14px;
+  padding: 12px 10px;
+  background: linear-gradient(145deg, #FFFBF1 0%, #F7ECD5 55%, #F2E2BE 100%);
+  border: 2px solid #C5AC85;
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, 0.75),
+    0 6px 18px rgba(173, 142, 92, 0.22);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  text-align: center;
+  min-height: 136px;
+  transition: box-shadow 0.25s ease, border-color 0.25s ease, transform 0.22s var(--spring);
+}
+.mandala-center-cell:focus-within {
+  border-color: #9E7C48;
+  box-shadow:
+    0 0 0 3px rgba(197, 172, 133, 0.3),
+    0 8px 22px rgba(173, 142, 92, 0.26);
+  transform: scale(1.015);
+}
+.mandala-center-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #826436;
+  background: rgba(255, 255, 255, 0.72);
+  padding: 2px 8px;
+  border-radius: 999px;
+}
+.mandala-center-input {
+  width: 100%;
+  border: none;
+  border-bottom: 1.5px dashed rgba(158, 124, 72, 0.5);
+  background: rgba(255, 255, 255, 0.6);
+  border-radius: 7px;
+  padding: 6px 6px;
+  text-align: center;
+  font-size: 0.94rem;
+  font-weight: 700;
+  color: #3A2E1E;
+  transition: background 0.16s ease, border-color 0.16s ease;
+}
+.mandala-center-input:focus {
+  outline: none;
+  background: #FFFFFF;
+  border-bottom: 1.5px solid #9E7C48;
+}
+.mandala-center-input::placeholder {
+  color: #9E855F;
+  font-weight: 500;
+}
+.mandala-center-sub-input {
+  width: 100%;
+  border: none;
+  background: transparent;
+  text-align: center;
+  font-size: 0.71rem;
+  color: #6B573A;
+  padding: 2px 4px;
+  border-radius: 5px;
+}
+.mandala-center-sub-input:focus {
+  outline: none;
+  background: rgba(255, 255, 255, 0.8);
+}
+
+.mandala-core-cell {
+  position: relative;
+  overflow: hidden;
+  border-radius: 14px;
+  padding: 11px 11px 10px;
+  background: linear-gradient(155deg, #FFFFFF 0%, color-mix(in srgb, var(--dim-color, #2B5F8C) 10%, #FFFFFF) 100%);
+  border: 1.5px solid color-mix(in srgb, var(--dim-color, #2B5F8C) 36%, #E3DBCD);
+  border-top: 4px solid var(--dim-color, #2B5F8C);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 7px;
+  min-height: 136px;
+  cursor: pointer;
+  transition: transform 0.22s var(--spring), box-shadow 0.22s ease, border-color 0.2s ease, background 0.2s ease;
+}
+.mandala-core-cell::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(220px circle at var(--mx, 50%) var(--my, 50%), color-mix(in srgb, var(--dim-color, #2B5F8C) 18%, transparent), transparent 68%);
+  transition: opacity 0.25s ease;
+}
+.mandala-core-cell:hover::before {
+  opacity: 1;
+}
+.mandala-core-cell:hover {
+  border-color: var(--dim-color, #2B5F8C);
+  box-shadow: 0 8px 20px color-mix(in srgb, var(--dim-color, #2B5F8C) 22%, transparent);
+  transform: translateY(-2px);
+}
+.mandala-core-cell.is-selected {
+  border-color: var(--dim-color, #2B5F8C);
+  background: linear-gradient(155deg, #FFFFFF 0%, color-mix(in srgb, var(--dim-color, #2B5F8C) 18%, #FFFFFF) 100%);
+  box-shadow:
+    0 0 0 2.5px color-mix(in srgb, var(--dim-color, #2B5F8C) 32%, transparent),
+    0 10px 24px color-mix(in srgb, var(--dim-color, #2B5F8C) 24%, transparent);
+}
+.mandala-core-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+.mandala-dim-chip {
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  background: var(--dim-color, #2B5F8C);
+  color: #FFFFFF;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 2px 7px color-mix(in srgb, var(--dim-color, #2B5F8C) 35%, transparent);
+  flex-shrink: 0;
+}
+.mandala-core-mid {
+  min-width: 0;
+}
+.mandala-core-zh {
+  font-size: 0.86rem;
+  font-weight: 700;
+  color: color-mix(in srgb, var(--dim-color, #2B5F8C) 90%, #1A1E24);
+  line-height: 1.25;
+}
+.mandala-core-en {
+  font-size: 0.67rem;
+  color: var(--text-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.mandala-core-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px;
+  font-size: 0.68rem;
+  color: var(--text-secondary);
+  padding-top: 5px;
+  border-top: 1px dashed color-mix(in srgb, var(--dim-color, #2B5F8C) 26%, #E5DDD0);
+}
+.mandala-mini-jump {
+  font-size: 0.67rem;
+  font-weight: 600;
+  color: var(--dim-color, #2B5F8C);
+  padding: 2px 6px;
+  border-radius: 6px;
+  background: color-mix(in srgb, var(--dim-color, #2B5F8C) 12%, #FFFFFF);
+  transition: background 0.15s ease, color 0.15s ease, transform 0.15s ease;
+  white-space: nowrap;
+}
+.mandala-mini-jump:hover {
+  background: var(--dim-color, #2B5F8C);
+  color: #FFFFFF;
+  transform: translateX(1px);
+}
+
+/* Animated SVG Circular Progress Ring */
+.mandala-ring-wrap {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.mandala-ring-svg {
+  transform: rotate(-90deg);
+}
+.mandala-ring-bg {
+  fill: none;
+  stroke: rgba(154, 144, 128, 0.22);
+}
+.mandala-ring-fg {
+  fill: none;
+  stroke-linecap: round;
+  transition: stroke-dashoffset 0.65s var(--ease-out-expo);
+}
+.mandala-ring-label {
+  position: absolute;
+  font-size: 0.61rem;
+  font-weight: 700;
+  line-height: 1;
+}
+
+/* Mode A: Right Page Focused Dimension 3x3 Action Plan Mandala */
+.mandala-focus-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+}
+.mandala-focus-panel.mandala-focus-enter {
+  animation: mandalaFocusIn 0.34s var(--spring) both;
+}
+@keyframes mandalaFocusIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.975);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.mandala-focus-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  padding: 11px 13px;
+  border-radius: 12px;
+  background: color-mix(in srgb, var(--dim-color, #2B5F8C) 9%, #FFFFFF);
+  border: 1px solid color-mix(in srgb, var(--dim-color, #2B5F8C) 30%, #E6DDD0);
+  border-left: 4px solid var(--dim-color, #2B5F8C);
+}
+.mandala-dim-cta {
+  background: var(--dim-color, #2B5F8C);
+  color: #FFFFFF;
+  border: 1px solid var(--dim-color, #2B5F8C);
+}
+.mandala-dim-cta:hover {
+  filter: brightness(1.08);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px color-mix(in srgb, var(--dim-color, #2B5F8C) 32%, transparent);
+}
+
+.mandala-action-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 9px;
+}
+
+.mandala-action-center {
+  border-radius: 13px;
+  padding: 12px 10px;
+  background: linear-gradient(145deg, var(--dim-color, #2B5F8C) 0%, color-mix(in srgb, var(--dim-color, #2B5F8C) 78%, #1C232B) 100%);
+  color: #FFFFFF;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 5px;
+  min-height: 136px;
+  box-shadow: 0 8px 20px color-mix(in srgb, var(--dim-color, #2B5F8C) 34%, transparent);
+}
+.mandala-action-center-icon {
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.2);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.mandala-action-center-title {
+  font-size: 0.9rem;
+  font-weight: 700;
+  line-height: 1.25;
+}
+.mandala-action-center-en {
+  font-size: 0.66rem;
+  opacity: 0.82;
+}
+.mandala-action-center-stats {
+  font-size: 0.72rem;
+  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.18);
+}
+.mandala-center-go-btn {
+  margin-top: 2px;
+  font-size: 0.71rem;
+  font-weight: 600;
+  color: var(--dim-color, #2B5F8C);
+  background: #FFFFFF;
+  padding: 4px 10px;
+  border-radius: 999px;
+  transition: transform 0.16s var(--spring), box-shadow 0.16s ease;
+}
+.mandala-center-go-btn:hover {
+  transform: translateY(-1px) scale(1.03);
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.16);
+}
+
+.mandala-action-card {
+  position: relative;
+  border-radius: 12px;
+  padding: 9px 10px 8px;
+  background: #FFFFFF;
+  border: 1.5px solid color-mix(in srgb, var(--dim-color, #2B5F8C) 24%, #E6DEC8);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 5px;
+  min-height: 136px;
+  min-width: 0;
+  transition: border-color 0.18s ease, box-shadow 0.2s ease, transform 0.2s var(--spring), background 0.18s ease;
+}
+.mandala-action-card:hover {
+  border-color: var(--dim-color, #2B5F8C);
+  box-shadow: 0 6px 16px color-mix(in srgb, var(--dim-color, #2B5F8C) 16%, transparent);
+  transform: translateY(-1.5px);
+}
+.mandala-action-card.is-linked {
+  background: linear-gradient(180deg, color-mix(in srgb, var(--dim-color, #2B5F8C) 9%, #FFFFFF) 0%, #FFFFFF 100%);
+  border-color: color-mix(in srgb, var(--dim-color, #2B5F8C) 48%, #E6DEC8);
+  border-left: 3.5px solid var(--dim-color, #2B5F8C);
+}
+.mandala-action-card.is-done {
+  background: color-mix(in srgb, var(--dim-color, #2B5F8C) 6%, #FBF9F4);
+}
+.mandala-action-card.is-done .mandala-slot-input {
+  text-decoration: line-through;
+  color: var(--text-muted);
+}
+
+.mandala-action-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px;
+}
+.mandala-slot-num {
+  font-size: 0.65rem;
+  font-weight: 700;
+  color: var(--dim-color, #2B5F8C);
+  opacity: 0.85;
+}
+.mandala-linked-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  font-size: 0.62rem;
+  font-weight: 600;
+  padding: 1px 6px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--dim-color, #2B5F8C) 16%, #FFFFFF);
+  color: var(--dim-color, #2B5F8C);
+}
+.mandala-check-dot {
+  width: 19px;
+  height: 19px;
+  border-radius: 6px;
+  border: 1.5px solid color-mix(in srgb, var(--dim-color, #2B5F8C) 45%, #CFC6B4);
+  background: #FFFFFF;
+  color: #FFFFFF;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.18s var(--spring), background 0.16s ease, border-color 0.16s ease;
+}
+.mandala-check-dot:hover {
+  border-color: var(--dim-color, #2B5F8C);
+  transform: scale(1.1);
+}
+.mandala-check-dot.checked {
+  background: var(--dim-color, #2B5F8C);
+  border-color: var(--dim-color, #2B5F8C);
+}
+
+.mandala-linked-title {
+  text-align: left;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--text);
+  line-height: 1.35;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  transition: color 0.14s ease;
+}
+.mandala-linked-title:hover {
+  color: var(--dim-color, #2B5F8C);
+  text-decoration: underline;
+}
+.mandala-linked-prog {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+.mandala-linked-meta {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.66rem;
+  color: var(--text-muted);
+}
+.mandala-linked-meta strong {
+  color: var(--dim-color, #2B5F8C);
+}
+.mandala-next-hint {
+  font-size: 0.67rem;
+  color: var(--text-secondary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.mandala-slot-input {
+  width: 100%;
+  flex: 1;
+  border: none;
+  background: transparent;
+  font-size: 0.78rem;
+  line-height: 1.42;
+  color: var(--text);
+  resize: none;
+  padding: 2px 2px;
+  border-radius: 5px;
+  min-height: 46px;
+}
+.mandala-slot-input:focus {
+  outline: none;
+  background: color-mix(in srgb, var(--dim-color, #2B5F8C) 7%, #FFFFFF);
+}
+.mandala-slot-input::placeholder {
+  color: #B4AC9E;
+  font-size: 0.74rem;
+}
+
+.mandala-action-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px;
+  padding-top: 4px;
+  border-top: 1px dashed #ECE5D8;
+}
+.mandala-slot-tool {
+  font-size: 0.66rem;
+  font-weight: 600;
+  color: var(--dim-color, #2B5F8C);
+  padding: 2px 6px;
+  border-radius: 5px;
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  background: color-mix(in srgb, var(--dim-color, #2B5F8C) 10%, #FFFFFF);
+  transition: background 0.14s ease, color 0.14s ease;
+  white-space: nowrap;
+}
+.mandala-slot-tool:hover {
+  background: var(--dim-color, #2B5F8C);
+  color: #FFFFFF;
+}
+.mandala-slot-tool.is-subtle {
+  background: transparent;
+  color: var(--text-muted);
+}
+.mandala-slot-tool.is-subtle:hover {
+  background: var(--danger-soft);
+  color: var(--danger);
+}
+.mandala-slot-tool.is-promote {
+  background: rgba(197, 172, 133, 0.2);
+  color: #7D6239;
+}
+.mandala-slot-tool.is-promote:hover {
+  background: #C4831D;
+  color: #FFFFFF;
+}
+
+.mandala-dim-goals-strip {
+  padding: 11px 13px;
+  border-radius: 12px;
+  background: #FAF7F0;
+  border: 1px solid #EAE1D0;
+}
+.mandala-goal-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 0.74rem;
+  background: #FFFFFF;
+  border: 1px solid color-mix(in srgb, var(--dim-color, #2B5F8C) 36%, #E3DBCE);
+  color: var(--text);
+  transition: transform 0.16s var(--spring), background 0.15s ease, border-color 0.15s ease;
+}
+.mandala-goal-chip.is-in-mandala {
+  background: color-mix(in srgb, var(--dim-color, #2B5F8C) 12%, #FFFFFF);
+  border-color: var(--dim-color, #2B5F8C);
+}
+.mandala-goal-chip:hover {
+  transform: translateY(-1.5px);
+  border-color: var(--dim-color, #2B5F8C);
+  box-shadow: 0 3px 10px color-mix(in srgb, var(--dim-color, #2B5F8C) 18%, transparent);
+}
+
+/* Mandala Linker Modal Option */
+.mandala-linker-option {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 11px 13px;
+  border-radius: 11px;
+  background: #FFFFFF;
+  border: 1.5px solid #E5DFD3;
+  border-left: 4px solid var(--dim-color, #2B5F8C);
+  transition: border-color 0.16s ease, background 0.16s ease, transform 0.16s var(--spring);
+}
+.mandala-linker-option:hover,
+.mandala-linker-option.is-current {
+  border-color: var(--dim-color, #2B5F8C);
+  background: color-mix(in srgb, var(--dim-color, #2B5F8C) 8%, #FFFFFF);
+  transform: translateX(2px);
+}
+
+/* Mode B: Panoramic 9x9 (81-cell) Full Matrix */
+.mandala-9x9-scroll {
+  overflow-x: auto;
+  max-width: 100%;
+  padding-bottom: 4px;
+}
+.mandala-9x9-outer {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  min-width: 820px;
+}
+.mandala-mini-block {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 4px;
+  padding: 6px;
+  border-radius: 13px;
+  background: #FAF7F0;
+  border: 1.5px solid #E4DCCD;
+  transition: opacity 0.2s ease, transform 0.22s var(--spring), box-shadow 0.22s ease, border-color 0.2s ease;
+}
+.mandala-mini-block.is-core-block {
+  background: linear-gradient(145deg, #FFFBF1 0%, #F5EBDA 100%);
+  border: 2px solid #C5AC85;
+  box-shadow: 0 6px 18px rgba(173, 142, 92, 0.16);
+}
+.mandala-mini-block.is-dim-block {
+  background: color-mix(in srgb, var(--dim-color, #2B5F8C) 7%, #FFFFFF);
+  border-color: color-mix(in srgb, var(--dim-color, #2B5F8C) 36%, #E4DCCD);
+}
+
+/* Live Cross-Illumination on Hover inside 9x9 Matrix */
+.mandala-9x9-outer.has-mandala-hover .mandala-mini-block.is-dim-block {
+  opacity: 0.45;
+}
+.mandala-9x9-outer.has-mandala-hover .mandala-mini-block.is-dim-block.is-mandala-cross {
+  opacity: 1;
+  border-color: var(--dim-color, #2B5F8C);
+  box-shadow:
+    0 0 0 2.5px color-mix(in srgb, var(--dim-color, #2B5F8C) 32%, transparent),
+    0 10px 24px color-mix(in srgb, var(--dim-color, #2B5F8C) 24%, transparent);
+  transform: scale(1.018);
+  z-index: 4;
+}
+.mandala-9x9-outer.has-mandala-hover .mandala-9-cell.is-core-dim.is-mandala-cross {
+  transform: scale(1.06);
+  box-shadow: 0 4px 12px color-mix(in srgb, var(--dim-color, #2B5F8C) 38%, transparent);
+  z-index: 4;
+}
+
+.mandala-9-cell {
+  position: relative;
+  overflow: hidden;
+  border-radius: 8px;
+  padding: 5px 5px;
+  min-height: 66px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  text-align: center;
+  font-size: 0.68rem;
+  line-height: 1.25;
+  transition: transform 0.16s var(--spring), box-shadow 0.16s ease, border-color 0.15s ease;
+}
+.mandala-9-cell.is-grand-center {
+  background: linear-gradient(145deg, #FFFDF7, #F1DFB6);
+  border: 1.5px solid #B6955E;
+}
+.mandala-9-kicker {
+  font-size: 0.56rem;
+  font-weight: 700;
+  color: #826436;
+  letter-spacing: 0.06em;
+}
+.mandala-9-center-input {
+  width: 100%;
+  border: none;
+  background: rgba(255, 255, 255, 0.72);
+  border-radius: 5px;
+  padding: 3px 3px;
+  text-align: center;
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: #3A2E1E;
+}
+.mandala-9-center-input:focus {
+  outline: 1.5px solid #9E7C48;
+  background: #FFFFFF;
+}
+
+.mandala-9-cell.is-core-dim {
+  background: color-mix(in srgb, var(--dim-color, #2B5F8C) 16%, #FFFFFF);
+  border: 1.5px solid color-mix(in srgb, var(--dim-color, #2B5F8C) 48%, #FFFFFF);
+  color: color-mix(in srgb, var(--dim-color, #2B5F8C) 94%, #1A1E24);
+}
+.mandala-9-dim-icon {
+  color: var(--dim-color, #2B5F8C);
+  display: inline-flex;
+}
+.mandala-9-dim-name {
+  font-weight: 700;
+  font-size: 0.65rem;
+}
+.mandala-9-dim-pct {
+  font-size: 0.6rem;
+  font-weight: 600;
+  opacity: 0.85;
+}
+
+.mandala-9-cell.is-block-hub {
+  background: var(--dim-color, #2B5F8C);
+  color: #FFFFFF;
+  border: 1.5px solid var(--dim-color, #2B5F8C);
+  box-shadow: 0 2px 8px color-mix(in srgb, var(--dim-color, #2B5F8C) 30%, transparent);
+}
+.mandala-9-hub-name {
+  font-weight: 700;
+  font-size: 0.67rem;
+}
+.mandala-9-hub-meta {
+  font-size: 0.58rem;
+  opacity: 0.88;
+}
+
+.mandala-9-cell.is-action-cell {
+  background: #FFFFFF;
+  border: 1px solid color-mix(in srgb, var(--dim-color, #2B5F8C) 24%, #E6DEC8);
+  color: var(--text);
+  justify-content: space-between;
+  padding: 5px 5px 4px;
+}
+.mandala-9-cell.is-action-cell:hover {
+  border-color: var(--dim-color, #2B5F8C);
+  transform: scale(1.04);
+  z-index: 3;
+  box-shadow: 0 4px 10px rgba(48, 52, 59, 0.12);
+}
+.mandala-9-cell.is-action-cell.is-linked {
+  background: color-mix(in srgb, var(--dim-color, #2B5F8C) 9%, #FFFFFF);
+  border-color: color-mix(in srgb, var(--dim-color, #2B5F8C) 50%, #E6DEC8);
+}
+.mandala-9-cell.is-action-cell.is-empty {
+  color: #B9B0A0;
+  border-style: dashed;
+  justify-content: center;
+}
+.mandala-9-cell.is-action-cell.is-done {
+  background: color-mix(in srgb, var(--dim-color, #2B5F8C) 14%, #FFFFFF);
+}
+.mandala-9-action-text {
+  font-size: 0.64rem;
+  line-height: 1.25;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  width: 100%;
+  word-break: break-word;
+}
+.mandala-9-mini-bar {
+  width: 100%;
+  height: 3px;
+  border-radius: 999px;
+  background: rgba(154, 144, 128, 0.22);
+  overflow: hidden;
+}
+.mandala-9-mini-bar span {
+  display: block;
+  height: 100%;
+  background: var(--dim-color, #2B5F8C);
+  border-radius: 999px;
+}
+.mandala-9-tag-row {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.57rem;
+  color: var(--dim-color, #2B5F8C);
+  font-weight: 700;
+}
+
+.mandala-9x9-footer-links {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+  padding: 10px 12px;
+  border-radius: 11px;
+  background: #FAF7F0;
+  border: 1px solid #EAE1D0;
+}
+.mandala-quick-dim-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 0.74rem;
+  font-weight: 500;
+  background: #FFFFFF;
+  color: color-mix(in srgb, var(--dim-color, #2B5F8C) 92%, #1A1E24);
+  border: 1px solid color-mix(in srgb, var(--dim-color, #2B5F8C) 38%, #E4DCCD);
+  transition: transform 0.16s var(--spring), background 0.15s ease, color 0.15s ease;
+}
+.mandala-quick-dim-btn:hover {
+  background: var(--dim-color, #2B5F8C);
+  color: #FFFFFF;
+  transform: translateY(-1.5px);
+}
+.mandala-quick-dim-btn:hover .journal-dim-dot {
+  background: #FFFFFF;
+}
+
+/* Responsive Mandala for Z Fold Inner (768px) & Z Fold Outer (390px) */
+@media (max-width: 900px) {
+  .journal-full-sheet {
+    padding: 14px 12px;
+  }
+  .mandala-3x3-grid,
+  .mandala-action-grid {
+    gap: 8px;
+  }
+}
+@media (max-width: 560px) {
+  .mandala-3x3-grid,
+  .mandala-action-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 6px;
+  }
+  .mandala-core-cell,
+  .mandala-center-cell,
+  .mandala-action-card,
+  .mandala-action-center {
+    min-height: 112px;
+    padding: 7px 6px;
+    border-radius: 10px;
+  }
+  .mandala-core-zh { font-size: 0.74rem; }
+  .mandala-core-en { display: none; }
+  .mandala-dim-chip { width: 22px; height: 22px; border-radius: 6px; }
+  .mandala-ring-wrap { width: 28px !important; height: 28px !important; }
+  .mandala-ring-svg { width: 28px; height: 28px; }
+  .mandala-ring-label { font-size: 0.54rem; }
+  .mandala-core-foot { flex-direction: column; align-items: flex-start; gap: 3px; font-size: 0.61rem; }
+  .mandala-mini-jump { width: 100%; text-align: center; padding: 2px 4px; font-size: 0.62rem; }
+  .mandala-center-input { font-size: 0.78rem; padding: 4px 3px; }
+  .mandala-center-sub-input { font-size: 0.62rem; }
+  .mandala-slot-input { font-size: 0.72rem; min-height: 40px; }
+  .mandala-action-foot { flex-wrap: wrap; gap: 3px; }
+  .mandala-slot-tool { font-size: 0.6rem; padding: 2px 4px; }
+  .mandala-linked-title { font-size: 0.72rem; }
+  .mandala-action-center-title { font-size: 0.76rem; }
+  .mandala-action-center-en { display: none; }
+  .mandala-center-go-btn { font-size: 0.62rem; padding: 3px 7px; }
+}
+
+/* 20. Floating Quick-Action Speed-Dial Dock (FAB) */
+.quick-fab-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(32, 36, 42, 0.16);
+  backdrop-filter: blur(2px);
+  -webkit-backdrop-filter: blur(2px);
+  z-index: 88;
+  animation: fadeIn 0.16s ease both;
+}
+.quick-fab-wrap {
+  position: fixed;
+  right: 22px;
+  bottom: 24px;
+  z-index: 90;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 10px;
+}
+.quick-fab-menu {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 8px;
+}
+.quick-fab-item {
+  position: relative;
+  overflow: hidden;
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 8px 14px 8px 10px;
+  border-radius: 999px;
+  background: #FFFDF9;
+  border: 1px solid color-mix(in srgb, var(--fab-color, var(--primary)) 32%, #DFD6C7);
+  color: var(--text);
+  font-size: 0.82rem;
+  font-weight: 600;
+  box-shadow: 0 8px 22px rgba(40, 44, 52, 0.14);
+  white-space: nowrap;
+  animation: fabItemPop 0.28s var(--spring) both;
+  animation-delay: calc(var(--fab-idx, 0) * 38ms);
+  transition: transform 0.18s var(--spring), background 0.16s ease, box-shadow 0.18s ease;
+}
+.quick-fab-item:hover {
+  transform: translateX(-4px) scale(1.02);
+  background: #FFFFFF;
+  border-color: var(--fab-color, var(--primary));
+  box-shadow: 0 10px 26px color-mix(in srgb, var(--fab-color, var(--primary)) 22%, rgba(40, 44, 52, 0.14));
+}
+.quick-fab-item-icon {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: var(--fab-color, var(--primary));
+  color: #FFFFFF;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+@keyframes fabItemPop {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.86);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.quick-fab-trigger {
+  position: relative;
+  overflow: hidden;
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #2B5F8C 0%, #526D82 60%, #6E49B3 100%);
+  color: #FFFFFF;
+  border: 2px solid rgba(255, 253, 248, 0.85);
+  box-shadow: 0 10px 26px rgba(43, 95, 140, 0.34), 0 3px 8px rgba(48, 52, 59, 0.16);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.24s var(--spring), box-shadow 0.22s ease;
+}
+.quick-fab-trigger:hover {
+  transform: translateY(-2px) scale(1.06);
+  box-shadow: 0 14px 32px rgba(43, 95, 140, 0.42);
+}
+.quick-fab-trigger.is-open {
+  transform: rotate(45deg);
+  background: #30343B;
+}
+@media (max-width: 900px) {
+  .quick-fab-wrap {
+    right: 14px;
+    bottom: calc(var(--mobile-nav-h) + 14px);
+  }
+  .quick-fab-trigger {
+    width: 46px;
+    height: 46px;
+  }
+}
+
+/* 21. Respect OS Reduced Motion Preference */
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
     animation-duration: 0.01ms !important;
@@ -4168,6 +5226,7 @@ input[type="range"]::-moz-range-thumb {
   }
   .fx-layer { display: none !important; }
 }
+
 
 
   </style>
@@ -4236,6 +5295,7 @@ const ICONS = {
   search: `<circle cx="11" cy="11" r="7.5"/><line x1="20.5" y1="20.5" x2="16.35" y2="16.35"/>`,
   command: `<path d="M18 3a3 3 0 0 0-3 3v12a3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3H6a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3V6a3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3h12a3 3 0 0 0 3-3 3 3 0 0 0-3-3z"/>`,
   zap: `<polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>`,
+  mandala: `<rect x="3" y="3" width="5" height="5" rx="1.1"/><rect x="9.5" y="3" width="5" height="5" rx="1.1"/><rect x="16" y="3" width="5" height="5" rx="1.1"/><rect x="3" y="9.5" width="5" height="5" rx="1.1"/><rect x="9.5" y="9.5" width="5" height="5" rx="1.1" fill="currentColor" fill-opacity="0.22"/><rect x="16" y="9.5" width="5" height="5" rx="1.1"/><rect x="3" y="16" width="5" height="5" rx="1.1"/><rect x="9.5" y="16" width="5" height="5" rx="1.1"/><rect x="16" y="16" width="5" height="5" rx="1.1"/>`,
 
   // 8 Dimension Icons
   briefcase: `<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><line x1="3" y1="13" x2="21" y2="13"/>`,
@@ -5205,6 +6265,122 @@ function getAnnualHabitTotalCheckins(state, bp) {
   return total;
 }
 
+/**
+ * Mandala 9x9 / 3x3 Annual Matrix Helpers
+ * Pulls the user's live active 8 Life Dimensions (name, vivid color, icon, order)
+ * and links each dimension's 8 action slots directly to real Dimension Goals & Action Plans.
+ */
+function getMandalaDimensions(state) {
+  return (state.dimensions || [])
+    .filter((d) => !d.archived)
+    .slice()
+    .sort((a, b) => (a.order || 0) - (b.order || 0))
+    .slice(0, 8);
+}
+
+function getMandalaSlotsForDimension(state, bp, dimId) {
+  const rawList = bp?.mandala?.cells?.[dimId];
+  const goalsById = new Map((state.goals || []).map((g) => [g.id, g]));
+  const slots = [];
+  for (let i = 0; i < 8; i++) {
+    const raw = (Array.isArray(rawList) && rawList[i]) ? rawList[i] : {};
+    const linkedGoalId = raw.linkedGoalId || '';
+    const linkedGoal = linkedGoalId ? (goalsById.get(linkedGoalId) || null) : null;
+    const text = linkedGoal ? linkedGoal.title : String(raw.text || '');
+    const done = linkedGoal ? (linkedGoal.status === 'completed') : Boolean(raw.done);
+    const progress = linkedGoal ? calculateGoalProgress(linkedGoal, state) : (done ? 100 : 0);
+    const nextAction = linkedGoal ? String(linkedGoal.nextAction || '') : '';
+    const isFilled = Boolean(linkedGoal || text.trim());
+    slots.push({
+      index: i,
+      text,
+      done,
+      linkedGoalId: linkedGoal ? linkedGoal.id : '',
+      linkedGoal,
+      progress,
+      nextAction,
+      isFilled,
+    });
+  }
+  return slots;
+}
+
+function getMandalaSummary(state, bp) {
+  const dims = getMandalaDimensions(state);
+  const byDim = {};
+  let totalFilled = 0;
+  let totalDone = 0;
+  let totalLinked = 0;
+  let totalProgressSum = 0;
+
+  for (const d of dims) {
+    const slots = getMandalaSlotsForDimension(state, bp, d.id);
+    const filledCount = slots.filter((s) => s.isFilled).length;
+    const doneCount = slots.filter((s) => s.done).length;
+    const linkedCount = slots.filter((s) => Boolean(s.linkedGoal)).length;
+    const avgSlotProgress = filledCount > 0
+      ? Math.round(slots.filter((s) => s.isFilled).reduce((acc, s) => acc + s.progress, 0) / filledCount)
+      : 0;
+    const dimMetrics = calculateDimensionMetrics(d, state);
+    const dimGoalsCount = (state.goals || []).filter((g) => g.dimensionId === d.id && g.status !== 'archived').length;
+
+    byDim[d.id] = {
+      dimension: d,
+      slots,
+      filledCount,
+      doneCount,
+      linkedCount,
+      dimGoalsCount,
+      actionRate: avgSlotProgress,
+      goalProgress: dimMetrics.goalProgress,
+      combinedRate: filledCount > 0 ? avgSlotProgress : dimMetrics.goalProgress,
+    };
+
+    totalFilled += filledCount;
+    totalDone += doneCount;
+    totalLinked += linkedCount;
+    totalProgressSum += (filledCount > 0 ? avgSlotProgress : 0);
+  }
+
+  const activeDimsWithActions = dims.filter((d) => byDim[d.id].filledCount > 0).length;
+  const overallRate = activeDimsWithActions > 0 ? Math.round(totalProgressSum / activeDimsWithActions) : 0;
+
+  return {
+    dimensions: dims,
+    byDim,
+    totalSlots: dims.length * 8,
+    totalFilled,
+    totalDone,
+    totalLinked,
+    overallRate,
+  };
+}
+
+function getYearProgressStats(year, refDate = new Date()) {
+  const y = Number(year || refDate.getFullYear());
+  const start = new Date(y, 0, 1);
+  const end = new Date(y + 1, 0, 1);
+  const totalDays = Math.round((end - start) / 86400000);
+  const nowDay = new Date(refDate.getFullYear(), refDate.getMonth(), refDate.getDate());
+  if (nowDay < start) {
+    return { year: y, percent: 0, daysPassed: 0, daysRemaining: totalDays, totalDays };
+  }
+  if (nowDay >= end) {
+    return { year: y, percent: 100, daysPassed: totalDays, daysRemaining: 0, totalDays };
+  }
+  const daysPassed = Math.min(totalDays, Math.max(1, Math.floor((nowDay - start) / 86400000) + 1));
+  const daysRemaining = Math.max(0, totalDays - daysPassed);
+  const percent = Number(((daysPassed / totalDays) * 100).toFixed(1));
+  return { year: y, percent, daysPassed, daysRemaining, totalDays };
+}
+
+function getTimeGreeting(refDate = new Date()) {
+  const h = refDate.getHours();
+  if (h >= 5 && h < 12) return { zh: '早安・晨間啟程', en: 'Good Morning', iconName: 'sun' };
+  if (h >= 12 && h < 18) return { zh: '午安・專注推進', en: 'Good Afternoon', iconName: 'sun' };
+  return { zh: '晚安・靜心沉澱', en: 'Good Evening', iconName: 'sparkles' };
+}
+
 // ===== store.js =====
 /* ==========================================================================
    Storage Engine (IndexedDB v2 + Migrations + LocalStorage Prefs)
@@ -5214,7 +6390,7 @@ function getAnnualHabitTotalCheckins(state, bp) {
    ========================================================================== */
 
 const DB_NAME = 'LifeBlueprintDB';
-const DB_SCHEMA_VERSION = 5;
+const DB_SCHEMA_VERSION = 6;
 const PREFS_KEY = 'life_blueprint_prefs_v1';
 const FALLBACK_KEY = 'life_blueprint_fallback_db_v2';
 
@@ -5621,7 +6797,58 @@ function createBlankAnnualBlueprint(year) {
       harvestLine: '',
       expeditionLine: '',
     },
+    mandala: createBlankMandala(),
   };
+}
+
+function createBlankMandala() {
+  return {
+    centerTitle: '',
+    centerSubtitle: '',
+    cells: {},
+  };
+}
+
+function createBlankMandalaSlots() {
+  return Array.from({ length: 8 }, () => ({ text: '', done: false, linkedGoalId: '' }));
+}
+
+function seedMandalaWithExistingGoals(bp, state, { onlyIfEmpty = true } = {}) {
+  if (!bp || !state) return bp;
+  ensureBlueprintJournalShape(bp);
+  const existingKeys = Object.keys(bp.mandala.cells || {});
+  const hasAnyFilled = existingKeys.some((k) =>
+    (bp.mandala.cells[k] || []).some((c) => c && ((c.text && c.text.trim()) || c.linkedGoalId))
+  );
+  if (onlyIfEmpty && hasAnyFilled) return bp;
+
+  const year = Number(bp.year || JOURNAL_MIN_YEAR);
+  const activeDims = (state.dimensions || []).filter((d) => !d.archived).sort((a, b) => (a.order || 0) - (b.order || 0)).slice(0, 8);
+  for (const dim of activeDims) {
+    const slots = Array.isArray(bp.mandala.cells[dim.id]) && bp.mandala.cells[dim.id].length === 8
+      ? bp.mandala.cells[dim.id]
+      : createBlankMandalaSlots();
+    const existingGoalIds = new Set(slots.map((s) => s.linkedGoalId).filter(Boolean));
+    const dimGoals = (state.goals || [])
+      .filter((g) => g.dimensionId === dim.id && g.status !== 'archived' && !existingGoalIds.has(g.id))
+      .sort((a, b) => {
+        const aMatch = Number(a.targetYear) === year ? 0 : 1;
+        const bMatch = Number(b.targetYear) === year ? 0 : 1;
+        if (aMatch !== bMatch) return aMatch - bMatch;
+        const aInProg = a.status === 'in_progress' ? 0 : (a.status === 'planning' ? 1 : 2);
+        const bInProg = b.status === 'in_progress' ? 0 : (b.status === 'planning' ? 1 : 2);
+        return aInProg - bInProg;
+      });
+    let gIdx = 0;
+    for (let i = 0; i < 8 && gIdx < dimGoals.length; i++) {
+      if (!slots[i].linkedGoalId && !String(slots[i].text || '').trim()) {
+        slots[i] = { text: dimGoals[gIdx].title, done: dimGoals[gIdx].status === 'completed', linkedGoalId: dimGoals[gIdx].id };
+        gIdx++;
+      }
+    }
+    bp.mandala.cells[dim.id] = slots;
+  }
+  return bp;
 }
 
 function ensureBlueprintJournalShape(bp) {
@@ -5704,6 +6931,28 @@ function ensureBlueprintJournalShape(bp) {
     lessOf: Array.isArray(bp.helloNextYear?.lessOf) && bp.helloNextYear.lessOf.length ? bp.helloNextYear.lessOf : blank.helloNextYear.lessOf,
     feelings: Array.isArray(bp.helloNextYear?.feelings) && bp.helloNextYear.feelings.length ? bp.helloNextYear.feelings : blank.helloNextYear.feelings,
     moodboard: Array.isArray(bp.helloNextYear?.moodboard) && bp.helloNextYear.moodboard.length ? bp.helloNextYear.moodboard : blank.helloNextYear.moodboard,
+  };
+
+  // Normalize Annual Mandala 9x9 / 3x3 Matrix
+  const rawM = bp.mandala && typeof bp.mandala === 'object' ? bp.mandala : {};
+  const normCells = {};
+  if (rawM.cells && typeof rawM.cells === 'object') {
+    for (const [dimId, arr] of Object.entries(rawM.cells)) {
+      const list = Array.isArray(arr) ? arr : [];
+      normCells[dimId] = Array.from({ length: 8 }, (_, idx) => {
+        const it = list[idx] && typeof list[idx] === 'object' ? list[idx] : {};
+        return {
+          text: String(it.text || ''),
+          done: Boolean(it.done),
+          linkedGoalId: String(it.linkedGoalId || ''),
+        };
+      });
+    }
+  }
+  bp.mandala = {
+    centerTitle: String(rawM.centerTitle || ''),
+    centerSubtitle: String(rawM.centerSubtitle || ''),
+    cells: normCells,
   };
 
   return bp;
@@ -6984,9 +8233,36 @@ function createDemoState() {
   bpCur.months[11].glanceDays = { 15: '📖原著閱讀達成' };
   bpCur.months[12].glanceDays = { 10: '🎂生日慶祝', 28: '🌙歲末覆盤' };
 
+  // Demo Annual Mandala 9x9: auto-links existing goals from all 8 dimensions + sample custom actions
+  bpCur.mandala = createBlankMandala();
+  bpCur.mandala.centerTitle = `${currentYear} 從容豐盛藍圖`;
+  bpCur.mandala.centerSubtitle = '點擊此處可自行取名年度核心';
+  seedMandalaWithExistingGoals(bpCur, base, { onlyIfEmpty: false });
+  const demoMandalaExtras = {
+    dim_career: ['每日 6:30 晨寫 45 分鐘', '建立靈感卡片盒筆記'],
+    dim_wealth: ['每月 1 號指數 ETF 定期投入', '季度資產配置與現金流盤點'],
+    dim_health: ['每週兩次核心與肌力訓練', '每晚 23:30 前入睡達標'],
+    dim_relationships: ['每月兩次無手機深度約會', '每月安排一次家人溫暖聚餐'],
+    dim_growth: ['每週閱讀 1 章日文原文書', '每週五傍晚練琴 45 分鐘'],
+    dim_travel: ['整理旅程底片冊與風格筆記', '規劃下一次秋季慢旅路線'],
+    dim_lifestyle: ['每月一次書房斷捨離與佈置', '週末手沖咖啡與閱讀儀式'],
+    dim_wellbeing: ['每日睡前 10 分鐘感恩手帳', '每週一次無螢幕山林散步'],
+  };
+  for (const [dId, extras] of Object.entries(demoMandalaExtras)) {
+    const slots = bpCur.mandala.cells[dId] || createBlankMandalaSlots();
+    let eIdx = 0;
+    for (let i = 0; i < 8 && eIdx < extras.length; i++) {
+      if (!slots[i].linkedGoalId && !String(slots[i].text || '').trim()) {
+        slots[i] = { text: extras[eIdx], done: eIdx === 0 && dId === 'dim_lifestyle', linkedGoalId: '' };
+        eIdx++;
+      }
+    }
+    bpCur.mandala.cells[dId] = slots;
+  }
+
   bpCur.isDemo = true;
 
-  // Ready-to-write 2027 Annual Blueprint (with blank writable 2027 Year at a Glance sheet!)
+  // Ready-to-write 2027 Annual Blueprint (blank Mandala & 2027 Year at a Glance ready to name & write!)
   const nextYearNum = Math.max(2027, currentYear + 1);
   const bpNext = createBlankAnnualBlueprint(nextYearNum);
   bpNext.theme = '輕盈、澄澈、溫潤與篤定';
@@ -7136,12 +8412,19 @@ const StorageEngine = {
     }
     s.annualBlueprints.sort((a, b) => Number(a.year) - Number(b.year));
 
+    if (prevVersion < 6) {
+      const bp2026 = s.annualBlueprints.find((bp) => Number(bp.year) === 2026);
+      if (bp2026) {
+        seedMandalaWithExistingGoals(bp2026, s, { onlyIfEmpty: true });
+      }
+    }
+
     if (prevVersion < DB_SCHEMA_VERSION) {
       s.migrationLog = Array.isArray(s.migrationLog) ? s.migrationLog : [];
       s.migrationLog.push({
         version: DB_SCHEMA_VERSION,
         date: new Date().toISOString(),
-        note: `Migrated data schema from v${prevVersion} to v${DB_SCHEMA_VERSION} (2026 & 2027 Year at a Glance direct-write tables, custom monthly habits, >=2026/09 tracking)`,
+        note: `Migrated data schema from v${prevVersion} to v${DB_SCHEMA_VERSION} (Annual Mandala 9x9 linked to 8 Life Dimensions, 2026 & 2027 Year at a Glance, custom monthly habits)`,
       });
       s.schemaVersion = DB_SCHEMA_VERSION;
     }
@@ -8762,36 +10045,54 @@ const ViewsMain = {
         ${this.renderDemoBanner(state)}
 
         <!-- Editorial Vision Hero -->
-        <section class="hero-vision-card">
-          <div>
-            <div class="hero-tagline">Personal Life Vision · ${currentYear} 年度藍圖</div>
-            <div class="hero-vision-quote">「${escapeHtml(state.profile.lifeVision || '設計屬於自己的理想人生。')}」</div>
-            <div class="hero-theme-row">
-              <span class="badge" style="background:var(--gold-soft);color:#7D6239;padding:4px 12px">${icon('sparkles', 13)} 年度主題：${escapeHtml(state.profile.annualTheme || '尚未設定')}</span>
-              <span>·</span>
-              <span>你好，<strong>${escapeHtml(state.profile.name || '旅人')}</strong></span>
-            </div>
-          </div>
-          <div class="hero-age-box">
-            <div style="display:flex;justify-content:space-between;align-items:center">
-              <span style="font-size:0.76rem;color:var(--text-muted);letter-spacing:0.06em;text-transform:uppercase">Current Chapter</span>
-              <span class="badge" style="background:var(--primary-soft);color:var(--primary)">${currentYear} 年度</span>
-            </div>
-            <div class="hero-age-number">
-              <span class="hero-age-big num">${age !== null ? age : '—'}</span>
+        ${(() => {
+          const greeting = getTimeGreeting();
+          const yearProg = getYearProgressStats(currentYear);
+          return `
+            <section class="hero-vision-card">
               <div>
-                <div style="font-size:0.95rem;font-weight:600">歲 · 第 ${lifeYear ?? '—'} 個人生年度</div>
-                <div style="font-size:0.75rem;color:var(--text-muted)">出生日期：${escapeHtml(state.profile.birthdate || '未設定')}</div>
+                <div class="hero-tagline">
+                  <span class="hero-greeting-pill">${icon(greeting.iconName, 12)} ${greeting.zh}</span>
+                  <span>Personal Life Vision · ${currentYear} 年度藍圖</span>
+                </div>
+                <div class="hero-vision-quote">「${escapeHtml(state.profile.lifeVision || '設計屬於自己的理想人生。')}」</div>
+                <div class="hero-theme-row">
+                  <span class="badge" style="background:var(--gold-soft);color:#7D6239;padding:4px 12px">${icon('sparkles', 13)} 年度主題：${escapeHtml(state.profile.annualTheme || '尚未設定')}</span>
+                  <span>·</span>
+                  <span>你好，<strong>${escapeHtml(state.profile.name || '旅人')}</strong></span>
+                </div>
               </div>
-            </div>
-            <div style="display:flex;gap:14px;padding-top:8px;border-top:1px solid var(--border);font-size:0.79rem;color:var(--text-secondary)">
-              <span>平均目標達成：<strong class="num" style="color:var(--primary)">${avgProgress}%</strong></span>
-              <span>平均生活滿意：<strong class="num" style="color:var(--gold-deep)">${avgSatisfaction} / 10</strong></span>
-            </div>
-          </div>
-        </section>
+              <div class="hero-age-box">
+                <div style="display:flex;justify-content:space-between;align-items:center">
+                  <span style="font-size:0.76rem;color:var(--text-muted);letter-spacing:0.06em;text-transform:uppercase">Current Chapter</span>
+                  <span class="badge" style="background:var(--primary-soft);color:var(--primary)">${currentYear} 年度</span>
+                </div>
+                <div class="hero-age-number">
+                  <span class="hero-age-big num">${age !== null ? age : '—'}</span>
+                  <div>
+                    <div style="font-size:0.95rem;font-weight:600">歲 · 第 ${lifeYear ?? '—'} 個人生年度</div>
+                    <div style="font-size:0.75rem;color:var(--text-muted)">出生日期：${escapeHtml(state.profile.birthdate || '未設定')}</div>
+                  </div>
+                </div>
+                <div class="hero-year-progress">
+                  <div style="display:flex;justify-content:space-between;align-items:center;font-size:0.72rem;color:var(--text-secondary);margin-bottom:4px">
+                    <span>${currentYear} 年度時間進度</span>
+                    <span class="num"><strong style="color:var(--primary)">${yearProg.percent}%</strong> · 剩餘 ${yearProg.daysRemaining} 天</span>
+                  </div>
+                  <div class="progress-track" style="height:5px">
+                    <div class="progress-fill" style="width:${yearProg.percent}%;background:linear-gradient(90deg,var(--primary),var(--gold))"></div>
+                  </div>
+                </div>
+                <div style="display:flex;gap:14px;padding-top:8px;border-top:1px solid var(--border);font-size:0.79rem;color:var(--text-secondary)">
+                  <span>平均目標達成：<strong class="num" style="color:var(--primary)">${avgProgress}%</strong></span>
+                  <span>平均生活滿意：<strong class="num" style="color:var(--gold-deep)">${avgSatisfaction} / 10</strong></span>
+                </div>
+              </div>
+            </section>
+          `;
+        })()}
 
-        <!-- Analog Journal Book Opener Strip (月視角 · 季視角 · 年視角) -->
+        <!-- Analog Journal Book Opener Strip (月視角 · 季視角 · 年一覽 · 曼陀羅九宮格) -->
         ${(() => {
           const rawMonth = new Date().getMonth() + 1;
           const clampedM = clampJournalYearMonth(currentYear, rawMonth);
@@ -8799,32 +10100,41 @@ const ViewsMain = {
           const bookYear = Math.max(JOURNAL_MIN_YEAR, currentYear);
           const curBp = ensureBlueprintJournalShape((state.annualBlueprints || []).find((b) => Number(b.year) === clampedM.year) || createBlankAnnualBlueprint(clampedM.year));
           const curHabitStat = getUnifiedMonthlyHabits(state, curBp, clampedM.year, clampedM.month);
+          const mandalaSum = getMandalaSummary(state, curBp);
           const qMeta = JOURNAL_QUARTER_META[clampedQ.quarter];
           return `
-            <section class="overview-journal-strip" aria-label="手帳書頁視角快速入口">
+            <section class="overview-journal-strip" aria-label="手帳書頁與曼陀羅快速入口">
               <button type="button" class="journal-quick-card q-month" data-action="goto-journal-month" data-year="${clampedM.year}" data-month="${clampedM.month}">
                 <div style="min-width:0">
-                  <div style="font-size:0.68rem;letter-spacing:0.08em;color:#2B5F8C;font-weight:600">MONTHLY JOURNAL · 翻開書頁</div>
-                  <div style="font-size:0.98rem;font-weight:600;color:var(--text);margin-top:2px">月視角手帳｜${clampedM.year} 年 ${clampedM.month} 月</div>
-                  <div style="font-size:0.76rem;color:var(--text-secondary);margin-top:3px">微習慣達成 <strong class="num" style="color:#2E8B57">${curHabitStat.overallRate}%</strong>（自 2026/09 起可自訂）</div>
+                  <div style="font-size:0.67rem;letter-spacing:0.08em;color:#2B5F8C;font-weight:600">MONTHLY · 翻開月手帳</div>
+                  <div style="font-size:0.95rem;font-weight:600;color:var(--text);margin-top:2px">月視角｜${clampedM.year}/${String(clampedM.month).padStart(2, '0')}</div>
+                  <div style="font-size:0.74rem;color:var(--text-secondary);margin-top:3px">微習慣 <strong class="num" style="color:#2E8B57">${curHabitStat.overallRate}%</strong>（可自訂）</div>
                 </div>
-                <span style="color:#2B5F8C;flex-shrink:0">${icon('notebook', 22)}</span>
+                <span style="color:#2B5F8C;flex-shrink:0">${icon('notebook', 21)}</span>
               </button>
               <button type="button" class="journal-quick-card q-quarter" data-action="goto-journal-quarter" data-year="${clampedQ.year}" data-quarter="${clampedQ.quarter}">
                 <div style="min-width:0">
-                  <div style="font-size:0.68rem;letter-spacing:0.08em;color:#0E8A9E;font-weight:600">QUARTERLY JOURNAL · 季節切片</div>
-                  <div style="font-size:0.98rem;font-weight:600;color:var(--text);margin-top:2px">季視角手帳｜${clampedQ.year} ${clampedQ.quarter} ${qMeta.season}</div>
-                  <div style="font-size:0.76rem;color:var(--text-secondary);margin-top:3px">${qMeta.range} · 故事索引與底片記憶牆</div>
+                  <div style="font-size:0.67rem;letter-spacing:0.08em;color:#0E8A9E;font-weight:600">QUARTERLY · 季節切片</div>
+                  <div style="font-size:0.95rem;font-weight:600;color:var(--text);margin-top:2px">季視角｜${clampedQ.year} ${clampedQ.quarter}</div>
+                  <div style="font-size:0.74rem;color:var(--text-secondary);margin-top:3px">${qMeta.season} · 故事索引與底片牆</div>
                 </div>
-                <span style="color:#0E8A9E;flex-shrink:0">${icon('quarterGrid', 22)}</span>
+                <span style="color:#0E8A9E;flex-shrink:0">${icon('quarterGrid', 21)}</span>
               </button>
               <button type="button" class="journal-quick-card q-annual" data-action="goto-annual-year" data-year="${bookYear}">
                 <div style="min-width:0">
-                  <div style="font-size:0.68rem;letter-spacing:0.08em;color:#C4831D;font-weight:600">ANNUAL BOOK · 2026 & 2027 一覽表</div>
-                  <div style="font-size:0.98rem;font-weight:600;color:var(--text);margin-top:2px">年視角紀念冊｜${bookYear} 全年一覽</div>
-                  <div style="font-size:0.76rem;color:var(--text-secondary);margin-top:3px">31日手寫一覽表 · ${curBp.myYear?.keyword ? `代表字「${escapeHtml(curBp.myYear.keyword)}」` : `達成率 ${annualStats.rate}%`}</div>
+                  <div style="font-size:0.67rem;letter-spacing:0.08em;color:#C4831D;font-weight:600">ANNUAL · 31日一覽表</div>
+                  <div style="font-size:0.95rem;font-weight:600;color:var(--text);margin-top:2px">年視角｜${bookYear} 一覽表</div>
+                  <div style="font-size:0.74rem;color:var(--text-secondary);margin-top:3px">2026 & 2027 直接書寫同步</div>
                 </div>
-                <span style="color:#C4831D;flex-shrink:0">${icon('bookOpen', 22)}</span>
+                <span style="color:#C4831D;flex-shrink:0">${icon('bookOpen', 21)}</span>
+              </button>
+              <button type="button" class="journal-quick-card q-mandala" data-action="goto-annual-mandala" data-year="${bookYear}">
+                <div style="min-width:0">
+                  <div style="font-size:0.67rem;letter-spacing:0.08em;color:#6E49B3;font-weight:600">MANDALA 9×9 · 八大維度連動</div>
+                  <div style="font-size:0.95rem;font-weight:600;color:var(--text);margin-top:2px">曼陀羅九宮格｜${bookYear}</div>
+                  <div style="font-size:0.74rem;color:var(--text-secondary);margin-top:3px">${curBp.mandala?.centerTitle ? `核心「${escapeHtml(curBp.mandala.centerTitle)}」` : `已填 ${mandalaSum.totalFilled}/64 格・點此取名`}</div>
+                </div>
+                <span style="color:#6E49B3;flex-shrink:0">${icon('mandala', 21)}</span>
               </button>
             </section>
           `;
@@ -10813,11 +12123,12 @@ const ViewsJournal = {
   renderDimensionLegend(state) {
     const activeDims = (state.dimensions || []).filter((d) => !d.archived);
     return `
-      <div class="journal-dim-legend" aria-label="八大人生維度色彩圖例">
+      <div class="journal-dim-legend" aria-label="八大人生維度色彩圖例（滑鼠懸停可跨頁高亮同維度項目）">
         <span style="font-size:0.71rem;color:var(--text-muted);font-weight:600;margin-right:2px;white-space:nowrap">維度色：</span>
         ${activeDims.map((d) => `
           <button type="button" class="journal-dim-pill" style="--dim-color:${escapeHtml(d.color)}"
-            data-action="goto-dimension" data-id="${escapeHtml(d.id)}" title="點擊前往「${escapeHtml(d.zh)}」維度">
+            data-dim-id="${escapeHtml(d.id)}"
+            data-action="goto-dimension" data-id="${escapeHtml(d.id)}" title="懸停可高亮同維度項目・點擊前往「${escapeHtml(d.zh)}」">
             <span class="journal-dim-dot"></span>
             <span>${escapeHtml(d.zh)}</span>
           </button>
@@ -10826,7 +12137,7 @@ const ViewsJournal = {
     `;
   },
 
-  renderBookShell({ activeView, flipControlsHtml, subBarHtml = '', bookHeaderHtml = '', pageExtraClass = '', leftPageHtml, rightPageHtml, state }) {
+  renderBookShell({ activeView, flipControlsHtml, subBarHtml = '', bookHeaderHtml = '', pageExtraClass = '', leftPageHtml = '', rightPageHtml = '', fullBodyHtml = '', state }) {
     return `
       <div class="journal-page-wrap">
         ${ViewsMain.renderDemoBanner(state)}
@@ -10859,17 +12170,29 @@ const ViewsJournal = {
         <div class="journal-book-cover">
           ${subBarHtml}
           ${bookHeaderHtml}
-          <div class="journal-spread-wrap">
-            <div class="journal-bookmark-ribbon" aria-hidden="true"></div>
-            <div class="journal-spread">
-              <section class="journal-page journal-page-left ${pageExtraClass}" aria-label="手帳左頁">
-                ${leftPageHtml}
-              </section>
-              <section class="journal-page journal-page-right ${pageExtraClass}" aria-label="手帳右頁">
-                ${rightPageHtml}
-              </section>
-            </div>
-          </div>
+          ${fullBodyHtml
+            ? `
+              <div class="journal-spread-wrap is-full-sheet">
+                <div class="journal-bookmark-ribbon" aria-hidden="true"></div>
+                <section class="journal-page journal-full-sheet ${pageExtraClass}" aria-label="手帳全景頁">
+                  ${fullBodyHtml}
+                </section>
+              </div>
+            `
+            : `
+              <div class="journal-spread-wrap">
+                <div class="journal-bookmark-ribbon" aria-hidden="true"></div>
+                <div class="journal-spread">
+                  <section class="journal-page journal-page-left ${pageExtraClass}" aria-label="手帳左頁">
+                    ${leftPageHtml}
+                  </section>
+                  <section class="journal-page journal-page-right ${pageExtraClass}" aria-label="手帳右頁">
+                    ${rightPageHtml}
+                  </section>
+                </div>
+              </div>
+            `
+          }
         </div>
       </div>
     `;
@@ -10967,7 +12290,7 @@ const ViewsJournal = {
                   </div>
                   ${visible.map((ev) => {
                     const dim = this.getDimension(state, ev.dimensionId);
-                    return `<div class="cal-event-pill" style="--dim-color:${escapeHtml(dim.color)}" title="${escapeHtml(ev.tag)} ${escapeHtml(ev.text)}">${escapeHtml(ev.tag)} ${escapeHtml(ev.text)}</div>`;
+                    return `<div class="cal-event-pill" data-dim-id="${escapeHtml(dim.id)}" style="--dim-color:${escapeHtml(dim.color)}" title="${escapeHtml(ev.tag)} ${escapeHtml(ev.text)}">${escapeHtml(ev.tag)} ${escapeHtml(ev.text)}</div>`;
                   }).join('')}
                   ${overflow > 0 ? `<div class="cal-more-count">+${overflow} 項</div>` : ''}
                 </button>
@@ -11123,7 +12446,7 @@ const ViewsJournal = {
                   ${habitData.rows.map((row) => {
                     const dim = this.getDimension(state, row.dimensionId);
                     return `
-                      <tr>
+                      <tr data-dim-id="${escapeHtml(dim.id)}">
                         <td class="habit-name-col">
                           <div style="display:flex;align-items:center;gap:5px;min-width:0">
                             <span class="journal-dim-dot" style="--dim-color:${escapeHtml(dim.color)}" title="${escapeHtml(dim.zh)}"></span>
@@ -11583,7 +12906,7 @@ const ViewsJournal = {
             const metrics = calculateDimensionMetrics(d, state);
             const dimActiveGoals = (state.goals || []).filter((g) => g.dimensionId === d.id && g.status === 'in_progress').slice(0, 2);
             return `
-              <div class="journal-dim-card" style="--dim-color:${escapeHtml(d.color)}">
+              <div class="journal-dim-card" data-dim-id="${escapeHtml(d.id)}" style="--dim-color:${escapeHtml(d.color)}">
                 <div style="display:flex;align-items:center;justify-content:space-between;gap:6px">
                   <button type="button" style="display:flex;align-items:center;gap:6px;font-weight:600;font-size:0.82rem;color:${escapeHtml(d.color)};text-align:left"
                     data-action="goto-dimension" data-id="${escapeHtml(d.id)}">
@@ -11680,7 +13003,7 @@ const ViewsJournal = {
   },
 
   /* ========================================================================
-     3. ANNUAL JOURNAL SPREAD (年視角｜年度人生紀念冊 5 大章節雙頁翻閱)
+     3. ANNUAL JOURNAL SPREAD (年視角｜年度人生紀念冊 6 大章節雙頁翻閱)
      ======================================================================== */
   renderAnnualSpread(state, ui) {
     const availableYears = Array.from(new Set([
@@ -11696,10 +13019,11 @@ const ViewsJournal = {
 
     const chapters = [
       { id: 'glance', num: '01', label: '全年一覽表 Year at a Glance' },
-      { id: 'myyear', num: '02', label: '扉頁 MY YEAR' },
-      { id: 'goals', num: '03', label: '年度目標 & 延續' },
-      { id: 'wrapped', num: '04', label: '年度總結 & 對話' },
-      { id: 'letter', num: '05', label: `家書 & HELLO ${year + 1}` },
+      { id: 'mandala', num: '02', label: '曼陀羅九宮格 Mandala' },
+      { id: 'myyear', num: '03', label: '扉頁 MY YEAR' },
+      { id: 'goals', num: '04', label: '年度目標 & 延續' },
+      { id: 'wrapped', num: '05', label: '年度總結 & 對話' },
+      { id: 'letter', num: '06', label: `家書 & HELLO ${year + 1}` },
     ];
     const chIdx = Math.max(0, chapters.findIndex((c) => c.id === chapter));
 
@@ -11725,10 +13049,19 @@ const ViewsJournal = {
       </div>
     `;
 
-    let pages;
+    let pages = { left: '', right: '' };
     let bookHeaderHtml = '';
     let pageExtraClass = '';
+    let fullBodyHtml = '';
     switch (chapter) {
+      case 'mandala': {
+        const res = this._renderAnnualMandala(state, bp, year, ui);
+        pages = { left: res.left || '', right: res.right || '' };
+        bookHeaderHtml = res.bookHeaderHtml || '';
+        pageExtraClass = res.pageExtraClass || '';
+        fullBodyHtml = res.fullBodyHtml || '';
+        break;
+      }
       case 'myyear': pages = this._renderAnnualMyYear(state, bp, year, ageInYear); break;
       case 'goals': pages = this._renderAnnualGoals(state, bp, year); break;
       case 'wrapped': pages = this._renderAnnualWrapped(state, bp, year); break;
@@ -11751,8 +13084,445 @@ const ViewsJournal = {
       pageExtraClass,
       leftPageHtml: pages.left,
       rightPageHtml: pages.right,
+      fullBodyHtml,
       state,
     });
+  },
+
+  /* Animated SVG Circular Progress Ring for Mandala Cells */
+  _renderMandalaRing(percent, color, size = 36) {
+    const pct = clamp(Number(percent || 0), 0, 100);
+    const stroke = 3.2;
+    const r = (size - stroke * 2) / 2;
+    const c = 2 * Math.PI * r;
+    const dashOffset = c * (1 - pct / 100);
+    return `
+      <span class="mandala-ring-wrap" style="width:${size}px;height:${size}px" aria-hidden="true">
+        <svg class="mandala-ring-svg" width="${size}" height="${size}" viewBox="0 0 ${size} ${size}">
+          <circle class="mandala-ring-bg" cx="${size / 2}" cy="${size / 2}" r="${r.toFixed(2)}" stroke-width="${stroke}"/>
+          <circle class="mandala-ring-fg" cx="${size / 2}" cy="${size / 2}" r="${r.toFixed(2)}" stroke-width="${stroke}"
+            stroke="${escapeHtml(color)}"
+            stroke-dasharray="${c.toFixed(2)}"
+            stroke-dashoffset="${dashOffset.toFixed(2)}"/>
+        </svg>
+        <span class="mandala-ring-label num" style="color:${escapeHtml(color)}">${Math.round(pct)}%</span>
+      </span>
+    `;
+  },
+
+  /* Annual Chapter 02: MANDALA 9x9 / 3x3 LIFE MATRIX
+     - Center cell freely named by user (centerTitle & centerSubtitle)
+     - 8 surrounding cells automatically pull live existing Life Dimensions & exact vivid colors
+     - Direct bidirectional link to each Dimension's Action Plan & Goals
+     - Toggle between Dual-Page Spread Editor & Panoramic 9x9 (81-cell) Full Matrix */
+  _renderAnnualMandala(state, bp, year, ui = {}) {
+    const summary = getMandalaSummary(state, bp);
+    const dims = summary.dimensions;
+    const mode = ui.mandalaMode === 'full9x9' ? 'full9x9' : 'spread';
+    const selectedDim = dims.find((d) => d.id === ui.mandalaDimId) || dims[0];
+    const selectedInfo = selectedDim ? summary.byDim[selectedDim.id] : null;
+    const mandalaData = bp.mandala || createBlankMandala();
+    const posToOuterIdx = [0, 1, 2, 3, -1, 4, 5, 6, 7];
+
+    const bookHeaderHtml = `
+      <div class="mandala-top-banner">
+        <div class="mandala-banner-left">
+          <div class="mandala-banner-title">
+            ${icon('mandala', 17)} <span>${year} MANDALA 9×9 ｜ 年度人生曼陀羅九宮格</span>
+          </div>
+          <div class="mandala-banner-metrics">
+            <span class="mandala-metric-chip">已填寫 <strong class="num">${summary.totalFilled}</strong>/${summary.totalSlots} 格</span>
+            <span class="mandala-metric-chip">連結維度目標 <strong class="num">${summary.totalLinked}</strong> 項</span>
+            <span class="mandala-metric-chip">整體進度 <strong class="num">${summary.overallRate}%</strong></span>
+          </div>
+        </div>
+        <div class="mandala-banner-controls">
+          <div class="segmented" style="background:rgba(255,255,255,0.14);border-color:rgba(255,255,255,0.22);padding:2px">
+            <button type="button" class="segmented-btn ${mode === 'spread' ? 'active' : ''}"
+              style="padding:4px 11px;font-size:0.74rem;${mode !== 'spread' ? 'color:rgba(255,255,255,0.88)' : ''}"
+              data-action="set-mandala-mode" data-mode="spread">📖 雙頁精細編輯</button>
+            <button type="button" class="segmented-btn ${mode === 'full9x9' ? 'active' : ''}"
+              style="padding:4px 11px;font-size:0.74rem;${mode !== 'full9x9' ? 'color:rgba(255,255,255,0.88)' : ''}"
+              data-action="set-mandala-mode" data-mode="full9x9">❖ 9×9 全景曼陀羅</button>
+          </div>
+          <button type="button" class="btn btn-sm mandala-sync-btn"
+            data-action="sync-mandala-dim-goals" data-year="${year}"
+            title="將八大維度尚未放入九宮格的現有目標自動填入空格">
+            ${icon('sparkles', 13)} 自動帶入維度目標
+          </button>
+        </div>
+      </div>
+    `;
+
+    /* ---------------- MODE B: PANORAMIC 9x9 (81 CELLS) ---------------- */
+    if (mode === 'full9x9') {
+      const fullBlocksHtml = posToOuterIdx.map((outerDimIdx) => {
+        if (outerDimIdx === -1) {
+          // Center 3x3 Core Block (Custom Center + 8 Vivid Dimensions)
+          return `
+            <div class="mandala-mini-block is-core-block" aria-label="核心九宮格">
+              ${posToOuterIdx.map((innerDimIdx) => {
+                if (innerDimIdx === -1) {
+                  return `
+                    <div class="mandala-9-cell is-grand-center">
+                      <span class="mandala-9-kicker">${year} 核心</span>
+                      <input type="text" class="mandala-9-center-input"
+                        value="${escapeHtml(mandalaData.centerTitle || '')}"
+                        placeholder="點此取名..."
+                        aria-label="${year} 曼陀羅正中間核心名稱"
+                        data-action="update-mandala-center" data-year="${year}"/>
+                    </div>
+                  `;
+                }
+                const d = dims[innerDimIdx];
+                if (!d) return `<div class="mandala-9-cell is-empty"></div>`;
+                const info = summary.byDim[d.id];
+                return `
+                  <button type="button" class="mandala-9-cell is-core-dim"
+                    style="--dim-color:${escapeHtml(d.color)}"
+                    data-dim-id="${escapeHtml(d.id)}"
+                    data-mandala-dim="${escapeHtml(d.id)}"
+                    data-action="select-mandala-dim" data-id="${escapeHtml(d.id)}" data-switch-spread="1"
+                    title="懸停高亮外圈區塊・點擊展開「${escapeHtml(d.zh)}」行動九宮格">
+                    <span class="mandala-9-dim-icon">${icon(d.icon, 13)}</span>
+                    <span class="mandala-9-dim-name">${escapeHtml(d.zh)}</span>
+                    <span class="mandala-9-dim-pct num">${info.combinedRate}%</span>
+                  </button>
+                `;
+              }).join('')}
+            </div>
+          `;
+        }
+
+        const d = dims[outerDimIdx];
+        if (!d) return `<div class="mandala-mini-block"></div>`;
+        const info = summary.byDim[d.id];
+        return `
+          <div class="mandala-mini-block is-dim-block"
+            style="--dim-color:${escapeHtml(d.color)}"
+            data-dim-id="${escapeHtml(d.id)}"
+            data-mandala-dim="${escapeHtml(d.id)}">
+            ${posToOuterIdx.map((slotIdx) => {
+              if (slotIdx === -1) {
+                return `
+                  <button type="button" class="mandala-9-cell is-block-hub"
+                    style="--dim-color:${escapeHtml(d.color)}"
+                    data-action="select-mandala-dim" data-id="${escapeHtml(d.id)}" data-switch-spread="1"
+                    title="點擊進入「${escapeHtml(d.zh)}」精細編輯">
+                    <span class="mandala-9-hub-icon">${icon(d.icon, 14)}</span>
+                    <span class="mandala-9-hub-name">${escapeHtml(d.zh)}</span>
+                    <span class="mandala-9-hub-meta num">${info.filledCount}/8 · ${info.combinedRate}%</span>
+                  </button>
+                `;
+              }
+              const slot = info.slots[slotIdx];
+              if (slot.linkedGoal) {
+                return `
+                  <button type="button" class="mandala-9-cell is-action-cell is-linked ${slot.done ? 'is-done' : ''}"
+                    style="--dim-color:${escapeHtml(d.color)}"
+                    data-action="open-goal-detail" data-id="${escapeHtml(slot.linkedGoal.id)}"
+                    title="${escapeHtml(slot.text)}（已連結目標・進度 ${slot.progress}%・點擊檢視行動計畫）">
+                    <span class="mandala-9-action-text">${escapeHtml(slot.text)}</span>
+                    <span class="mandala-9-mini-bar"><span style="width:${slot.progress}%"></span></span>
+                    <span class="mandala-9-tag-row"><span>🔗</span><span class="num">${slot.progress}%</span></span>
+                  </button>
+                `;
+              }
+              return `
+                <button type="button" class="mandala-9-cell is-action-cell ${slot.isFilled ? 'is-filled' : 'is-empty'} ${slot.done ? 'is-done' : ''}"
+                  style="--dim-color:${escapeHtml(d.color)}"
+                  data-action="select-mandala-dim" data-id="${escapeHtml(d.id)}" data-switch-spread="1"
+                  title="${slot.isFilled ? escapeHtml(slot.text) : `點擊前往「${escapeHtml(d.zh)}」填寫行動 #${slotIdx + 1}`}">
+                  <span class="mandala-9-action-text">${slot.isFilled ? `${slot.done ? '✓ ' : ''}${escapeHtml(slot.text)}` : `+ 行動 ${slotIdx + 1}`}</span>
+                </button>
+              `;
+            }).join('')}
+          </div>
+        `;
+      }).join('');
+
+      const fullBodyHtml = `
+        <div class="journal-page-folio">
+          <span>${year} FULL 9×9 MANDALA CHART · 81 CELLS</span>
+          <span>懸停中心維度可跨區點亮外圍 3×3 行動計畫・點擊已連結目標直達詳情</span>
+        </div>
+
+        <div class="mandala-9x9-scroll">
+          <div class="mandala-9x9-outer" id="mandala-9x9-matrix">
+            ${fullBlocksHtml}
+          </div>
+        </div>
+
+        <div class="mandala-9x9-footer-links">
+          <span style="font-size:0.75rem;color:var(--text-muted);font-weight:600">直達維度行動計畫：</span>
+          ${dims.map((d) => `
+            <button type="button" class="mandala-quick-dim-btn"
+              style="--dim-color:${escapeHtml(d.color)}"
+              data-dim-id="${escapeHtml(d.id)}"
+              data-action="goto-dimension" data-id="${escapeHtml(d.id)}">
+              <span class="journal-dim-dot"></span>
+              <span>${escapeHtml(d.zh)}</span>
+              <span style="opacity:0.75">→</span>
+            </button>
+          `).join('')}
+        </div>
+
+        <div class="journal-page-footer">
+          <span>正中間可隨時自行取名，八大外圍九宮格顏色與現有維度即時同步。</span>
+          <span class="journal-page-num">— 9×9 —</span>
+        </div>
+      `;
+
+      return {
+        bookHeaderHtml,
+        pageExtraClass: 'mandala-full-page',
+        fullBodyHtml,
+      };
+    }
+
+    /* ---------------- MODE A: DUAL-PAGE OPEN-BOOK SPREAD (DEFAULT) ---------------- */
+    const leftCoreCellsHtml = posToOuterIdx.map((dimIdx) => {
+      if (dimIdx === -1) {
+        return `
+          <div class="mandala-center-cell" id="mandala-center-seal">
+            <div class="mandala-center-badge">${icon('sparkles', 12)} ${year} CORE</div>
+            <input type="text" class="mandala-center-input" id="mandala-center-title-input"
+              value="${escapeHtml(mandalaData.centerTitle || '')}"
+              placeholder="點此自行取名..."
+              aria-label="${year} 曼陀羅正中間核心名稱"
+              data-action="update-mandala-center" data-year="${year}"/>
+            <input type="text" class="mandala-center-sub-input"
+              value="${escapeHtml(mandalaData.centerSubtitle || '')}"
+              placeholder="寫下一句核心宣言..."
+              aria-label="${year} 曼陀羅核心副標"
+              data-action="update-mandala-subtitle" data-year="${year}"/>
+          </div>
+        `;
+      }
+      const d = dims[dimIdx];
+      if (!d) return `<div class="mandala-core-cell is-placeholder"></div>`;
+      const info = summary.byDim[d.id];
+      const isSelected = selectedDim && selectedDim.id === d.id;
+      return `
+        <div class="mandala-core-cell ${isSelected ? 'is-selected' : ''}"
+          style="--dim-color:${escapeHtml(d.color)}"
+          data-dim-id="${escapeHtml(d.id)}"
+          data-mandala-dim="${escapeHtml(d.id)}"
+          data-action="select-mandala-dim" data-id="${escapeHtml(d.id)}"
+          role="button" tabindex="0"
+          aria-pressed="${isSelected}"
+          title="點擊於右頁展開「${escapeHtml(d.zh)}」的 8 項行動計畫">
+          <div class="mandala-core-top">
+            <span class="mandala-dim-chip">${icon(d.icon, 14)}</span>
+            ${this._renderMandalaRing(info.combinedRate, d.color, 36)}
+          </div>
+          <div class="mandala-core-mid">
+            <div class="mandala-core-zh">${escapeHtml(d.zh)}</div>
+            <div class="mandala-core-en">${escapeHtml(d.en)}</div>
+          </div>
+          <div class="mandala-core-foot">
+            <span class="num">${info.filledCount}/8 行動${info.linkedCount > 0 ? ` · ${info.linkedCount} 連動` : ''}</span>
+            <button type="button" class="mandala-mini-jump"
+              data-action="goto-dimension" data-id="${escapeHtml(d.id)}"
+              title="直接前往「${escapeHtml(d.zh)}」維度頁面">計畫 →</button>
+          </div>
+        </div>
+      `;
+    }).join('');
+
+    const left = `
+      <div class="journal-page-folio">
+        <span>${year} LIFE MANDALA · 8 EXISTING DIMENSIONS</span>
+        <span>LEFT PAGE · 核心九宮格</span>
+      </div>
+
+      <div class="journal-page-hero" style="margin-bottom:2px">
+        <div class="journal-page-title">
+          <span>核心九宮格｜八大人生維度總覽</span>
+          <span class="badge" style="background:var(--gold-soft);color:#7D6239;font-size:0.74rem">正中間可自訂命名</span>
+        </div>
+        <div class="journal-page-subtitle">周圍八格自動帶入您現有的八大維度名稱與代表色，點擊任一維度即可於右頁展開並連動該維度的行動計畫。</div>
+      </div>
+
+      <div class="mandala-3x3-grid" id="mandala-core-grid">
+        ${leftCoreCellsHtml}
+      </div>
+
+      <div class="journal-dot-box" style="padding:10px 13px;font-size:0.77rem;color:var(--text-secondary);gap:4px">
+        <div><strong>✦ 使用小訣竅：</strong></div>
+        <div>1. 直接點擊正中間金框輸入您的年度核心主題（自動即時儲存與跨裝置同步）。</div>
+        <div>2. 點擊周圍任一維度方格，右頁將展開該維度專屬色系的 3×3 行動計畫九宮格；點擊卡片右下角「計畫 →」可直達該維度完整管理頁。</div>
+      </div>
+
+      <div class="journal-page-footer">
+        <span>「由一個清晰的核心出發，讓八個維度彼此共振。」</span>
+        <span class="journal-page-num">— M·01 —</span>
+      </div>
+    `;
+
+    // RIGHT PAGE: Selected Dimension's 3x3 Action Plan Mandala
+    const selColor = selectedDim ? selectedDim.color : '#2B5F8C';
+    const selSlots = selectedInfo ? selectedInfo.slots : [];
+    const selDimGoals = selectedDim
+      ? (state.goals || []).filter((g) => g.dimensionId === selectedDim.id && g.status !== 'archived')
+      : [];
+    const linkedGoalIdSet = new Set(selSlots.map((s) => s.linkedGoalId).filter(Boolean));
+
+    const rightActionCellsHtml = selectedDim ? posToOuterIdx.map((slotIdx) => {
+      if (slotIdx === -1) {
+        return `
+          <div class="mandala-action-center" style="--dim-color:${escapeHtml(selColor)}">
+            <div class="mandala-action-center-icon">${icon(selectedDim.icon, 18)}</div>
+            <div class="mandala-action-center-title">${escapeHtml(selectedDim.zh)}</div>
+            <div class="mandala-action-center-en">${escapeHtml(selectedDim.en)}</div>
+            <div class="mandala-action-center-stats num">${selectedInfo.combinedRate}% · ${selectedInfo.filledCount}/8 格</div>
+            <button type="button" class="mandala-center-go-btn"
+              data-action="goto-dimension" data-id="${escapeHtml(selectedDim.id)}">
+              前往維度計畫 →
+            </button>
+          </div>
+        `;
+      }
+      const slot = selSlots[slotIdx] || { index: slotIdx, text: '', done: false, linkedGoal: null, progress: 0 };
+      if (slot.linkedGoal) {
+        const stLabel = GOAL_STATUSES[slot.linkedGoal.status]?.label || '';
+        return `
+          <div class="mandala-action-card is-linked ${slot.done ? 'is-done' : ''}"
+            style="--dim-color:${escapeHtml(selColor)}" data-dim-id="${escapeHtml(selectedDim.id)}">
+            <div class="mandala-action-head">
+              <span class="mandala-slot-num num">${String(slotIdx + 1).padStart(2, '0')}</span>
+              <span class="mandala-linked-pill">${icon('link', 10)} 連動目標</span>
+            </div>
+            <button type="button" class="mandala-linked-title"
+              data-action="open-goal-detail" data-id="${escapeHtml(slot.linkedGoal.id)}"
+              title="點擊開啟「${escapeHtml(slot.linkedGoal.title)}」目標詳情與行動計畫">
+              ${escapeHtml(slot.linkedGoal.title)}
+            </button>
+            <div class="mandala-linked-prog">
+              <div class="progress-track" style="height:5px;--dim-color:${escapeHtml(selColor)}">
+                <div class="progress-fill" style="width:${slot.progress}%;background:${escapeHtml(selColor)}"></div>
+              </div>
+              <div class="mandala-linked-meta">
+                <span>${escapeHtml(stLabel)}</span>
+                <strong class="num">${slot.progress}%</strong>
+              </div>
+            </div>
+            ${slot.nextAction && !slot.done ? `<div class="mandala-next-hint" title="下一步行動：${escapeHtml(slot.nextAction)}">▸ ${escapeHtml(slot.nextAction)}</div>` : ''}
+            <div class="mandala-action-foot">
+              <button type="button" class="mandala-slot-tool"
+                data-action="open-mandala-linker" data-year="${year}" data-dim-id="${escapeHtml(selectedDim.id)}" data-slot="${slotIdx}"
+                title="更換連結的維度目標">更換</button>
+              <button type="button" class="mandala-slot-tool is-subtle"
+                data-action="unlink-mandala-slot" data-year="${year}" data-dim-id="${escapeHtml(selectedDim.id)}" data-slot="${slotIdx}"
+                title="解除目標連結（保留文字）">解除</button>
+            </div>
+          </div>
+        `;
+      }
+
+      return `
+        <div class="mandala-action-card ${slot.isFilled ? 'is-filled' : ''} ${slot.done ? 'is-done' : ''}"
+          style="--dim-color:${escapeHtml(selColor)}" data-dim-id="${escapeHtml(selectedDim.id)}">
+          <div class="mandala-action-head">
+            <span class="mandala-slot-num num">${String(slotIdx + 1).padStart(2, '0')}</span>
+            <button type="button" class="mandala-check-dot ${slot.done ? 'checked' : ''}"
+              data-action="toggle-mandala-slot-done" data-year="${year}" data-dim-id="${escapeHtml(selectedDim.id)}" data-slot="${slotIdx}"
+              aria-label="切換行動 #${slotIdx + 1} 完成狀態" title="${slot.done ? '標記為未完成' : '標記此行動達成'}">
+              ${slot.done ? icon('check', 10, 2.8) : ''}
+            </button>
+          </div>
+          <textarea class="mandala-slot-input" rows="2"
+            placeholder="寫下行動計畫 #${slotIdx + 1}..."
+            aria-label="${escapeHtml(selectedDim.zh)} 行動計畫 #${slotIdx + 1}"
+            data-action="update-mandala-slot-text" data-year="${year}" data-dim-id="${escapeHtml(selectedDim.id)}" data-slot="${slotIdx}">${escapeHtml(slot.text || '')}</textarea>
+          <div class="mandala-action-foot">
+            <button type="button" class="mandala-slot-tool"
+              data-action="open-mandala-linker" data-year="${year}" data-dim-id="${escapeHtml(selectedDim.id)}" data-slot="${slotIdx}"
+              title="連結此維度的現有目標">${icon('link', 10)} 連結</button>
+            <button type="button" class="mandala-slot-tool is-promote"
+              data-action="promote-mandala-action" data-year="${year}" data-dim-id="${escapeHtml(selectedDim.id)}" data-slot="${slotIdx}"
+              title="將這格文字升級為「${escapeHtml(selectedDim.zh)}」的正式人生目標">↗ 升目標</button>
+          </div>
+        </div>
+      `;
+    }).join('') : '';
+
+    const right = `
+      <div class="journal-page-folio">
+        <span>ACTION PLAN MATRIX · ${escapeHtml(selectedDim?.en || 'DIMENSION').toUpperCase()}</span>
+        <span>RIGHT PAGE · 維度行動九宮格</span>
+      </div>
+
+      ${selectedDim ? `
+        <div class="mandala-focus-panel" id="mandala-right-focus" style="--dim-color:${escapeHtml(selColor)}" data-dim-id="${escapeHtml(selectedDim.id)}">
+          <div class="mandala-focus-head">
+            <div style="display:flex;align-items:center;gap:10px;min-width:0">
+              <span class="dim-icon-chip" style="width:36px;height:36px;border-radius:10px;background:${escapeHtml(selColor)};color:#FFFFFF;flex-shrink:0">
+                ${icon(selectedDim.icon, 18)}
+              </span>
+              <div style="min-width:0">
+                <div style="font-size:1rem;font-weight:700;color:${escapeHtml(selColor)};line-height:1.25">${escapeHtml(selectedDim.zh)}｜行動九宮格</div>
+                <div style="font-size:0.75rem;color:var(--text-secondary);overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${escapeHtml(selectedDim.vision || selectedDim.en)}</div>
+              </div>
+            </div>
+            <div style="display:flex;gap:6px;flex-wrap:wrap;flex-shrink:0">
+              <button type="button" class="btn btn-sm mandala-dim-cta"
+                style="--dim-color:${escapeHtml(selColor)}"
+                data-action="goto-dimension" data-id="${escapeHtml(selectedDim.id)}">
+                維度行動計畫 →
+              </button>
+              <button type="button" class="btn btn-secondary btn-sm"
+                data-action="new-goal" data-dimension-id="${escapeHtml(selectedDim.id)}" data-target-year="${year}">
+                ${icon('plus', 13)} 新目標
+              </button>
+            </div>
+          </div>
+
+          <div class="mandala-action-grid" id="mandala-action-grid">
+            ${rightActionCellsHtml}
+          </div>
+
+          <div class="mandala-dim-goals-strip">
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:7px;flex-wrap:wrap">
+              <span style="font-size:0.76rem;font-weight:600;color:${escapeHtml(selColor)}">🎯 「${escapeHtml(selectedDim.zh)}」現有目標（${selDimGoals.length} 項・點擊開啟詳情）</span>
+              <button type="button" class="btn btn-ghost btn-sm" style="font-size:0.72rem;min-height:24px;padding:2px 8px;color:${escapeHtml(selColor)}"
+                data-action="goto-dimension" data-id="${escapeHtml(selectedDim.id)}">管理全部目標 →</button>
+            </div>
+            ${selDimGoals.length === 0
+              ? `<div style="font-size:0.76rem;color:var(--text-muted)">此維度尚未建立正式目標，可直接在上方九宮格輸入行動後點「↗ 升目標」，或按右上角「+ 新目標」。</div>`
+              : `<div style="display:flex;flex-wrap:wrap;gap:6px">
+                  ${selDimGoals.map((g) => {
+                    const prog = calculateGoalProgress(g, state);
+                    const isLinked = linkedGoalIdSet.has(g.id);
+                    return `
+                      <button type="button" class="mandala-goal-chip ${isLinked ? 'is-in-mandala' : ''}"
+                        style="--dim-color:${escapeHtml(selColor)}"
+                        data-action="open-goal-detail" data-id="${escapeHtml(g.id)}"
+                        title="點擊開啟「${escapeHtml(g.title)}」目標詳情">
+                        ${isLinked ? `<span title="已連動至九宮格">🔗</span>` : `<span class="journal-dim-dot"></span>`}
+                        <span>${escapeHtml(g.title)}</span>
+                        <span class="num" style="font-weight:700">${prog}%</span>
+                      </button>
+                    `;
+                  }).join('')}
+                </div>`
+            }
+          </div>
+        </div>
+      ` : ''}
+
+      <div class="journal-page-footer">
+        <span>點擊「🔗 連結」綁定現有目標，或點擊「↗ 升目標」一鍵建立正式維度目標。</span>
+        <span class="journal-page-num">— M·02 —</span>
+      </div>
+    `;
+
+    return {
+      bookHeaderHtml,
+      pageExtraClass: 'mandala-spread-page',
+      left,
+      right,
+    };
   },
 
   /* Annual Chapter 01: MY YEAR 扉頁 + 年度五大事 + 八大維度總覽 */
@@ -12181,7 +13951,7 @@ const ViewsJournal = {
       const dGoals = yearGoals.filter((g) => g.dimensionId === d.id);
       const doneCount = dGoals.filter((g) => g.status === 'completed').length;
       return `
-        <div class="journal-dim-card" style="--dim-color:${escapeHtml(d.color)};padding:13px 14px">
+        <div class="journal-dim-card" data-dim-id="${escapeHtml(d.id)}" style="--dim-color:${escapeHtml(d.color)};padding:13px 14px">
           <div style="display:flex;align-items:center;justify-content:space-between;gap:8px">
             <div style="display:flex;align-items:center;gap:8px">
               <span class="dim-icon-chip" style="width:26px;height:26px;border-radius:7px;background:${escapeHtml(d.color)};color:#FFFFFF">${icon(d.icon, 14)}</span>
@@ -14040,6 +15810,99 @@ const Modals = {
     return this.wrap(`新增 ${year} ${quarter} 人生節點`, '', body, footer, 'narrow');
   },
 
+  renderMandalaLinkerModal(year, dimId, slotIdx, state) {
+    const dim = (state.dimensions || []).find((d) => d.id === dimId) || (state.dimensions || [])[0];
+    const bp = ensureBlueprintJournalShape(
+      (state.annualBlueprints || []).find((b) => Number(b.year) === Number(year)) || createBlankAnnualBlueprint(year)
+    );
+    const slots = getMandalaSlotsForDimension(state, bp, dimId);
+    const currentSlot = slots[Number(slotIdx)] || { index: Number(slotIdx), text: '', linkedGoalId: '' };
+    const linkedElsewhere = new Set(
+      slots.filter((s, i) => i !== Number(slotIdx) && s.linkedGoalId).map((s) => s.linkedGoalId)
+    );
+    const dimGoals = (state.goals || [])
+      .filter((g) => g.dimensionId === dimId && g.status !== 'archived')
+      .sort((a, b) => {
+        const aMatch = Number(a.targetYear) === Number(year) ? 0 : 1;
+        const bMatch = Number(b.targetYear) === Number(year) ? 0 : 1;
+        if (aMatch !== bMatch) return aMatch - bMatch;
+        return String(a.status).localeCompare(String(b.status));
+      });
+
+    const body = `
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 14px;border-radius:12px;background:color-mix(in srgb,${escapeHtml(dim.color)} 9%,#FFFFFF);border:1px solid color-mix(in srgb,${escapeHtml(dim.color)} 30%,#E6E1D8);border-left:4px solid ${escapeHtml(dim.color)};flex-wrap:wrap">
+        <div style="display:flex;align-items:center;gap:10px">
+          <span class="dim-icon-chip" style="width:32px;height:32px;border-radius:9px;background:${escapeHtml(dim.color)};color:#FFFFFF">${icon(dim.icon, 16)}</span>
+          <div>
+            <div style="font-weight:600;color:${escapeHtml(dim.color)};font-size:0.95rem">${escapeHtml(dim.zh)} · 行動格 #${Number(slotIdx) + 1}</div>
+            <div style="font-size:0.75rem;color:var(--text-secondary)">連結後將即時同步該目標進度，點擊格子即可直達目標詳情與行動計畫</div>
+          </div>
+        </div>
+        <button type="button" class="btn btn-soft btn-sm" style="--primary:${escapeHtml(dim.color)}"
+          data-action="goto-dimension" data-id="${escapeHtml(dim.id)}">前往維度計畫 →</button>
+      </div>
+
+      ${dimGoals.length === 0
+        ? `<div class="empty-state" style="padding:24px 16px">
+            <div style="font-size:0.92rem;font-weight:600;margin-bottom:6px">「${escapeHtml(dim.zh)}」目前還沒有目標</div>
+            <p style="font-size:0.81rem;color:var(--text-muted);margin-bottom:12px">您可以先新增此維度的正式目標，或直接回到九宮格自由書寫並一鍵升級為目標。</p>
+            <button type="button" class="btn btn-primary btn-sm" data-action="new-goal" data-dimension-id="${escapeHtml(dim.id)}" data-target-year="${year}">
+              ${icon('plus', 14)} 在「${escapeHtml(dim.zh)}」新增目標
+            </button>
+          </div>`
+        : `<div style="display:flex;flex-direction:column;gap:8px;max-height:48vh;overflow-y:auto;padding-right:2px">
+            ${dimGoals.map((g) => {
+              const prog = calculateGoalProgress(g, state);
+              const isCurrent = currentSlot.linkedGoalId === g.id;
+              const isOther = linkedElsewhere.has(g.id);
+              const statusLbl = GOAL_STATUSES[g.status]?.label || '';
+              return `
+                <button type="button" class="mandala-linker-option ${isCurrent ? 'is-current' : ''}"
+                  style="--dim-color:${escapeHtml(dim.color)}"
+                  data-action="link-mandala-goal" data-year="${year}" data-dim-id="${escapeHtml(dim.id)}"
+                  data-slot="${Number(slotIdx)}" data-goal-id="${escapeHtml(g.id)}">
+                  <div style="flex:1;min-width:0;text-align:left">
+                    <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap">
+                      <span style="font-weight:600;font-size:0.88rem;color:var(--text)">${escapeHtml(g.title)}</span>
+                      <span class="badge badge-status-${escapeHtml(g.status)}" style="font-size:0.66rem;padding:1px 7px">${escapeHtml(statusLbl)}</span>
+                      ${isCurrent ? `<span class="badge" style="background:${escapeHtml(dim.color)};color:#FFFFFF;font-size:0.65rem">目前連結</span>` : ''}
+                      ${isOther ? `<span class="badge" style="background:var(--bg-soft);color:var(--text-muted);font-size:0.65rem">已於他格連結</span>` : ''}
+                    </div>
+                    ${g.nextAction ? `<div style="font-size:0.74rem;color:var(--text-muted);margin-top:3px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">下一步：${escapeHtml(g.nextAction)}</div>` : ''}
+                    <div style="display:flex;align-items:center;gap:8px;margin-top:6px">
+                      <div class="progress-track" style="height:5px;flex:1;--dim-color:${escapeHtml(dim.color)}">
+                        <div class="progress-fill" style="width:${prog}%;background:${escapeHtml(dim.color)}"></div>
+                      </div>
+                      <span class="num" style="font-size:0.73rem;font-weight:700;color:${escapeHtml(dim.color)}">${prog}%</span>
+                    </div>
+                  </div>
+                  <span class="btn btn-soft btn-sm" style="flex-shrink:0;pointer-events:none">${isCurrent ? '保持連結' : '連結此目標'}</span>
+                </button>
+              `;
+            }).join('')}
+          </div>`
+      }
+    `;
+
+    const footer = `
+      <div style="display:flex;align-items:center;justify-content:space-between;width:100%;gap:8px;flex-wrap:wrap">
+        <div style="display:flex;gap:6px;flex-wrap:wrap">
+          <button type="button" class="btn btn-soft btn-sm" data-action="new-goal" data-dimension-id="${escapeHtml(dim.id)}" data-target-year="${year}">
+            ${icon('plus', 13)} 新增「${escapeHtml(dim.zh)}」目標
+          </button>
+          ${currentSlot.linkedGoalId ? `
+            <button type="button" class="btn btn-ghost btn-sm" style="color:var(--danger)"
+              data-action="unlink-mandala-slot" data-year="${year}" data-dim-id="${escapeHtml(dim.id)}" data-slot="${Number(slotIdx)}" data-close-modal="1">
+              解除連結
+            </button>
+          ` : ''}
+        </div>
+        <button type="button" class="btn btn-secondary btn-sm" data-action="close-modal">關閉</button>
+      </div>
+    `;
+    return this.wrap(`連結「${dim.zh}」行動計畫目標`, `${year} 曼陀羅九宮格 · 行動格 #${Number(slotIdx) + 1}`, body, footer);
+  },
+
   renderMobileMoreSheet(activePage) {
     const extraPages = [
       { id: 'monthly', zh: '月視角手帳', en: 'Monthly Journal', icon: 'notebook' },
@@ -14105,8 +15968,10 @@ const MotionEngine = {
     this.initialized = true;
     this._bindScrollProgress();
     this._bindPointerSpotlight();
+    this._bindCardTilt();
     this._bindInkRipples();
     this._bindCrossHighlight();
+    this._bindMandalaAndLegendHighlight();
     this._bindTableCrosshairs();
     this._bindKeyboardShortcuts(app);
     this._bindBookSwipe(app);
@@ -14140,7 +16005,7 @@ const MotionEngine = {
   },
 
   _bindPointerSpotlight() {
-    const selector = '.kpi-card, .dimension-card, .journal-quick-card, .goal-card, .vision-card, .museum-card, .kpi-tracker-card';
+    const selector = '.kpi-card, .dimension-card, .journal-quick-card, .goal-card, .vision-card, .museum-card, .kpi-tracker-card, .mandala-core-cell, .mandala-action-card';
     document.addEventListener('pointermove', (e) => {
       if (e.pointerType !== 'mouse') return;
       const card = e.target.closest(selector);
@@ -14153,8 +16018,44 @@ const MotionEngine = {
     }, { passive: true });
   },
 
+  _bindCardTilt() {
+    const selector = '.mandala-core-cell, .dimension-card, .journal-quick-card, .vision-card';
+    let tiltedCard = null;
+    const resetTilt = (el) => {
+      if (!el) return;
+      el.style.removeProperty('--tilt-rx');
+      el.style.removeProperty('--tilt-ry');
+      el.classList.remove('is-tilting');
+    };
+    document.addEventListener('pointermove', (e) => {
+      if (e.pointerType !== 'mouse' || this.prefersReduced()) return;
+      const card = e.target.closest(selector);
+      if (tiltedCard && tiltedCard !== card) {
+        resetTilt(tiltedCard);
+        tiltedCard = null;
+      }
+      if (!card) return;
+      tiltedCard = card;
+      const rect = card.getBoundingClientRect();
+      const nx = ((e.clientX - rect.left) / Math.max(1, rect.width)) - 0.5;
+      const ny = ((e.clientY - rect.top) / Math.max(1, rect.height)) - 0.5;
+      const rx = (-ny * 4.4).toFixed(2);
+      const ry = (nx * 4.8).toFixed(2);
+      card.style.setProperty('--tilt-rx', `${rx}deg`);
+      card.style.setProperty('--tilt-ry', `${ry}deg`);
+      card.classList.add('is-tilting');
+    }, { passive: true });
+    document.addEventListener('pointerout', (e) => {
+      if (!tiltedCard) return;
+      if (!e.relatedTarget || !tiltedCard.contains(e.relatedTarget)) {
+        resetTilt(tiltedCard);
+        tiltedCard = null;
+      }
+    }, { passive: true });
+  },
+
   _bindInkRipples() {
-    const selector = '.btn, .nav-item, .journal-quick-card, .journal-ribbon-tab, .journal-chapter-btn, .journal-year-pill, .segmented-btn, .mobile-nav-btn, .cmd-item, .sidebar-search-btn';
+    const selector = '.btn, .nav-item, .journal-quick-card, .journal-ribbon-tab, .journal-chapter-btn, .journal-year-pill, .segmented-btn, .mobile-nav-btn, .cmd-item, .sidebar-search-btn, .mandala-core-cell, .mandala-9-cell, .quick-fab-trigger, .quick-fab-item';
     document.addEventListener('pointerdown', (e) => {
       if (this.prefersReduced()) return;
       const el = e.target.closest(selector);
@@ -14199,6 +16100,57 @@ const MotionEngine = {
       const related = e.relatedTarget?.closest?.('.radar-node[data-dim-id], .dim-progress-row[data-dim-id]');
       if (!related || related.dataset.dimId !== target.dataset.dimId) {
         setDimActive(null);
+      }
+    });
+  },
+
+  _bindMandalaAndLegendHighlight() {
+    // 1. Panoramic 9x9 Mandala: center 3x3 <-> outer 3x3 block cross-illumination
+    const clearMandalaHover = (matrix) => {
+      if (!matrix) return;
+      matrix.classList.remove('has-mandala-hover');
+      matrix.querySelectorAll('.is-mandala-cross').forEach((n) => n.classList.remove('is-mandala-cross'));
+    };
+
+    document.addEventListener('mouseover', (e) => {
+      const cell = e.target.closest('#mandala-9x9-matrix [data-mandala-dim]');
+      if (cell) {
+        const matrix = document.getElementById('mandala-9x9-matrix');
+        if (!matrix) return;
+        const dimId = cell.dataset.mandalaDim;
+        clearMandalaHover(matrix);
+        matrix.classList.add('has-mandala-hover');
+        matrix.querySelectorAll(`[data-mandala-dim="${CSS.escape(dimId)}"]`).forEach((n) => {
+          n.classList.add('is-mandala-cross');
+        });
+      }
+
+      // 2. Journal Dimension Legend pill -> cross-highlight matching items across current book spread
+      const pill = e.target.closest('.journal-dim-legend .journal-dim-pill[data-dim-id]');
+      if (pill) {
+        const wrap = pill.closest('.journal-page-wrap');
+        if (!wrap) return;
+        const dimId = pill.dataset.dimId;
+        wrap.classList.add('journal-dim-filter-hover');
+        wrap.querySelectorAll('.is-legend-match').forEach((n) => n.classList.remove('is-legend-match'));
+        wrap.querySelectorAll(`[data-dim-id="${CSS.escape(dimId)}"]`).forEach((n) => {
+          n.classList.add('is-legend-match');
+        });
+      }
+    });
+
+    document.addEventListener('mouseout', (e) => {
+      const matrix = e.target.closest('#mandala-9x9-matrix');
+      if (matrix && (!e.relatedTarget || !matrix.contains(e.relatedTarget))) {
+        clearMandalaHover(matrix);
+      }
+      const legend = e.target.closest('.journal-dim-legend');
+      if (legend && (!e.relatedTarget || !legend.contains(e.relatedTarget))) {
+        const wrap = legend.closest('.journal-page-wrap');
+        if (wrap) {
+          wrap.classList.remove('journal-dim-filter-hover');
+          wrap.querySelectorAll('.is-legend-match').forEach((n) => n.classList.remove('is-legend-match'));
+        }
       }
     });
   },
@@ -14304,8 +16256,8 @@ const MotionEngine = {
     document.addEventListener('touchstart', (e) => {
       const cover = e.target.closest('.journal-book-cover');
       if (!cover || e.touches.length !== 1) return;
-      // Do not hijack horizontal scrolling inside wide spreadsheet/habit tables or form controls
-      if (e.target.closest('.glance-table-scroll, .habit-matrix-wrap, input, textarea, select')) return;
+      // Do not hijack horizontal scrolling inside wide spreadsheet/habit/9x9 tables or form controls
+      if (e.target.closest('.glance-table-scroll, .habit-matrix-wrap, .mandala-9x9-scroll, input, textarea, select')) return;
       const t = e.touches[0];
       this.touchStart = { x: t.clientX, y: t.clientY, time: Date.now() };
     }, { passive: true });
@@ -14433,19 +16385,22 @@ const MotionEngine = {
 
       // Gentle book-unfold animation when navigating into a journal spread
       if (['monthly', 'quarterly', 'annual'].includes(app.ui.page)) {
-        const spread = main.querySelector('.journal-spread');
+        const spread = main.querySelector('.journal-spread, .journal-full-sheet');
         const wrap = main.querySelector('.journal-spread-wrap');
         if (spread) spread.classList.add('book-flip-open');
         if (wrap) wrap.classList.add('is-flipping');
       }
     } else if (reason === 'flip-next' || reason === 'flip-prev' || reason === 'flip-open') {
-      const spread = main.querySelector('.journal-spread');
+      const spread = main.querySelector('.journal-spread, .journal-full-sheet');
       const wrap = main.querySelector('.journal-spread-wrap');
       if (spread) spread.classList.add(`book-${reason}`);
       if (wrap) wrap.classList.add('is-flipping');
     } else if (reason === 'radar-morph') {
       const poly = main.querySelector('.radar-polygon');
       if (poly) poly.classList.add('is-morphing');
+    } else if (reason === 'mandala-focus') {
+      const focusPanel = main.querySelector('#mandala-right-focus');
+      if (focusPanel) focusPanel.classList.add('mandala-focus-enter');
     }
 
     if (app.ui.lastPopSelector) {
@@ -14500,6 +16455,8 @@ const CommandPalette = {
 
     // 1. Quick Actions
     all.push(
+      { id: 'act_mandala_2026', group: '快捷操作 · Quick Actions', title: '開啟 2026 曼陀羅九宮格（9×9）', sub: '年視角 · 八大維度連動行動計畫與自訂核心', icon: 'mandala', color: '#6E49B3', keywords: '2026 mandala 九宮格 曼陀羅 annual 年視角', run: () => { app.ensureAnnualBlueprint(2026); app.ui.page = 'annual'; app.ui.selectedAnnualYear = 2026; app.ui.journalYear = 2026; app.ui.annualChapter = 'mandala'; StorageEngine.savePrefs({ lastPage: 'annual' }); app.render('flip-open'); } },
+      { id: 'act_mandala_2027', group: '快捷操作 · Quick Actions', title: '開啟 2027 曼陀羅九宮格（9×9）', sub: '年視角 · 2027 空白九宮格自由取名', icon: 'mandala', color: '#6E49B3', keywords: '2027 mandala 九宮格 曼陀羅 annual 年視角', run: () => { app.ensureAnnualBlueprint(2027); app.ui.page = 'annual'; app.ui.selectedAnnualYear = 2027; app.ui.journalYear = 2027; app.ui.annualChapter = 'mandala'; StorageEngine.savePrefs({ lastPage: 'annual' }); app.render('flip-open'); } },
       { id: 'act_new_goal', group: '快捷操作 · Quick Actions', title: '新增人生目標', sub: '建立夢想、習慣、數值或里程碑目標', icon: 'plus', color: '#2B5F8C', keywords: 'add new goal 新增 目標', run: () => app.openModal('goal-editor', { goal: null, defaults: {} }) },
       { id: 'act_glance_2026', group: '快捷操作 · Quick Actions', title: '開啟 2026 全年一覽表（直接寫）', sub: '年視角 · Year at a Glance 2026', icon: 'bookOpen', color: '#C4831D', keywords: '2026 glance annual 一覽表 年視角', run: () => { app.ui.page = 'annual'; app.ui.selectedAnnualYear = 2026; app.ui.journalYear = 2026; app.ui.annualChapter = 'glance'; app.ui.glanceViewMode = 'sheet'; app.render('flip-open'); } },
       { id: 'act_glance_2027', group: '快捷操作 · Quick Actions', title: '開啟 2027 全年一覽表（直接寫）', sub: '年視角 · Year at a Glance 2027', icon: 'bookOpen', color: '#C4831D', keywords: '2027 glance annual 一覽表 年視角', run: () => { app.ensureAnnualBlueprint(2027); app.ui.page = 'annual'; app.ui.selectedAnnualYear = 2027; app.ui.journalYear = 2027; app.ui.annualChapter = 'glance'; app.ui.glanceViewMode = 'sheet'; app.render('flip-open'); } },
@@ -14612,6 +16569,59 @@ const CommandPalette = {
         keywords: `${g.title} ${g.description || ''} ${dim?.zh || ''} ${statusLbl}`,
         run: () => app.openModal('goal-detail', { goalId: g.id }),
       });
+    }
+
+    // 7. Mandala Custom Core & Actions Search (when typing query)
+    if (q) {
+      for (const bp of (state.annualBlueprints || [])) {
+        const y = Number(bp.year);
+        const m = bp.mandala;
+        if (!m) continue;
+        if (m.centerTitle && m.centerTitle.trim()) {
+          all.push({
+            id: `mandala_core_${y}`,
+            group: '年度曼陀羅九宮格 · Mandala',
+            title: `${y} 曼陀羅核心：${m.centerTitle}`,
+            sub: m.centerSubtitle || '點擊開啟曼陀羅九宮格',
+            icon: 'mandala',
+            color: '#6E49B3',
+            keywords: `${y} mandala 九宮格 曼陀羅 ${m.centerTitle} ${m.centerSubtitle || ''}`,
+            run: () => {
+              app.ui.page = 'annual';
+              app.ui.selectedAnnualYear = y;
+              app.ui.journalYear = y;
+              app.ui.annualChapter = 'mandala';
+              app.render('flip-open');
+            },
+          });
+        }
+        for (const [dimId, list] of Object.entries(m.cells || {})) {
+          const dim = (state.dimensions || []).find((d) => d.id === dimId);
+          if (!dim || !Array.isArray(list)) continue;
+          list.forEach((slot, idx) => {
+            if (slot && !slot.linkedGoalId && slot.text && slot.text.trim()) {
+              all.push({
+                id: `mandala_slot_${y}_${dimId}_${idx}`,
+                group: '年度曼陀羅九宮格 · Mandala',
+                title: slot.text.trim(),
+                sub: `${y} 曼陀羅 · ${dim.zh} · 行動 #${idx + 1}`,
+                icon: 'mandala',
+                color: dim.color,
+                keywords: `${y} mandala 九宮格 ${dim.zh} ${slot.text}`,
+                run: () => {
+                  app.ui.page = 'annual';
+                  app.ui.selectedAnnualYear = y;
+                  app.ui.journalYear = y;
+                  app.ui.annualChapter = 'mandala';
+                  app.ui.mandalaMode = 'spread';
+                  app.ui.mandalaDimId = dim.id;
+                  app.render('flip-open');
+                },
+              });
+            }
+          });
+        }
+      }
     }
 
     if (!q) {
@@ -14800,13 +16810,17 @@ const App = {
     annualChapter: 'glance',
     glanceViewMode: 'sheet',
     activeGlanceStamp: '',
+    mandalaMode: 'spread',
+    mandalaDimId: null,
     archFilterYear: 'all',
     archFilterDim: 'all',
     archOnlyFirsts: false,
     mobileMoreOpen: false,
+    fabOpen: false,
   },
   pendingPhotoTarget: null,
   glanceSaveTimer: null,
+  mandalaSaveTimer: null,
   modal: null, // { type, payload }
   pendingConfirm: null,
   csvWizard: { headers: [], rows: [], mapping: [], dupStrategy: 'skip' },
@@ -14912,7 +16926,7 @@ const App = {
       this.ui.selectedAnnualYear = clamped.year;
       this.render(dir);
     } else if (this.ui.page === 'annual') {
-      const chapters = ['glance', 'myyear', 'goals', 'wrapped', 'letter'];
+      const chapters = ['glance', 'mandala', 'myyear', 'goals', 'wrapped', 'letter'];
       const cur = chapters.indexOf(this.ui.annualChapter || 'glance');
       const next = clamp(cur + delta, 0, chapters.length - 1);
       if (next === cur) return;
@@ -15184,12 +17198,58 @@ const App = {
         <main class="main-content" id="main-content">${pageHtml}</main>
         ${mobileBottomNavHtml}
       </div>
+      ${this.renderQuickFabDock()}
       <div id="mobile-sheet-root">${this.ui.mobileMoreOpen ? Modals.renderMobileMoreSheet(this.ui.page) : ''}</div>
       <input type="file" accept="image/*" id="journal-photo-uploader" style="display:none" data-action="journal-photo-selected"/>
     `;
 
     this.renderModal();
     MotionEngine.afterRender(this, reason);
+  },
+
+  renderQuickFabDock() {
+    const fabYear = Math.max(JOURNAL_MIN_YEAR, Number(this.ui.selectedAnnualYear || 2026));
+    const fabM = clampJournalYearMonth(this.ui.journalYear || 2026, this.ui.journalMonth || 9);
+    const isOpen = !!this.ui.fabOpen;
+    return `
+      ${isOpen ? `<div class="quick-fab-backdrop" data-action="close-quick-fab" aria-hidden="true"></div>` : ''}
+      <div class="quick-fab-wrap" aria-label="快捷行動浮動選單">
+        ${isOpen ? `
+          <div class="quick-fab-menu" role="menu">
+            <button type="button" class="quick-fab-item" style="--fab-color:#6E49B3;--fab-idx:4"
+              data-action="goto-annual-mandala" data-year="${fabYear}">
+              <span class="quick-fab-item-icon">${icon('mandala', 13)}</span>
+              <span>${fabYear} 曼陀羅九宮格</span>
+            </button>
+            <button type="button" class="quick-fab-item" style="--fab-color:#C4831D;--fab-idx:3"
+              data-action="goto-annual-year" data-year="${fabYear}" data-chapter="glance">
+              <span class="quick-fab-item-icon">${icon('bookOpen', 13)}</span>
+              <span>${fabYear} 全年一覽表</span>
+            </button>
+            <button type="button" class="quick-fab-item" style="--fab-color:#2E8B57;--fab-idx:2"
+              data-action="goto-journal-month" data-year="${fabM.year}" data-month="${fabM.month}">
+              <span class="quick-fab-item-icon">${icon('notebook', 13)}</span>
+              <span>${fabM.year}/${String(fabM.month).padStart(2, '0')} 月微習慣</span>
+            </button>
+            <button type="button" class="quick-fab-item" style="--fab-color:#2B5F8C;--fab-idx:1"
+              data-action="new-goal">
+              <span class="quick-fab-item-icon">${icon('plus', 13)}</span>
+              <span>新增人生目標</span>
+            </button>
+            <button type="button" class="quick-fab-item" style="--fab-color:#0E8A9E;--fab-idx:0"
+              data-action="open-command-palette">
+              <span class="quick-fab-item-icon">${icon('search', 13)}</span>
+              <span>快速跳轉 ⌘K</span>
+            </button>
+          </div>
+        ` : ''}
+        <button type="button" class="quick-fab-trigger ${isOpen ? 'is-open' : ''}" id="btn-quick-fab"
+          data-action="toggle-quick-fab" aria-expanded="${isOpen}"
+          title="${isOpen ? '收合快捷操作' : '展開快捷操作（曼陀羅・一覽表・新增目標）'}" aria-label="快捷操作選單">
+          ${icon('plus', 21, 2.2)}
+        </button>
+      </div>
+    `;
   },
 
   renderModal() {
@@ -15280,6 +17340,9 @@ const App = {
         break;
       case 'quarter-milestone':
         html = Modals.renderQuarterMilestoneModal(payload.year, payload.quarter, this.state);
+        break;
+      case 'mandala-linker':
+        html = Modals.renderMandalaLinkerModal(payload.year, payload.dimId, payload.slotIdx, this.state);
         break;
       case 'profile-quick': {
         const p = this.state.profile;
@@ -15609,6 +17672,56 @@ const App = {
     }
   },
 
+  saveMandalaField(el, field, { immediate = false } = {}) {
+    const y = Number(el.dataset.year);
+    if (!y) return;
+    const bp = this.ensureAnnualBlueprint(y, { markEdited: true });
+    bp.mandala = bp.mandala || createBlankMandala();
+    bp.mandala[field] = String(el.value || '');
+    if (this.mandalaSaveTimer) {
+      clearTimeout(this.mandalaSaveTimer);
+      this.mandalaSaveTimer = null;
+    }
+    if (immediate) {
+      this.persist();
+    } else {
+      this.mandalaSaveTimer = setTimeout(() => {
+        this.mandalaSaveTimer = null;
+        this.persist();
+      }, 360);
+    }
+  },
+
+  saveMandalaSlotInput(el, { immediate = false } = {}) {
+    const y = Number(el.dataset.year);
+    const dimId = el.dataset.dimId;
+    const slotIdx = Number(el.dataset.slot);
+    if (!y || !dimId || !Number.isInteger(slotIdx) || slotIdx < 0 || slotIdx > 7) return;
+    const bp = this.ensureAnnualBlueprint(y, { markEdited: true });
+    bp.mandala = bp.mandala || createBlankMandala();
+    bp.mandala.cells = bp.mandala.cells || {};
+    if (!Array.isArray(bp.mandala.cells[dimId]) || bp.mandala.cells[dimId].length !== 8) {
+      bp.mandala.cells[dimId] = createBlankMandalaSlots();
+    }
+    const raw = String(el.value || '');
+    bp.mandala.cells[dimId][slotIdx].text = raw;
+    const card = el.closest('.mandala-action-card');
+    if (card) card.classList.toggle('is-filled', Boolean(raw.trim()));
+
+    if (this.mandalaSaveTimer) {
+      clearTimeout(this.mandalaSaveTimer);
+      this.mandalaSaveTimer = null;
+    }
+    if (immediate) {
+      this.persist();
+    } else {
+      this.mandalaSaveTimer = setTimeout(() => {
+        this.mandalaSaveTimer = null;
+        this.persist();
+      }, 360);
+    }
+  },
+
   bindGlobalEvents() {
     // Auto-sync when returning to tab or coming back online (mobile & desktop)
     document.addEventListener('visibilitychange', () => {
@@ -15630,15 +17743,21 @@ const App = {
       if (CloudSync.isAuthenticated()) CloudSync._setStatus('offline', '目前離線，恢復連線將自動同步');
     });
 
-    // Keyboard Escape to close modal or mobile sheet
+    // Keyboard Escape to close modal, FAB or mobile sheet + Enter/Space on focusable Mandala cards
     document.addEventListener('keydown', (e) => {
       if (e.key === 'Escape') {
         if (CommandPalette.isOpen) return;
         if (this.modal) this.closeModal();
-        else if (this.ui.mobileMoreOpen) {
+        else if (this.ui.fabOpen) {
+          this.ui.fabOpen = false;
+          this.render();
+        } else if (this.ui.mobileMoreOpen) {
           this.ui.mobileMoreOpen = false;
           this.render();
         }
+      } else if ((e.key === 'Enter' || e.key === ' ') && e.target?.classList?.contains('mandala-core-cell')) {
+        e.preventDefault();
+        this.handleClickAction('select-mandala-dim', e.target, e);
       }
     });
 
@@ -15749,6 +17868,12 @@ const App = {
       const action = el.dataset.action;
       if (action === 'update-glance-cell') {
         this.saveGlanceCellInput(el, { immediate: false });
+      } else if (action === 'update-mandala-center') {
+        this.saveMandalaField(el, 'centerTitle', { immediate: false });
+      } else if (action === 'update-mandala-subtitle') {
+        this.saveMandalaField(el, 'centerSubtitle', { immediate: false });
+      } else if (action === 'update-mandala-slot-text') {
+        this.saveMandalaSlotInput(el, { immediate: false });
       } else if (['dim-filter-search', 'tl-filter-year', 'tl-filter-age'].includes(action)) {
         this.handleChangeAction(action, el);
       } else if (action === 'update-dim-satisfaction') {
@@ -15777,12 +17902,23 @@ const App = {
 
   handleClickAction(action, el, e) {
     switch (action) {
+      case 'toggle-quick-fab':
+        this.ui.fabOpen = !this.ui.fabOpen;
+        this.render();
+        break;
+      case 'close-quick-fab':
+        this.ui.fabOpen = false;
+        this.render();
+        break;
       case 'open-command-palette':
+        this.ui.fabOpen = false;
+        this.render();
         CommandPalette.open(this);
         break;
       case 'navigate': {
         this.ui.page = el.dataset.page;
         this.ui.mobileMoreOpen = false;
+        this.ui.fabOpen = false;
         if (this.ui.page === 'dimensions') this.ui.selectedDimensionId = null;
         if (this.ui.page === 'projects') this.ui.selectedProjectId = null;
         StorageEngine.savePrefs({ lastPage: this.ui.page });
@@ -15792,6 +17928,7 @@ const App = {
       }
       case 'open-mobile-more':
         this.ui.mobileMoreOpen = true;
+        this.ui.fabOpen = false;
         this.render();
         break;
       case 'close-mobile-more':
@@ -15833,6 +17970,9 @@ const App = {
       case 'goto-dimension':
         this.ui.page = 'dimensions';
         this.ui.selectedDimensionId = el.dataset.id;
+        this.ui.fabOpen = false;
+        this.ui.mobileMoreOpen = false;
+        this.closeModal();
         this.render('navigate');
         window.scrollTo({ top: 0, behavior: 'smooth' });
         break;
@@ -15892,6 +18032,7 @@ const App = {
       // Goals
       case 'new-goal':
         this.ui.mobileMoreOpen = false;
+        this.ui.fabOpen = false;
         this.openModal('goal-editor', {
           goal: null,
           defaults: {
@@ -16206,10 +18347,183 @@ const App = {
         this.ui.page = 'annual';
         this.ui.selectedAnnualYear = y;
         this.ui.journalYear = y;
+        this.ui.fabOpen = false;
+        this.ui.mobileMoreOpen = false;
         if (el.dataset.chapter) this.ui.annualChapter = el.dataset.chapter;
         StorageEngine.savePrefs({ lastPage: 'annual' });
         this.render('flip-open');
         window.scrollTo({ top: 0, behavior: 'smooth' });
+        break;
+      }
+      case 'goto-annual-mandala': {
+        const y = Math.max(JOURNAL_MIN_YEAR, Number(el.dataset.year || this.ui.selectedAnnualYear || 2026));
+        this.ensureAnnualBlueprint(y);
+        this.ui.page = 'annual';
+        this.ui.selectedAnnualYear = y;
+        this.ui.journalYear = y;
+        this.ui.annualChapter = 'mandala';
+        this.ui.fabOpen = false;
+        this.ui.mobileMoreOpen = false;
+        StorageEngine.savePrefs({ lastPage: 'annual' });
+        this.render('flip-open');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        break;
+      }
+      case 'set-mandala-mode':
+        this.ui.mandalaMode = el.dataset.mode === 'full9x9' ? 'full9x9' : 'spread';
+        this.render('flip-open');
+        break;
+      case 'select-mandala-dim': {
+        this.ui.mandalaDimId = el.dataset.id;
+        if (el.dataset.switchSpread === '1') {
+          this.ui.mandalaMode = 'spread';
+        }
+        this.render('mandala-focus');
+        if (window.innerWidth <= 900) {
+          window.requestAnimationFrame(() => {
+            const target = document.getElementById('mandala-right-focus');
+            if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          });
+        }
+        break;
+      }
+      case 'toggle-mandala-slot-done': {
+        const y = Number(el.dataset.year);
+        const dimId = el.dataset.dimId;
+        const slotIdx = Number(el.dataset.slot);
+        const bp = this.ensureAnnualBlueprint(y, { markEdited: true });
+        bp.mandala = bp.mandala || createBlankMandala();
+        bp.mandala.cells = bp.mandala.cells || {};
+        if (!Array.isArray(bp.mandala.cells[dimId]) || bp.mandala.cells[dimId].length !== 8) {
+          bp.mandala.cells[dimId] = createBlankMandalaSlots();
+        }
+        const slot = bp.mandala.cells[dimId][slotIdx];
+        if (!slot) break;
+        slot.done = !slot.done;
+        if (slot.done) {
+          const dim = this.state.dimensions.find((d) => d.id === dimId);
+          const pt = this._getEventCoords(e, el);
+          MotionEngine.burst(pt.x, pt.y, dim?.color || '#2E8B57', 11);
+          MotionEngine.floatLabel(pt.x, pt.y - 8, '+1 行動達成 ✓', dim?.color || '#2E8B57');
+        }
+        this.persist();
+        this.render();
+        break;
+      }
+      case 'open-mandala-linker':
+        this.openModal('mandala-linker', {
+          year: Number(el.dataset.year),
+          dimId: el.dataset.dimId,
+          slotIdx: Number(el.dataset.slot),
+        });
+        break;
+      case 'link-mandala-goal': {
+        const y = Number(el.dataset.year);
+        const dimId = el.dataset.dimId;
+        const slotIdx = Number(el.dataset.slot);
+        const goalId = el.dataset.goalId;
+        const goal = this.state.goals.find((g) => g.id === goalId);
+        if (!goal) break;
+        const bp = this.ensureAnnualBlueprint(y, { markEdited: true });
+        bp.mandala = bp.mandala || createBlankMandala();
+        bp.mandala.cells = bp.mandala.cells || {};
+        if (!Array.isArray(bp.mandala.cells[dimId]) || bp.mandala.cells[dimId].length !== 8) {
+          bp.mandala.cells[dimId] = createBlankMandalaSlots();
+        }
+        bp.mandala.cells[dimId][slotIdx] = {
+          text: goal.title,
+          done: goal.status === 'completed',
+          linkedGoalId: goal.id,
+        };
+        const dim = this.state.dimensions.find((d) => d.id === dimId);
+        const pt = this._getEventCoords(e, el);
+        MotionEngine.burst(pt.x, pt.y, dim?.color || '#6E49B3', 10);
+        this.closeModal();
+        this.persist(`已將「${goal.title}」連動至曼陀羅九宮格！`);
+        this.render();
+        break;
+      }
+      case 'unlink-mandala-slot': {
+        const y = Number(el.dataset.year);
+        const dimId = el.dataset.dimId;
+        const slotIdx = Number(el.dataset.slot);
+        const bp = this.ensureAnnualBlueprint(y, { markEdited: true });
+        const slot = bp.mandala?.cells?.[dimId]?.[slotIdx];
+        if (!slot) break;
+        const prevGoal = slot.linkedGoalId ? this.state.goals.find((g) => g.id === slot.linkedGoalId) : null;
+        if (prevGoal && !slot.text) slot.text = prevGoal.title;
+        slot.linkedGoalId = '';
+        if (el.dataset.closeModal === '1') this.closeModal();
+        this.persist('已解除目標連動（保留行動文字）');
+        this.render();
+        break;
+      }
+      case 'promote-mandala-action': {
+        const y = Number(el.dataset.year);
+        const dimId = el.dataset.dimId;
+        const slotIdx = Number(el.dataset.slot);
+        const bp = this.ensureAnnualBlueprint(y, { markEdited: true });
+        bp.mandala = bp.mandala || createBlankMandala();
+        bp.mandala.cells = bp.mandala.cells || {};
+        if (!Array.isArray(bp.mandala.cells[dimId]) || bp.mandala.cells[dimId].length !== 8) {
+          bp.mandala.cells[dimId] = createBlankMandalaSlots();
+        }
+        const slot = bp.mandala.cells[dimId][slotIdx];
+        const title = String(slot?.text || '').trim();
+        if (!title) {
+          this.toast('請先在此格輸入行動內容，再一鍵升級為維度目標');
+          const ta = document.querySelector(`.mandala-slot-input[data-dim-id="${CSS.escape(dimId)}"][data-slot="${slotIdx}"]`);
+          if (ta) ta.focus();
+          break;
+        }
+        const newGoal = {
+          id: uid('goal'),
+          title,
+          dimensionId: dimId,
+          description: `由 ${y} 年曼陀羅九宮格行動計畫升級建立`,
+          why: '',
+          idealOutcome: '',
+          coverImage: '',
+          startDate: todayISO(),
+          targetDate: `${y}-12-31`,
+          targetYear: y,
+          targetAge: calculateAgeForYear(this.state.profile.birthdate, y),
+          completedDate: slot.done ? todayISO() : '',
+          importance: 4,
+          type: 'one_time',
+          status: slot.done ? 'completed' : 'in_progress',
+          completionCriteria: '',
+          progress: slot.done ? 100 : 0,
+          nextAction: '',
+          obstacles: '',
+          notes: '',
+          links: [],
+          budget: 0,
+          isMonthlyFocus: false,
+          changeHistory: [{ date: todayISO(), note: `從 ${y} 年度曼陀羅九宮格升級為正式目標` }],
+          isDemo: false,
+        };
+        this.state.goals.unshift(newGoal);
+        slot.linkedGoalId = newGoal.id;
+        const dim = this.state.dimensions.find((d) => d.id === dimId);
+        const pt = this._getEventCoords(e, el);
+        MotionEngine.burst(pt.x, pt.y, dim?.color || '#C4831D', 14);
+        MotionEngine.floatLabel(pt.x, pt.y - 10, '已升為維度目標 ✦', dim?.color || '#C4831D');
+        this.persist(`「${title}」已升級為「${dim?.zh || ''}」正式目標並雙向連動！`);
+        this.render();
+        break;
+      }
+      case 'sync-mandala-dim-goals': {
+        const y = Number(el.dataset.year || this.ui.selectedAnnualYear || 2026);
+        const bp = this.ensureAnnualBlueprint(y, { markEdited: true });
+        const beforeCount = getMandalaSummary(this.state, bp).totalLinked;
+        seedMandalaWithExistingGoals(bp, this.state, { onlyIfEmpty: false });
+        const afterCount = getMandalaSummary(this.state, bp).totalLinked;
+        const added = Math.max(0, afterCount - beforeCount);
+        const pt = this._getEventCoords(e, el);
+        MotionEngine.burst(pt.x, pt.y, '#6E49B3', 12);
+        this.persist(added > 0 ? `已自動帶入 ${added} 項維度現有目標至九宮格空格！` : '八大維度現有目標皆已在九宮格中連動完成');
+        this.render('flip-open');
         break;
       }
       case 'goto-or-create-next-year': {
@@ -16261,6 +18575,8 @@ const App = {
         this.ui.journalYear = clamped.year;
         this.ui.journalMonth = clamped.month;
         this.ui.selectedAnnualYear = clamped.year;
+        this.ui.fabOpen = false;
+        this.ui.mobileMoreOpen = false;
         StorageEngine.savePrefs({ lastPage: 'monthly' });
         this.render('flip-open');
         window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -16272,6 +18588,8 @@ const App = {
         this.ui.journalYear = clamped.year;
         this.ui.journalQuarter = clamped.quarter;
         this.ui.selectedAnnualYear = clamped.year;
+        this.ui.fabOpen = false;
+        this.ui.mobileMoreOpen = false;
         StorageEngine.savePrefs({ lastPage: 'quarterly' });
         this.render('flip-open');
         window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -16315,7 +18633,7 @@ const App = {
         break;
       }
       case 'select-annual-chapter': {
-        const chapters = ['glance', 'myyear', 'goals', 'wrapped', 'letter'];
+        const chapters = ['glance', 'mandala', 'myyear', 'goals', 'wrapped', 'letter'];
         const prevIdx = chapters.indexOf(this.ui.annualChapter || 'glance');
         const nextIdx = chapters.indexOf(el.dataset.chapter || 'glance');
         this.ui.annualChapter = el.dataset.chapter;
@@ -16324,7 +18642,7 @@ const App = {
         break;
       }
       case 'annual-chapter-step': {
-        const chapters = ['glance', 'myyear', 'goals', 'wrapped', 'letter'];
+        const chapters = ['glance', 'mandala', 'myyear', 'goals', 'wrapped', 'letter'];
         const cur = chapters.indexOf(this.ui.annualChapter || 'glance');
         const delta = Number(el.dataset.delta || 0);
         const next = clamp(cur + delta, 0, chapters.length - 1);
@@ -16986,6 +19304,15 @@ const App = {
       }
       case 'update-glance-cell':
         this.saveGlanceCellInput(el, { immediate: true });
+        break;
+      case 'update-mandala-center':
+        this.saveMandalaField(el, 'centerTitle', { immediate: true });
+        break;
+      case 'update-mandala-subtitle':
+        this.saveMandalaField(el, 'centerSubtitle', { immediate: true });
+        break;
+      case 'update-mandala-slot-text':
+        this.saveMandalaSlotInput(el, { immediate: true });
         break;
       case 'toggle-month-include-goal-habits': {
         const bp = this.ensureAnnualBlueprint(el.dataset.year, { markEdited: true });
