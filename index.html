@@ -6022,12 +6022,15 @@ function inferGlanceDimension(text) {
   const s = String(text || '');
   if (!s) return '';
   if (s.includes('✈️')) return 'dim_travel';
-  if (s.includes('🌟') || s.includes('💼')) return 'dim_career';
-  if (s.includes('📖')) return 'dim_growth';
-  if (s.includes('🎈') || s.includes('🎂')) return 'dim_relationships';
+  if (/升職|加薪|共識營|台達|Computex|公司/i.test(s) || s.includes('💼')) return 'dim_career';
+  if (s.includes('📖') || /鋼琴|檢定|書店|讀書|考試/.test(s)) return 'dim_growth';
+  if (/龍舟/.test(s)) return 'dim_health';
+  if (s.includes('🍿') || s.includes('☕') || /Vaundy|藤井風|電影|世界盃|挪威|英格蘭|萬聖節露營/i.test(s)) return 'dim_lifestyle';
+  if (s.includes('🎂') || /家宴|婚紗|結婚|家族|父親節|情人節|2500天|陪媽媽|聚餐|熊|邱翊慈|西堤/.test(s)) return 'dim_relationships';
+  if (s.includes('🌟')) return 'dim_career';
+  if (s.includes('🌙') || s.includes('🌱') || /颱風假|獨處/.test(s)) return 'dim_wellbeing';
+  if (s.includes('🎈')) return 'dim_relationships';
   if (s.includes('✅')) return 'dim_health';
-  if (s.includes('🌙') || s.includes('🌱')) return 'dim_wellbeing';
-  if (s.includes('☕')) return 'dim_lifestyle';
   return 'dim_career';
 }
 
@@ -6398,7 +6401,7 @@ function getTimeGreeting(refDate = new Date()) {
    ========================================================================== */
 
 const DB_NAME = 'LifeBlueprintDB';
-const DB_SCHEMA_VERSION = 6;
+const DB_SCHEMA_VERSION = 7;
 const PREFS_KEY = 'life_blueprint_prefs_v1';
 const FALLBACK_KEY = 'life_blueprint_fallback_db_v2';
 
@@ -6411,12 +6414,254 @@ const JOURNAL_EVENT_TAGS = [
   { icon: '✅', label: '達成目標' },
   { icon: '🎂', label: '生日' },
   { icon: '🎈', label: '活動' },
+  { icon: '🍿', label: '電影/演出' },
   { icon: '🌙', label: '休息' },
   { icon: '🌱', label: '新開始' },
   { icon: '💼', label: '會議/面試' },
   { icon: '📖', label: '讀書/考試' },
   { icon: '☕', label: '週末假日' },
 ];
+
+// Official 2026 Year at a Glance personal archive imported from user's annual overview sheet (90 daily entries + 11 monthly themes)
+const OFFICIAL_2026_GLANCE_DATA = {
+  1: {
+    subtitle: '延續幸福',
+    keyword: 'Happiness',
+    glanceDays: {
+      1: '✈️北海道',
+      2: '✈️北海道',
+      3: '✈️北海道',
+      4: '✈️北海道',
+      23: '🎈拍婚紗',
+      29: '🎈台達尾牙',
+    },
+  },
+  2: {
+    subtitle: '結婚月',
+    keyword: 'Thinking Back',
+    glanceDays: {
+      7: '🌟家宴🎈',
+      10: '✈️湯澤',
+      11: '✈️湯澤',
+      12: '✈️湯澤',
+      13: '✈️湯澤',
+      14: '✈️湯澤',
+      15: '✈️湯澤',
+      16: '✈️湯澤',
+      19: '🎈高雄熊家聚',
+      27: '🎈熊熊阿姨聚',
+    },
+  },
+  3: {
+    subtitle: '結婚月',
+    keyword: 'New Chapter',
+    glanceDays: {
+      12: '✈️星野',
+      13: '✈️星野',
+      14: '✈️星野結婚🎈',
+      15: '✈️星野婚紗🎈',
+      16: '✈️星野',
+      17: '✈️星野',
+    },
+  },
+  4: {
+    subtitle: '短髮人生',
+    keyword: 'New Hairstyle',
+    glanceDays: {
+      4: '🎈家族露營',
+      5: '🎈家族露營',
+      6: '🎈家族露營',
+      18: '🎈邱翊慈家',
+      19: '🎈邱翊慈家',
+    },
+  },
+  5: {
+    subtitle: '事業里程碑',
+    keyword: 'Stronger',
+    glanceDays: {
+      1: '🌟升職加薪',
+      20: '🎈熊熊花花',
+      30: '🎈邱翊慈家',
+      31: '🎈邱翊慈家',
+    },
+  },
+  6: {
+    subtitle: '放縱月',
+    keyword: 'Reset',
+    glanceDays: {
+      5: '🎈Computex',
+      13: '✈️峇里島',
+      14: '✈️峇里島',
+      15: '✈️峇里島',
+      16: '✈️峇里島',
+      17: '✈️峇里島',
+      18: '✈️福岡',
+      19: '✈️福岡',
+      20: '✈️福岡',
+      21: '✈️福岡',
+      22: '✈️福岡',
+      23: '✈️福岡',
+      24: '✈️福岡',
+      25: '✈️福岡',
+      26: '✈️福岡',
+      27: '✈️福岡',
+      28: '✈️福岡',
+    },
+  },
+  7: {
+    subtitle: '颱風月的幸福',
+    keyword: 'Relax',
+    glanceDays: {
+      3: '🎈柯南電影',
+      4: '🎈邱翊慈家',
+      5: '🎈邱翊慈家',
+      10: '🎈颱風假',
+      11: '🍿大濛電影',
+      12: '🎈挪威/英格蘭',
+      19: '🎈世界盃決賽',
+      20: '🎂熊熊生日',
+      26: '🎈茹絲葵聚餐',
+    },
+  },
+  8: {
+    subtitle: '爸爸節的相聚',
+    keyword: 'Family',
+    glanceDays: {
+      1: '🎈六人聚餐',
+      2: '🎈鋼琴檢定',
+      8: '🎈父親節',
+      9: '🍿LALALAND',
+      15: '🎈卡洛琳家聚餐',
+      19: '🎈七夕情人節',
+      25: '🎈2500天',
+    },
+  },
+  9: {
+    subtitle: '讀書月',
+    keyword: 'Restart',
+    glanceDays: {
+      12: '🍿國寶',
+      13: '🎈台中書店旅遊',
+      19: '🎈第四屆龍舟',
+      25: '☕愉快獨處日',
+      26: '🎈陪媽媽/烤肉',
+    },
+  },
+  10: {
+    subtitle: '工作月',
+    keyword: 'Concert',
+    glanceDays: {
+      9: '🎈萬聖節露營',
+      10: '🎈萬聖節露營',
+      11: '🎈萬聖節露營',
+      31: '🎈藤井風',
+    },
+  },
+  11: {
+    subtitle: '成就感與快樂',
+    keyword: 'New Phone',
+    glanceDays: {
+      1: '🎈Vaundy',
+      11: '🎈共識營晚宴',
+      12: '✅共識營報告',
+      14: '🎈台達樂活日',
+      21: '🎈邱翊慈家',
+      22: '🎈邱翊慈家',
+      25: '🎈公司JKC聚餐',
+    },
+  },
+  12: {
+    subtitle: '',
+    keyword: '',
+    glanceDays: {
+      6: '🎈大熊媽媽西堤',
+      10: '🎂珮茹生日',
+      17: '🎈龍舟聚餐',
+      25: '✈️東京湯澤',
+      26: '✈️東京湯澤',
+      27: '✈️東京湯澤',
+      28: '✈️東京湯澤',
+      29: '✈️東京湯澤',
+      30: '✈️東京湯澤',
+      31: '✈️東京湯澤',
+    },
+  },
+};
+
+const DEMO_GLANCE_ENTRIES_SET = new Set([
+  '🌱新年提案', '🌟世界觀啟動', '🎈家人團聚', '✅人物設定完成',
+  '✈️北歐獨旅', '✅獨旅10國達成', '🌟小說第一章開筆', '🌟初稿達25,000字',
+  '✅被動收入2萬', '📖書店慢遊', '🎈戶外充電日', '🎈秋日露營',
+  '📖原著閱讀達成', '🎂生日慶祝', '🌙歲末覆盤',
+]);
+
+function applyOfficial2026GlanceData(state, { overwriteExisting = false, preserveDemoFlag = false } = {}) {
+  if (!state) return { addedDays: 0, updatedHeaders: 0, totalOfficialDays: 0 };
+  if (!Array.isArray(state.annualBlueprints)) state.annualBlueprints = [];
+  let bp2026 = state.annualBlueprints.find((b) => Number(b.year) === 2026);
+  if (!bp2026) {
+    bp2026 = createBlankAnnualBlueprint(2026);
+    state.annualBlueprints.push(bp2026);
+    state.annualBlueprints.sort((a, b) => Number(a.year) - Number(b.year));
+  } else {
+    ensureBlueprintJournalShape(bp2026);
+  }
+
+  let addedDays = 0;
+  let updatedHeaders = 0;
+  let totalOfficialDays = 0;
+
+  for (let m = 1; m <= 12; m++) {
+    const src = OFFICIAL_2026_GLANCE_DATA[m];
+    if (!src) continue;
+    const mObj = bp2026.months[m] || createBlankMonthJournal(m);
+    const meta = JOURNAL_MONTH_META[m - 1] || { defaultTitle: '' };
+    mObj.glanceDays = mObj.glanceDays || {};
+
+    // Replace empty or untouched system default subtitle/keyword with official 2026 headers
+    const curSub = String(mObj.subtitle || '').trim();
+    const isDefaultSub = !curSub || curSub === meta.defaultTitle;
+    if (src.subtitle && (overwriteExisting || isDefaultSub)) {
+      if (curSub !== src.subtitle) updatedHeaders++;
+      mObj.subtitle = src.subtitle;
+    } else if (m === 12 && !src.subtitle && curSub === meta.defaultTitle) {
+      mObj.subtitle = '';
+    }
+
+    const curKw = String(mObj.keyword || '').trim();
+    const isDemoKw = !curKw || curKw === 'Focus' || curKw === 'Slow';
+    if (src.keyword && (overwriteExisting || isDemoKw)) {
+      mObj.keyword = src.keyword;
+    }
+
+    // Clear legacy demo-only glanceDays entries on 2026 before merging official records
+    for (const [dKey, existingVal] of Object.entries(mObj.glanceDays)) {
+      if (DEMO_GLANCE_ENTRIES_SET.has(String(existingVal || '').trim()) && !src.glanceDays[Number(dKey)]) {
+        delete mObj.glanceDays[dKey];
+      }
+    }
+
+    for (const [dayKey, officialText] of Object.entries(src.glanceDays)) {
+      totalOfficialDays++;
+      const d = Number(dayKey);
+      const existing = String(mObj.glanceDays[d] || '').trim();
+      const isDemoPlaceholder = DEMO_GLANCE_ENTRIES_SET.has(existing);
+      if (overwriteExisting || !existing || isDemoPlaceholder) {
+        if (existing !== officialText) addedDays++;
+        mObj.glanceDays[d] = officialText;
+      }
+    }
+
+    bp2026.months[m] = mObj;
+  }
+
+  // Mark 2026 blueprint as permanent official record unless seeding initial demo container
+  if (!preserveDemoFlag) {
+    bp2026.isDemo = false;
+  }
+  state.importedPacks = { ...(state.importedPacks || {}), glance2026Official: true };
+  return { addedDays, updatedHeaders, totalOfficialDays };
+}
 
 const JOURNAL_MONTH_META = [
   { month: 1, en: 'JAN', fullEn: 'January', defaultTitle: '啟程與寒冬' },
@@ -6576,7 +6821,8 @@ function getEmptyState() {
     annualBlueprints: [createBlankAnnualBlueprint(2026), createBlankAnnualBlueprint(2027)],
     archive: [],
     recycleBin: [],
-    migrationLog: [{ version: DB_SCHEMA_VERSION, date: new Date().toISOString(), note: 'Initialized Life Blueprint v5 schema' }],
+    importedPacks: {},
+    migrationLog: [{ version: DB_SCHEMA_VERSION, date: new Date().toISOString(), note: `Initialized Life Blueprint v${DB_SCHEMA_VERSION} schema` }],
     syncConfig: {
       provider: 'none',
       enabled: false,
@@ -8230,17 +8476,6 @@ function createDemoState() {
     expeditionLine: '帶著輕盈、澄澈、溫潤與篤定，繼續向理想人生穩步前行。',
   };
 
-  // Demo sample Year at a Glance entries (editable directly in Annual -> Year at a Glance)
-  bpCur.months[1].glanceDays = { 1: '🌱新年提案', 10: '🌟世界觀啟動' };
-  bpCur.months[2].glanceDays = { 14: '🎈家人團聚', 28: '✅人物設定完成' };
-  bpCur.months[4].glanceDays = { 10: '✈️北歐獨旅', 11: '✈️北歐獨旅', 12: '✈️北歐獨旅', 18: '✅獨旅10國達成' };
-  bpCur.months[5].glanceDays = { 5: '🌟小說第一章開筆' };
-  bpCur.months[7].glanceDays = { 15: '🌟初稿達25,000字', 31: '✅被動收入2萬' };
-  bpCur.months[9].glanceDays = { 6: '📖書店慢遊', 19: '🎈戶外充電日', 25: '☕愉快獨處日' };
-  bpCur.months[10].glanceDays = { 10: '🎈秋日露營', 11: '🎈秋日露營' };
-  bpCur.months[11].glanceDays = { 15: '📖原著閱讀達成' };
-  bpCur.months[12].glanceDays = { 10: '🎂生日慶祝', 28: '🌙歲末覆盤' };
-
   // Demo Annual Mandala 9x9: auto-links existing goals from all 8 dimensions + sample custom actions
   bpCur.mandala = createBlankMandala();
   bpCur.mandala.centerTitle = `${currentYear} 從容豐盛藍圖`;
@@ -8279,6 +8514,8 @@ function createDemoState() {
   bpNext.isDemo = false;
 
   base.annualBlueprints = [bpCur, bpNext];
+  // Populate official 2026 Year at a Glance records while keeping bpCur.isDemo = true so clear-demo-data cleanly resets demo habits/mandala while preserving all 90 official glance entries
+  applyOfficial2026GlanceData(base, { overwriteExisting: true, preserveDemoFlag: true });
   return base;
 }
 
@@ -8389,6 +8626,7 @@ const StorageEngine = {
           annualBlueprints: annualBlueprints.sort((a, b) => Number(a.year) - Number(b.year)),
           archive: archive.sort((a, b) => String(b.completedDate || '').localeCompare(String(a.completedDate || ''))),
           recycleBin: recycleBin.sort((a, b) => String(b.deletedAt || '').localeCompare(String(a.deletedAt || ''))),
+          importedPacks: mainMeta.importedPacks || {},
           migrationLog: mainMeta.migrationLog || [],
           syncConfig: mainMeta.syncConfig || getEmptyState().syncConfig,
           syncMeta: mainMeta.syncMeta || { revision: 0, updatedAt: mainMeta.updatedAt || null, deviceId: '' },
@@ -8407,7 +8645,13 @@ const StorageEngine = {
     try {
       const raw = localStorage.getItem(FALLBACK_KEY);
       if (raw) {
-        return this.migrateStateObject(JSON.parse(raw));
+        const parsed = JSON.parse(raw);
+        const prevSchema = Number(parsed?.schemaVersion || 1);
+        const migrated = this.migrateStateObject(parsed);
+        if (prevSchema < DB_SCHEMA_VERSION) {
+          await this.saveState(migrated);
+        }
+        return migrated;
       }
     } catch (_) { /* noop */ }
     const demo = createDemoState();
@@ -8435,6 +8679,9 @@ const StorageEngine = {
     if (!Array.isArray(s.annualBlueprints)) {
       s.annualBlueprints = [];
     }
+    if (!s.importedPacks || typeof s.importedPacks !== 'object') {
+      s.importedPacks = {};
+    }
     // Remove pre-2026 journal years (no 2025 tracking needed) and ensure both 2026 and 2027 exist
     s.annualBlueprints = s.annualBlueprints
       .filter((bp) => bp && Number(bp.year) >= JOURNAL_MIN_YEAR)
@@ -8453,12 +8700,20 @@ const StorageEngine = {
       }
     }
 
+    if (prevVersion < 7 && !s.importedPacks.glance2026Official) {
+      const importRes = applyOfficial2026GlanceData(s, { overwriteExisting: false });
+      s._justImported2026Glance = importRes;
+      if (s.syncMeta) {
+        s.syncMeta.updatedAt = new Date().toISOString();
+      }
+    }
+
     if (prevVersion < DB_SCHEMA_VERSION) {
       s.migrationLog = Array.isArray(s.migrationLog) ? s.migrationLog : [];
       s.migrationLog.push({
         version: DB_SCHEMA_VERSION,
         date: new Date().toISOString(),
-        note: `Migrated data schema from v${prevVersion} to v${DB_SCHEMA_VERSION} (Annual Mandala 9x9 linked to 8 Life Dimensions, 2026 & 2027 Year at a Glance, custom monthly habits)`,
+        note: `Migrated data schema from v${prevVersion} to v${DB_SCHEMA_VERSION} (Imported official 2026 Year at a Glance records & monthly themes non-destructively)`,
       });
       s.schemaVersion = DB_SCHEMA_VERSION;
     }
@@ -8489,6 +8744,7 @@ const StorageEngine = {
             id: 'app_meta',
             schemaVersion: state.schemaVersion || DB_SCHEMA_VERSION,
             profile: state.profile,
+            importedPacks: state.importedPacks || {},
             migrationLog: state.migrationLog || [],
             syncConfig: state.syncConfig || {},
             syncMeta: state.syncMeta || { revision: 0, updatedAt: now, deviceId: '' },
@@ -9203,18 +9459,22 @@ const CloudSync = {
       const remoteRev = Number(remote.revision || 0);
 
       if (localHasOnlyDemo || remoteRev > localRev || (remoteRev === localRev && remoteUpdatedMs > localUpdatedMs)) {
+        const remoteSchema = Number(remote.schema_version || remote.state?.schemaVersion || 1);
         const migrated = StorageEngine.migrateStateObject(remote.state);
         migrated.syncMeta = {
           revision: remoteRev,
           updatedAt: remote.updated_at,
           deviceId: remote.device_id || '',
         };
+        if (remoteSchema < DB_SCHEMA_VERSION) {
+          this.schedulePush(migrated);
+        }
         this.lastSyncedAt = new Date().toISOString();
         this._setStatus('synced', null);
         return { action: 'pulled', state: migrated };
       }
 
-      if (this._hasPendingPush() || localRev > remoteRev || localUpdatedMs > remoteUpdatedMs) {
+      if (this._hasPendingPush() || localRev > remoteRev || localUpdatedMs > remoteUpdatedMs || Number(remote.schema_version || 1) < Number(localState.schemaVersion || DB_SCHEMA_VERSION)) {
         await this.pushState(localState);
         return { action: 'pushed' };
       }
@@ -11998,6 +12258,7 @@ const ViewsSecondary = {
                 ${demoCount > 0
                   ? `<button class="btn btn-gold btn-sm" id="btn-settings-clear-demo" data-action="clear-demo-data">${icon('trash', 14)} 一鍵清除示範資料</button>`
                   : `<button class="btn btn-secondary btn-sm" data-action="reload-demo-data">${icon('restore', 14)} 重新載入示範資料</button>`}
+                <button class="btn btn-soft btn-sm" id="btn-import-2026-glance" data-action="import-official-2026-glance">${icon('calendar', 14)} 導入／補齊 2026 全年一覽表正式資料</button>
                 <button class="btn btn-danger btn-sm" data-action="reset-all-blank">清空為全新空白藍圖</button>
               </div>
             </div>
@@ -16899,16 +17160,29 @@ const App = {
 
     this.bindGlobalEvents();
     MotionEngine.init(this);
+    const autoImportInfo = this.state._justImported2026Glance || null;
+    if (autoImportInfo) {
+      delete this.state._justImported2026Glance;
+    }
     this.render('init');
+    if (autoImportInfo && autoImportInfo.addedDays > 0) {
+      this.toast(`已自動導入 2026 全年一覽表正式資料（共 ${autoImportInfo.addedDays} 筆紀錄與月主題）！`);
+    }
 
     // Auto-resume live sync if already signed in on this device
     if (CloudSync.isConfigured() && CloudSync.isAuthenticated()) {
       const res = await CloudSync.syncNow(this.state);
       if (res.action === 'pulled' && res.state) {
+        const pullImportInfo = res.state._justImported2026Glance || null;
+        if (pullImportInfo) delete res.state._justImported2026Glance;
         this.state = res.state;
         await StorageEngine.saveState(this.state);
         this.render('update');
-        this.toast('已從雲端載入最新跨裝置資料');
+        if (pullImportInfo && pullImportInfo.addedDays > 0) {
+          this.toast(`已同步雲端並導入 2026 全年一覽表正式資料（${pullImportInfo.addedDays} 筆）！`);
+        } else {
+          this.toast('已從雲端載入最新跨裝置資料');
+        }
       }
       CloudSync.startLiveListeners(() => this.state);
     }
@@ -19069,8 +19343,23 @@ const App = {
       case 'clear-demo-data':
         this.confirm(
           '一鍵清除所有示範資料',
-          '確定要清除系統預設的示範目標、示範專案「成為作家」、示範指標與示範成就嗎？您自行建立的所有真實資料都會完整保留。',
+          '確定要清除系統預設的示範目標、示範專案「成為作家」、示範指標與示範成就嗎？您的 2026 全年一覽表正式資料與所有自行建立的真實資料都會完整保留。',
           () => {
+            const prevBp2026 = (this.state.annualBlueprints || []).find((b) => Number(b.year) === 2026);
+            const saved2026Glance = {};
+            if (prevBp2026 && prevBp2026.months) {
+              for (let m = 1; m <= 12; m++) {
+                const mo = prevBp2026.months[m];
+                if (!mo) continue;
+                saved2026Glance[m] = {
+                  subtitle: mo.subtitle || '',
+                  keyword: mo.keyword || '',
+                  glanceDays: { ...(mo.glanceDays || {}) },
+                };
+              }
+            }
+            const wasBp2026Demo = Boolean(prevBp2026 && prevBp2026.isDemo);
+
             this.state.goals = this.state.goals.filter((g) => !g.isDemo);
             this.state.projects = this.state.projects.filter((p) => !p.isDemo);
             this.state.kpis = this.state.kpis.filter((k) => !k.isDemo);
@@ -19082,13 +19371,50 @@ const App = {
               }
             }
             this.state.annualBlueprints.sort((a, b) => Number(a.year) - Number(b.year));
+
+            if (wasBp2026Demo) {
+              const cleanBp2026 = this.state.annualBlueprints.find((b) => Number(b.year) === 2026);
+              if (cleanBp2026) {
+                ensureBlueprintJournalShape(cleanBp2026);
+                for (let m = 1; m <= 12; m++) {
+                  const snap = saved2026Glance[m];
+                  if (!snap) continue;
+                  const meta = JOURNAL_MONTH_META[m - 1] || { defaultTitle: '' };
+                  if (snap.subtitle && snap.subtitle !== meta.defaultTitle) cleanBp2026.months[m].subtitle = snap.subtitle;
+                  if (snap.keyword) cleanBp2026.months[m].keyword = snap.keyword;
+                  for (const [dKey, val] of Object.entries(snap.glanceDays || {})) {
+                    const txt = String(val || '').trim();
+                    if (txt && !DEMO_GLANCE_ENTRIES_SET.has(txt)) {
+                      cleanBp2026.months[m].glanceDays[Number(dKey)] = txt;
+                    }
+                  }
+                }
+              }
+              applyOfficial2026GlanceData(this.state, { overwriteExisting: false });
+            }
+
             this.ui.selectedProjectId = null;
-            this.persist('已清除所有示範資料，現在可以自由建立您的人生藍圖！');
+            this.persist('已清除所有示範資料，並完整保留 2026 全年一覽表正式資料！');
             this.render();
           },
           { confirmText: '清除示範資料' }
         );
         break;
+      case 'import-official-2026-glance': {
+        const res = applyOfficial2026GlanceData(this.state, { overwriteExisting: false });
+        this.ui.page = 'annual';
+        this.ui.selectedAnnualYear = 2026;
+        this.ui.annualChapter = 'glance';
+        this.ui.glanceViewMode = 'sheet';
+        const pt = this._getEventCoords(e, el);
+        MotionEngine.burst(pt.x, pt.y, '#C5AC85', 16);
+        const msg = (res.addedDays > 0 || res.updatedHeaders > 0)
+          ? `已導入／補齊 2026 全年一覽表正式資料（新增 ${res.addedDays} 筆紀錄、更新 ${res.updatedHeaders} 個月主題），並已同步保存！`
+          : `2026 全年一覽表 ${res.totalOfficialDays} 筆正式資料皆已完整保留，未覆蓋您的手動修改。`;
+        this.persist(msg);
+        this.render('flip-open');
+        break;
+      }
       case 'reload-demo-data':
         this.confirm('重新載入示範資料', '將把預設示範資料合併載入（不覆蓋您現有的資料），方便參考使用方式。', () => {
           const demo = createDemoState();
