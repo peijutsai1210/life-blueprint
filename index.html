@@ -8287,45 +8287,66 @@ const StorageEngine = {
       this.backend = 'localStorage (fallback)';
       return null;
     }
-    return new Promise((resolve) => {
+    const REQUIRED_STORES = ['meta', 'dimensions', 'goals', 'projects', 'kpis', 'annualBlueprints', 'archive', 'recycleBin'];
+
+    const openOnce = (explicitVersion) => new Promise((resolve) => {
+      let settled = false;
+      const done = (dbObj, statusLabel) => {
+        if (settled) return;
+        settled = true;
+        clearTimeout(guardTimer);
+        if (statusLabel) this.backend = statusLabel;
+        resolve(dbObj);
+      };
+      // Safety timeout so an unexpected browser IndexedDB lock can never freeze app boot
+      const guardTimer = setTimeout(() => {
+        done(null, 'localStorage (fallback)');
+      }, 2200);
+
       try {
-        const req = indexedDB.open(DB_NAME, DB_SCHEMA_VERSION);
+        const req = explicitVersion
+          ? indexedDB.open(DB_NAME, explicitVersion)
+          : indexedDB.open(DB_NAME);
+
         req.onupgradeneeded = (event) => {
           const db = event.target.result;
-          const oldVersion = event.oldVersion || 0;
-          const stores = ['meta', 'dimensions', 'goals', 'projects', 'kpis', 'annualBlueprints', 'archive', 'recycleBin'];
-          for (const storeName of stores) {
+          for (const storeName of REQUIRED_STORES) {
             if (!db.objectStoreNames.contains(storeName)) {
               db.createObjectStore(storeName, { keyPath: 'id' });
             }
           }
-          // Schema migration v1 -> v2 ensures recycleBin & meta migration record exist
-          if (oldVersion < 2 && event.target.transaction) {
-            try {
-              const metaStore = event.target.transaction.objectStore('meta');
-              metaStore.put({
-                id: 'migration_v2',
-                version: 2,
-                upgradedFrom: oldVersion,
-                migratedAt: new Date().toISOString(),
-              });
-            } catch (_) { /* noop */ }
-          }
         };
         req.onsuccess = (event) => {
-          this.db = event.target.result;
-          this.backend = `IndexedDB v${DB_SCHEMA_VERSION}`;
-          resolve(this.db);
+          const db = event.target.result;
+          db.onversionchange = () => {
+            try { db.close(); } catch (_) {}
+            if (this.db === db) this.db = null;
+          };
+          done(db, `IndexedDB v${DB_SCHEMA_VERSION}`);
+        };
+        req.onblocked = () => {
+          done(null, 'localStorage (fallback)');
         };
         req.onerror = () => {
-          this.backend = 'localStorage (fallback)';
-          resolve(null);
+          done(null, 'localStorage (fallback)');
         };
       } catch (_) {
-        this.backend = 'localStorage (fallback)';
-        resolve(null);
+        done(null, 'localStorage (fallback)');
       }
     });
+
+    // Open existing DB version without forcing a container version bump (prevents multi-tab onblocked deadlock)
+    let db = await openOnce(null);
+    if (db) {
+      const missingStores = REQUIRED_STORES.some((s) => !db.objectStoreNames.contains(s));
+      if (missingStores) {
+        const nextVer = (db.version || 1) + 1;
+        try { db.close(); } catch (_) {}
+        db = await openOnce(nextVer);
+      }
+    }
+    this.db = db;
+    return this.db;
   },
 
   async loadState() {
@@ -8349,8 +8370,9 @@ const StorageEngine = {
           this._getAll('archive'),
           this._getAll('recycleBin'),
         ]);
+        const prevSchema = Number(mainMeta.schemaVersion || 1);
         const state = {
-          schemaVersion: mainMeta.schemaVersion || DB_SCHEMA_VERSION,
+          schemaVersion: prevSchema,
           profile: mainMeta.profile || getEmptyState().profile,
           dimensions: dimensions.length ? dimensions.sort((a, b) => (a.order || 0) - (b.order || 0)) : getDefaultDimensions(),
           goals,
@@ -8363,7 +8385,11 @@ const StorageEngine = {
           syncConfig: mainMeta.syncConfig || getEmptyState().syncConfig,
           syncMeta: mainMeta.syncMeta || { revision: 0, updatedAt: mainMeta.updatedAt || null, deviceId: '' },
         };
-        return this.migrateStateObject(state);
+        const migrated = this.migrateStateObject(state);
+        if (prevSchema < DB_SCHEMA_VERSION) {
+          await this.saveState(migrated);
+        }
+        return migrated;
       } catch (err) {
         console.warn('IndexedDB load error, checking fallback:', err);
       }
@@ -16843,7 +16869,12 @@ const App = {
     this.ui.journalQuarter = initQ.quarter;
     this.ui.selectedAnnualYear = Math.max(JOURNAL_MIN_YEAR, this.ui.selectedAnnualYear || 2026);
 
-    this.state = await StorageEngine.loadState();
+    try {
+      this.state = await StorageEngine.loadState();
+    } catch (err) {
+      console.error('State load error, recovering cleanly:', err);
+      this.state = createDemoState();
+    }
 
     // Wire real-time cross-device sync callbacks
     CloudSync.onStatusChangeCallback = () => {
