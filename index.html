@@ -5999,7 +5999,7 @@ function isWeekendDate(year, month, day) {
 
 function clampJournalYearMonth(year, month) {
   const minY = typeof JOURNAL_MIN_YEAR !== 'undefined' ? JOURNAL_MIN_YEAR : 2026;
-  const minM = typeof JOURNAL_MIN_MONTH !== 'undefined' ? JOURNAL_MIN_MONTH : 9;
+  const minM = typeof JOURNAL_MIN_MONTH !== 'undefined' ? JOURNAL_MIN_MONTH : 1;
   let y = Number(year || minY);
   let m = Number(month || minM);
   if (y < minY) { y = minY; m = minM; }
@@ -6012,10 +6012,9 @@ function clampJournalYearMonth(year, month) {
 function clampJournalYearQuarter(year, quarter) {
   const minY = typeof JOURNAL_MIN_YEAR !== 'undefined' ? JOURNAL_MIN_YEAR : 2026;
   let y = Number(year || minY);
-  let q = quarter || 'Q3';
-  if (!['Q1', 'Q2', 'Q3', 'Q4'].includes(q)) q = 'Q3';
-  if (y < minY) { y = minY; q = 'Q3'; }
-  if (y === minY && (q === 'Q1' || q === 'Q2')) q = 'Q3';
+  let q = quarter || 'Q1';
+  if (!['Q1', 'Q2', 'Q3', 'Q4'].includes(q)) q = 'Q1';
+  if (y < minY) { y = minY; q = 'Q1'; }
   return { year: y, quarter: q };
 }
 
@@ -6264,7 +6263,7 @@ function getAnnualHabitTotalCheckins(state, bp) {
   if (!bp) return 0;
   const year = Number(bp.year);
   const startMonth = year === (typeof JOURNAL_MIN_YEAR !== 'undefined' ? JOURNAL_MIN_YEAR : 2026)
-    ? (typeof JOURNAL_MIN_MONTH !== 'undefined' ? JOURNAL_MIN_MONTH : 9)
+    ? (typeof JOURNAL_MIN_MONTH !== 'undefined' ? JOURNAL_MIN_MONTH : 1)
     : 1;
   let total = 0;
   for (let m = startMonth; m <= 12; m++) {
@@ -6404,7 +6403,7 @@ const PREFS_KEY = 'life_blueprint_prefs_v1';
 const FALLBACK_KEY = 'life_blueprint_fallback_db_v2';
 
 const JOURNAL_MIN_YEAR = 2026;
-const JOURNAL_MIN_MONTH = 9; // Monthly tracking starts from 2026/09
+const JOURNAL_MIN_MONTH = 1; // Monthly tracking covers full 2026/01~12 & beyond (no 2025)
 
 const JOURNAL_EVENT_TAGS = [
   { icon: '🌟', label: '里程碑/目標' },
@@ -12234,7 +12233,7 @@ const ViewsJournal = {
   },
 
   /* ========================================================================
-     1. MONTHLY JOURNAL SPREAD (月視角｜雙頁月度手帳，自 2026/09 起)
+     1. MONTHLY JOURNAL SPREAD (月視角｜雙頁月度手帳，全年 1–12 月完整記錄)
      ======================================================================== */
   renderMonthlySpread(state, ui) {
     const now = new Date();
@@ -12262,7 +12261,7 @@ const ViewsJournal = {
 
     const flipControlsHtml = `
       <button type="button" class="btn btn-secondary btn-sm" data-action="journal-month-step" data-delta="-1"
-        ${isAtMinMonth ? 'disabled style="opacity:0.45"' : ''} title="${isAtMinMonth ? '月視角追蹤從 2026/09 開始' : '翻至上個月'}">${icon('arrowLeft', 14)} 上月</button>
+        ${isAtMinMonth ? 'disabled style="opacity:0.45"' : ''} title="${isAtMinMonth ? '月視角追蹤從 2026 年 1 月開始' : '翻至上個月'}">${icon('arrowLeft', 14)} 上月</button>
       <select class="select" style="width:auto;min-height:32px;padding:4px 10px;font-size:0.82rem" data-action="journal-select-year" aria-label="選擇年份">
         ${availableYears.map((y) => `<option value="${y}" ${y === year ? 'selected' : ''}>${y} 年</option>`).join('')}
       </select>
@@ -12675,15 +12674,15 @@ const ViewsJournal = {
   },
 
   /* ========================================================================
-     2. QUARTERLY JOURNAL SPREAD (季視角｜雙頁季度手帳，自 2026 Q3 / 09月起)
+     2. QUARTERLY JOURNAL SPREAD (季視角｜雙頁季度手帳，Q1–Q4 四季完整記錄)
      ======================================================================== */
   renderQuarterlySpread(state, ui) {
     const now = new Date();
     const clamped = clampJournalYearQuarter(ui.journalYear || now.getFullYear(), ui.journalQuarter || `Q${Math.ceil((now.getMonth() + 1) / 3)}`);
     const year = clamped.year;
     const qKey = clamped.quarter;
-    const isAtMinQuarter = year === JOURNAL_MIN_YEAR && qKey === 'Q3';
-    const qMeta = JOURNAL_QUARTER_META[qKey] || JOURNAL_QUARTER_META.Q3;
+    const isAtMinQuarter = year === JOURNAL_MIN_YEAR && qKey === 'Q1';
+    const qMeta = JOURNAL_QUARTER_META[qKey] || JOURNAL_QUARTER_META.Q1;
     const bp = this.getBlueprint(state, year);
     const qPlan = (bp.quarters && bp.quarters[qKey]) || { focus: '', items: [] };
     const qDet = (bp.quarterDetails && bp.quarterDetails[qKey]) || createBlankQuarterDetail(qKey);
@@ -12693,7 +12692,7 @@ const ViewsJournal = {
       ...(state.annualBlueprints || []).map((b) => Number(b.year)).filter((y) => y >= JOURNAL_MIN_YEAR),
       year,
     ])).sort((a, b) => a - b);
-    const availableQuarters = year === JOURNAL_MIN_YEAR ? ['Q3', 'Q4'] : ['Q1', 'Q2', 'Q3', 'Q4'];
+    const availableQuarters = ['Q1', 'Q2', 'Q3', 'Q4'];
     const activeDims = (state.dimensions || []).filter((d) => !d.archived);
 
     // Aggregate real Life Blueprint milestones & archive achievements falling in this quarter's 3 months
@@ -12785,7 +12784,7 @@ const ViewsJournal = {
             <div class="journal-section-kicker">3-Month Story Slice</div>
             <div class="journal-section-title">🎞️ 本季三個月故事索引</div>
           </div>
-          <span style="font-size:0.72rem;color:var(--text-muted)">月視角自 2026/09 起追蹤</span>
+          <span style="font-size:0.72rem;color:var(--text-muted)">點擊各月可直達月度雙頁手帳</span>
         </div>
         <div style="display:flex;flex-direction:column;gap:10px">
           ${qMeta.months.map((mNum) => {
@@ -16483,7 +16482,7 @@ const CommandPalette = {
     const q = String(rawQuery || '').trim().toLowerCase();
     const state = app.state;
     const all = [];
-    const curM = clampJournalYearMonth(app.ui.journalYear || 2026, app.ui.journalMonth || 9);
+    const curM = clampJournalYearMonth(app.ui.journalYear || 2026, app.ui.journalMonth || 1);
 
     // 1. Quick Actions
     all.push(
@@ -16522,8 +16521,7 @@ const CommandPalette = {
     // 3. Direct Month Jump (when query mentions 2026/2027 or 月)
     if (q && (/202[67]/.test(q) || q.includes('月') || /^\d{1,2}$/.test(q))) {
       for (const yr of [2026, 2027]) {
-        const startM = yr === 2026 ? 9 : 1;
-        for (let m = startM; m <= 12; m++) {
+        for (let m = 1; m <= 12; m++) {
           const meta = JOURNAL_MONTH_META[m - 1];
           all.push({
             id: `jm_${yr}_${m}`,
@@ -16837,8 +16835,8 @@ const App = {
     blShowCompleted: false,
     selectedAnnualYear: Math.max(2026, new Date().getFullYear()),
     journalYear: Math.max(2026, new Date().getFullYear()),
-    journalMonth: new Date().getFullYear() <= 2026 ? Math.max(9, new Date().getMonth() + 1) : (new Date().getMonth() + 1),
-    journalQuarter: new Date().getFullYear() <= 2026 ? (`Q${Math.max(3, Math.ceil((new Date().getMonth() + 1) / 3))}`) : (`Q${Math.ceil((new Date().getMonth() + 1) / 3)}`),
+    journalMonth: new Date().getMonth() + 1,
+    journalQuarter: `Q${Math.ceil((new Date().getMonth() + 1) / 3)}`,
     annualChapter: 'glance',
     glanceViewMode: 'sheet',
     activeGlanceStamp: '',
@@ -16867,7 +16865,7 @@ const App = {
     if (this.prefs.radarMode) this.ui.radarMode = this.prefs.radarMode;
     if (this.prefs.timelinePerspective) this.ui.timelinePerspective = this.prefs.timelinePerspective;
 
-    // Normalize initial journal view dates to >= 2026/09 and >= 2026 Q3
+    // Normalize initial journal view dates to >= 2026/01 and >= 2026 Q1
     const initM = clampJournalYearMonth(this.ui.journalYear, this.ui.journalMonth);
     const initQ = clampJournalYearQuarter(this.ui.journalYear, this.ui.journalQuarter);
     this.ui.journalYear = initM.year;
@@ -16938,7 +16936,7 @@ const App = {
       if (m > 12) { m = 1; y += 1; }
       const clamped = clampJournalYearMonth(y, m);
       if (clamped.year === curY && clamped.month === curM) {
-        this.toast('已達月視角起始頁（2026 年 9 月）');
+        this.toast('已達月視角起始頁（2026 年 1 月）');
         return;
       }
       this.ui.journalYear = clamped.year;
@@ -16948,14 +16946,14 @@ const App = {
     } else if (this.ui.page === 'quarterly') {
       const order = ['Q1', 'Q2', 'Q3', 'Q4'];
       const curY = Number(this.ui.journalYear || JOURNAL_MIN_YEAR);
-      const curQ = this.ui.journalQuarter || 'Q3';
+      const curQ = this.ui.journalQuarter || 'Q1';
       let y = curY;
       let idx = order.indexOf(curQ) + delta;
       if (idx < 0) { idx = 3; y -= 1; }
       if (idx > 3) { idx = 0; y += 1; }
       const clamped = clampJournalYearQuarter(y, order[idx]);
       if (clamped.year === curY && clamped.quarter === curQ) {
-        this.toast('已達季視角起始頁（2026 Q3）');
+        this.toast('已達季視角起始頁（2026 Q1）');
         return;
       }
       this.ui.journalYear = clamped.year;
@@ -17246,7 +17244,7 @@ const App = {
 
   renderQuickFabDock() {
     const fabYear = Math.max(JOURNAL_MIN_YEAR, Number(this.ui.selectedAnnualYear || 2026));
-    const fabM = clampJournalYearMonth(this.ui.journalYear || 2026, this.ui.journalMonth || 9);
+    const fabM = clampJournalYearMonth(this.ui.journalYear || 2026, this.ui.journalMonth || 1);
     const isOpen = !!this.ui.fabOpen;
     return `
       ${isOpen ? `<div class="quick-fab-backdrop" data-action="close-quick-fab" aria-hidden="true"></div>` : ''}
@@ -18587,8 +18585,8 @@ const App = {
       case 'journal-pick-year': {
         const prevY = Number(this.ui.journalYear || 2026);
         const y = Math.max(JOURNAL_MIN_YEAR, Number(el.dataset.year || 2026));
-        const clampedM = clampJournalYearMonth(y, this.ui.journalMonth || 9);
-        const clampedQ = clampJournalYearQuarter(y, this.ui.journalQuarter || 'Q3');
+        const clampedM = clampJournalYearMonth(y, this.ui.journalMonth || 1);
+        const clampedQ = clampJournalYearQuarter(y, this.ui.journalQuarter || 'Q1');
         this.ui.journalYear = y;
         this.ui.journalMonth = clampedM.month;
         this.ui.journalQuarter = clampedQ.quarter;
@@ -18620,7 +18618,7 @@ const App = {
         break;
       }
       case 'goto-journal-quarter': {
-        const clamped = clampJournalYearQuarter(Number(el.dataset.year), el.dataset.quarter || 'Q3');
+        const clamped = clampJournalYearQuarter(Number(el.dataset.year), el.dataset.quarter || 'Q1');
         this.ui.page = 'quarterly';
         this.ui.journalYear = clamped.year;
         this.ui.journalQuarter = clamped.quarter;
@@ -18649,7 +18647,7 @@ const App = {
         const delta = Number(el.dataset.delta || 0);
         const order = ['Q1', 'Q2', 'Q3', 'Q4'];
         let y = Number(this.ui.journalYear || JOURNAL_MIN_YEAR);
-        let idx = order.indexOf(this.ui.journalQuarter || 'Q3') + delta;
+        let idx = order.indexOf(this.ui.journalQuarter || 'Q1') + delta;
         if (idx < 0) { idx = 3; y -= 1; }
         if (idx > 3) { idx = 0; y += 1; }
         const clamped = clampJournalYearQuarter(y, order[idx]);
@@ -18661,7 +18659,7 @@ const App = {
       }
       case 'journal-select-quarter': {
         const order = ['Q1', 'Q2', 'Q3', 'Q4'];
-        const prevIdx = order.indexOf(this.ui.journalQuarter || 'Q3');
+        const prevIdx = order.indexOf(this.ui.journalQuarter || 'Q1');
         const clamped = clampJournalYearQuarter(this.ui.journalYear || JOURNAL_MIN_YEAR, el.dataset.quarter);
         const nextIdx = order.indexOf(clamped.quarter);
         this.ui.journalYear = clamped.year;
@@ -18782,7 +18780,7 @@ const App = {
         let pm = Number(el.dataset.month) - 1;
         if (pm < 1) { pm = 12; py -= 1; }
         if (py < JOURNAL_MIN_YEAR || (py === JOURNAL_MIN_YEAR && pm < JOURNAL_MIN_MONTH)) {
-          this.toast('月視角從 2026 年 9 月開始追蹤');
+          this.toast('月視角從 2026 年 1 月開始追蹤');
           break;
         }
         const prevBp = this.state.annualBlueprints.find((b) => Number(b.year) === py);
@@ -19323,7 +19321,7 @@ const App = {
         const prevY = Number(this.ui.journalYear || 2026);
         const y = Math.max(JOURNAL_MIN_YEAR, Number(el.value || JOURNAL_MIN_YEAR));
         const clampedM = clampJournalYearMonth(y, this.ui.journalMonth || JOURNAL_MIN_MONTH);
-        const clampedQ = clampJournalYearQuarter(y, this.ui.journalQuarter || 'Q3');
+        const clampedQ = clampJournalYearQuarter(y, this.ui.journalQuarter || 'Q1');
         this.ui.journalYear = y;
         this.ui.journalMonth = clampedM.month;
         this.ui.journalQuarter = clampedQ.quarter;
