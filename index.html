@@ -6401,7 +6401,7 @@ function getTimeGreeting(refDate = new Date()) {
    ========================================================================== */
 
 const DB_NAME = 'LifeBlueprintDB';
-const DB_SCHEMA_VERSION = 7;
+const DB_SCHEMA_VERSION = 8;
 const PREFS_KEY = 'life_blueprint_prefs_v1';
 const FALLBACK_KEY = 'life_blueprint_fallback_db_v2';
 
@@ -6593,7 +6593,65 @@ const DEMO_GLANCE_ENTRIES_SET = new Set([
   '✈️北歐獨旅', '✅獨旅10國達成', '🌟小說第一章開筆', '🌟初稿達25,000字',
   '✅被動收入2萬', '📖書店慢遊', '🎈戶外充電日', '🎈秋日露營',
   '📖原著閱讀達成', '🎂生日慶祝', '🌙歲末覆盤',
+  '📖獨立書店午後深閱讀', '🌟晨間寫作推進 2,000 字', '☕與摯友晚餐慢聊',
+  '🌱本月財務覆盤與定期定額', '🎈週末山林步道充電健行', '🌙書房整理與燈光調整',
 ]);
+
+const DEMO_MONTH_KEYWORDS_SET = new Set([
+  'Focus', 'Slow', 'Restart', 'Warmth', 'Awaken', 'Voyage',
+  'Begin', 'Momentum', 'Milestone', 'Ease', 'Clarity', 'Compound', 'Gratitude',
+]);
+
+const DEMO_CALENDAR_NOTE_IDS = new Set(['cn_d1', 'cn_d2', 'cn_d3', 'cn_d4', 'cn_d5', 'cn_d6']);
+
+function cleanLegacyDemo2026Noise(bp2026, { overwriteHeaders = false } = {}) {
+  if (!bp2026 || !bp2026.months) return { updatedHeaders: 0, cleanedNotes: 0 };
+  let updatedHeaders = 0;
+  let cleanedNotes = 0;
+  for (let m = 1; m <= 12; m++) {
+    const src = OFFICIAL_2026_GLANCE_DATA[m];
+    if (!src) continue;
+    const mObj = bp2026.months[m] || createBlankMonthJournal(m);
+    const meta = JOURNAL_MONTH_META[m - 1] || { defaultTitle: '' };
+
+    // Replace empty or untouched system default subtitle with official 2026 Chinese theme
+    const curSub = String(mObj.subtitle || '').trim();
+    const isDefaultSub = !curSub || curSub === meta.defaultTitle;
+    if (src.subtitle && (overwriteHeaders || isDefaultSub)) {
+      if (curSub !== src.subtitle) updatedHeaders++;
+      mObj.subtitle = src.subtitle;
+    } else if (m === 12 && !src.subtitle && curSub === meta.defaultTitle) {
+      mObj.subtitle = '';
+    }
+
+    // Replace empty or legacy demo English keywords with official 2026 English keywords
+    const curKw = String(mObj.keyword || '').trim();
+    const isDemoKw = !curKw || DEMO_MONTH_KEYWORDS_SET.has(curKw);
+    if (src.keyword && (overwriteHeaders || isDemoKw)) {
+      if (curKw !== src.keyword) updatedHeaders++;
+      mObj.keyword = src.keyword;
+    } else if (m === 12 && !src.keyword && DEMO_MONTH_KEYWORDS_SET.has(curKw)) {
+      mObj.keyword = '';
+      updatedHeaders++;
+    }
+
+    // Strip legacy demo calendarNotes (cn_d1..cn_d6) so they never leak into 2026 Year at a Glance
+    if (mObj.calendarNotes && typeof mObj.calendarNotes === 'object') {
+      for (const [dateKey, list] of Object.entries(mObj.calendarNotes)) {
+        if (!Array.isArray(list)) continue;
+        const filtered = list.filter((item) => !item || !DEMO_CALENDAR_NOTE_IDS.has(item.id));
+        if (filtered.length !== list.length) {
+          cleanedNotes += list.length - filtered.length;
+          if (filtered.length > 0) mObj.calendarNotes[dateKey] = filtered;
+          else delete mObj.calendarNotes[dateKey];
+        }
+      }
+    }
+
+    bp2026.months[m] = mObj;
+  }
+  return { updatedHeaders, cleanedNotes };
+}
 
 function applyOfficial2026GlanceData(state, { overwriteExisting = false, preserveDemoFlag = false } = {}) {
   if (!state) return { addedDays: 0, updatedHeaders: 0, totalOfficialDays: 0 };
@@ -6608,31 +6666,15 @@ function applyOfficial2026GlanceData(state, { overwriteExisting = false, preserv
   }
 
   let addedDays = 0;
-  let updatedHeaders = 0;
   let totalOfficialDays = 0;
+
+  const { updatedHeaders } = cleanLegacyDemo2026Noise(bp2026, { overwriteHeaders: overwriteExisting });
 
   for (let m = 1; m <= 12; m++) {
     const src = OFFICIAL_2026_GLANCE_DATA[m];
     if (!src) continue;
     const mObj = bp2026.months[m] || createBlankMonthJournal(m);
-    const meta = JOURNAL_MONTH_META[m - 1] || { defaultTitle: '' };
     mObj.glanceDays = mObj.glanceDays || {};
-
-    // Replace empty or untouched system default subtitle/keyword with official 2026 headers
-    const curSub = String(mObj.subtitle || '').trim();
-    const isDefaultSub = !curSub || curSub === meta.defaultTitle;
-    if (src.subtitle && (overwriteExisting || isDefaultSub)) {
-      if (curSub !== src.subtitle) updatedHeaders++;
-      mObj.subtitle = src.subtitle;
-    } else if (m === 12 && !src.subtitle && curSub === meta.defaultTitle) {
-      mObj.subtitle = '';
-    }
-
-    const curKw = String(mObj.keyword || '').trim();
-    const isDemoKw = !curKw || curKw === 'Focus' || curKw === 'Slow';
-    if (src.keyword && (overwriteExisting || isDemoKw)) {
-      mObj.keyword = src.keyword;
-    }
 
     // Clear legacy demo-only glanceDays entries on 2026 before merging official records
     for (const [dKey, existingVal] of Object.entries(mObj.glanceDays)) {
@@ -6659,7 +6701,11 @@ function applyOfficial2026GlanceData(state, { overwriteExisting = false, preserv
   if (!preserveDemoFlag) {
     bp2026.isDemo = false;
   }
-  state.importedPacks = { ...(state.importedPacks || {}), glance2026Official: true };
+  state.importedPacks = {
+    ...(state.importedPacks || {}),
+    glance2026Official: true,
+    glance2026KeywordsClean: true,
+  };
   return { addedDays, updatedHeaders, totalOfficialDays };
 }
 
@@ -8700,9 +8746,18 @@ const StorageEngine = {
       }
     }
 
-    if (prevVersion < 7 && !s.importedPacks.glance2026Official) {
+    if (prevVersion < 8 && !s.importedPacks.glance2026Official) {
       const importRes = applyOfficial2026GlanceData(s, { overwriteExisting: false });
       s._justImported2026Glance = importRes;
+      if (s.syncMeta) {
+        s.syncMeta.updatedAt = new Date().toISOString();
+      }
+    } else if (prevVersion < 8 && !s.importedPacks.glance2026KeywordsClean) {
+      const bp2026 = s.annualBlueprints.find((bp) => Number(bp.year) === 2026);
+      if (bp2026) {
+        cleanLegacyDemo2026Noise(bp2026, { overwriteHeaders: false });
+      }
+      s.importedPacks.glance2026KeywordsClean = true;
       if (s.syncMeta) {
         s.syncMeta.updatedAt = new Date().toISOString();
       }
