@@ -5895,17 +5895,73 @@ function calculateAnnualCompletion(year, state, referenceDateStr = todayISO()) {
 }
 
 /**
+ * Extract valid 4-digit year from an archive entry's completedDate (supports YYYY, YYYY-MM, YYYY-MM-DD, or empty).
+ */
+function getArchiveYear(entry) {
+  const raw = String(entry?.completedDate || '').trim();
+  const m = raw.match(/^(\d{4})/);
+  if (!m) return null;
+  const y = Number(m[1]);
+  return y >= 1900 && y <= 2100 ? y : null;
+}
+
+/**
+ * Human-readable date string for Life Archive cards & Timeline (supports exact, partial, annotated, and undated records).
+ */
+function getArchiveDateDisplay(entry) {
+  const custom = String(entry?.dateDisplay || '').trim();
+  if (custom) return custom;
+  const raw = String(entry?.completedDate || '').trim();
+  return raw || '待補日期';
+}
+
+/**
+ * Canonical sort key for archive entries: dated entries newest-first (YYYY-MM-DD > YYYY-MM > YYYY), undated cleanly after dated.
+ */
+function getArchiveSortKey(entry) {
+  const raw = String(entry?.completedDate || '').trim();
+  const full = raw.match(/^(\d{4})-(\d{2})-(\d{2})/);
+  if (full) return `${full[1]}-${full[2]}-${full[3]}-3`;
+  const ym = raw.match(/^(\d{4})-(\d{2})/);
+  if (ym) return `${ym[1]}-${ym[2]}-00-2`;
+  const yOnly = raw.match(/^(\d{4})/);
+  if (yOnly) return `${yOnly[1]}-00-00-1`;
+  return '';
+}
+
+function sortArchiveEntries(entries) {
+  return (entries || []).slice().sort((a, b) => {
+    const ka = getArchiveSortKey(a);
+    const kb = getArchiveSortKey(b);
+    if (ka && kb) {
+      const cmp = kb.localeCompare(ka);
+      if (cmp !== 0) return cmp;
+    } else if (ka && !kb) {
+      return -1;
+    } else if (!ka && kb) {
+      return 1;
+    }
+    const orderA = Number(a?.catalogOrder || 9999);
+    const orderB = Number(b?.catalogOrder || 9999);
+    if (orderA !== orderB) return orderA - orderB;
+    return String(a?.id || '').localeCompare(String(b?.id || ''));
+  });
+}
+
+/**
  * Annual Completed Trend Data across years
  */
 function calculateAnnualTrendData(state, referenceYear = new Date().getFullYear()) {
   const yearsSet = new Set();
   for (let y = referenceYear - 3; y <= referenceYear; y++) yearsSet.add(y);
   for (const a of (state.archive || [])) {
-    if (a.completedDate) yearsSet.add(Number(String(a.completedDate).slice(0, 4)));
+    const ay = getArchiveYear(a);
+    if (ay !== null) yearsSet.add(ay);
   }
   for (const g of (state.goals || [])) {
     if (g.status === 'completed' && g.completedDate) {
-      yearsSet.add(Number(String(g.completedDate).slice(0, 4)));
+      const gy = Number(String(g.completedDate).slice(0, 4));
+      if (gy >= 1990 && gy <= 2100) yearsSet.add(gy);
     }
   }
 
@@ -5915,7 +5971,7 @@ function calculateAnnualTrendData(state, referenceYear = new Date().getFullYear(
     const archivedIds = new Set();
     let count = 0;
     for (const a of (state.archive || [])) {
-      const ay = a.completedDate ? Number(String(a.completedDate).slice(0, 4)) : null;
+      const ay = getArchiveYear(a);
       if (ay === year) {
         count++;
         if (a.goalId) archivedIds.add(a.goalId);
@@ -6246,10 +6302,11 @@ function getEventsForMonth(state, bp, year, month) {
     Object.values(byDate).flat().filter((x) => x.kind === 'goal' && x.tag === '✅').map((x) => x.entityId)
   );
   for (const a of (state.archive || [])) {
-    if (a.completedDate && String(a.completedDate).startsWith(prefix) && (!a.goalId || !seenGoalIds.has(a.goalId))) {
-      push(a.completedDate, {
+    const rawDate = String(a.completedDate || '').trim();
+    if (/^\d{4}-\d{2}-\d{2}$/.test(rawDate) && rawDate.startsWith(prefix) && (!a.goalId || !seenGoalIds.has(a.goalId))) {
+      push(rawDate, {
         id: `ar_${a.id}`,
-        dateStr: a.completedDate,
+        dateStr: rawDate,
         tag: '✅',
         text: a.title,
         dimensionId: a.dimensionId,
@@ -6401,7 +6458,7 @@ function getTimeGreeting(refDate = new Date()) {
    ========================================================================== */
 
 const DB_NAME = 'LifeBlueprintDB';
-const DB_SCHEMA_VERSION = 8;
+const DB_SCHEMA_VERSION = 9;
 const PREFS_KEY = 'life_blueprint_prefs_v1';
 const FALLBACK_KEY = 'life_blueprint_fallback_db_v2';
 
@@ -6707,6 +6764,123 @@ function applyOfficial2026GlanceData(state, { overwriteExisting = false, preserv
     glance2026KeywordsClean: true,
   };
   return { addedDays, updatedHeaders, totalOfficialDays };
+}
+
+// Official 56-item Life Archive personal museum pack imported from user's milestone table (permanent non-demo data)
+const OFFICIAL_ARCHIVE_DATA = [
+  // 職涯與成就 (1–6)
+  { id: 'arch_official_01', catalogOrder: 1, dimensionId: 'dim_career', title: '進入台達電，展開科技產業職涯', milestoneTag: '職涯發展', completedDate: '2022', dateDisplay: '', ageAtCompletion: 26, isLifeFirst: true, lifeFirstTag: '科技產業職涯起點' },
+  { id: 'arch_official_02', catalogOrder: 2, dimensionId: 'dim_career', title: '職等晉升至 S1', milestoneTag: '職涯晉升', completedDate: '2024-04', dateDisplay: '', ageAtCompletion: 28, beforeAfter: { metric: '職等晉升', before: '起點', after: 'S1' } },
+  { id: 'arch_official_03', catalogOrder: 3, dimensionId: 'dim_career', title: '年度總收入突破100萬元', milestoneTag: '薪資成就', completedDate: '2025', dateDisplay: '2025或更早', ageAtCompletion: null, beforeAfter: { metric: '年度總收入', before: '起點', after: '突破 100 萬元' } },
+  { id: 'arch_official_04', catalogOrder: 4, dimensionId: 'dim_career', title: '職等晉升至 S2', milestoneTag: '職涯晉升', completedDate: '2026-04', dateDisplay: '', ageAtCompletion: 30, beforeAfter: { metric: '職等晉升', before: 'S1', after: 'S2' } },
+  { id: 'arch_official_05', catalogOrder: 5, dimensionId: 'dim_career', title: '建立自己的個人AI助理', milestoneTag: '科技應用', completedDate: '2026', dateDisplay: '', ageAtCompletion: 30 },
+  { id: 'arch_official_06', catalogOrder: 6, dimensionId: 'dim_career', title: '完成 Kiki OS 個人生活管理系統', milestoneTag: '個人專案', completedDate: '2026-12', dateDisplay: '', ageAtCompletion: 31 },
+  // 財富與財務自由 (7–10)
+  { id: 'arch_official_07', catalogOrder: 7, dimensionId: 'dim_wealth', title: '購入自己的汽車', milestoneTag: '資產里程碑', completedDate: '', dateDisplay: '', ageAtCompletion: null, isLifeFirst: true, lifeFirstTag: '人生第一台車' },
+  { id: 'arch_official_08', catalogOrder: 8, dimensionId: 'dim_wealth', title: '累積現金資產達900萬元', milestoneTag: '資產累積', completedDate: '2026-06', dateDisplay: '', ageAtCompletion: 30, beforeAfter: { metric: '累積現金資產', before: '起點', after: '900 萬元' } },
+  { id: 'arch_official_09', catalogOrder: 9, dimensionId: 'dim_wealth', title: '建立個人股票投資計畫', milestoneTag: '投資理財', completedDate: '', dateDisplay: '', ageAtCompletion: null },
+  { id: 'arch_official_10', catalogOrder: 10, dimensionId: 'dim_wealth', title: '啟動退休人生財務模擬規劃', milestoneTag: '財務規劃', completedDate: '2026-12', dateDisplay: '', ageAtCompletion: 31 },
+  // 健康與體態 (11–16)
+  { id: 'arch_official_11', catalogOrder: 11, dimensionId: 'dim_health', title: '體驗皮拉提斯課程', milestoneTag: '運動體驗', completedDate: '', dateDisplay: '', ageAtCompletion: null },
+  { id: 'arch_official_12', catalogOrder: 12, dimensionId: 'dim_health', title: '完成音波拉皮療程', milestoneTag: '外在保養', completedDate: '', dateDisplay: '', ageAtCompletion: null },
+  { id: 'arch_official_13', catalogOrder: 13, dimensionId: 'dim_health', title: '完成皮秒雷射療程', milestoneTag: '外在保養', completedDate: '', dateDisplay: '', ageAtCompletion: null },
+  { id: 'arch_official_14', catalogOrder: 14, dimensionId: 'dim_health', title: '體重從64.5公斤下降至59.9公斤', milestoneTag: '體態管理', completedDate: '2025-07', dateDisplay: '', ageAtCompletion: 29, beforeAfter: { metric: '體重管理', before: '64.5 公斤', after: '59.9 公斤' } },
+  { id: 'arch_official_15', catalogOrder: 15, dimensionId: 'dim_health', title: '開始培養瑜珈練習習慣', milestoneTag: '運動能力', completedDate: '2026', dateDisplay: '', ageAtCompletion: 30 },
+  { id: 'arch_official_16', catalogOrder: 16, dimensionId: 'dim_health', title: '開始實踐4+2R飲食計畫', milestoneTag: '飲食管理', completedDate: '2026-10', dateDisplay: '', ageAtCompletion: 30 },
+  // 婚姻、家庭與人際關係 (17–21)
+  { id: 'arch_official_17', catalogOrder: 17, dimensionId: 'dim_relationships', title: '體驗雙人露營', milestoneTag: '共同回憶', completedDate: '', dateDisplay: '', ageAtCompletion: null },
+  { id: 'arch_official_18', catalogOrder: 18, dimensionId: 'dim_relationships', title: '正式登記結婚', milestoneTag: '婚姻里程碑', completedDate: '2025-12-10', dateDisplay: '', ageAtCompletion: 30, isLifeFirst: true, lifeFirstTag: '人生新身分' },
+  { id: 'arch_official_19', catalogOrder: 19, dimensionId: 'dim_relationships', title: '舉辦君品飯店婚禮家宴', milestoneTag: '婚姻里程碑', completedDate: '2026-02-07', dateDisplay: '', ageAtCompletion: 30 },
+  { id: 'arch_official_20', catalogOrder: 20, dimensionId: 'dim_relationships', title: '北海道星野水之教會婚禮', milestoneTag: '婚姻里程碑', completedDate: '2026-03-14', dateDisplay: '2026-03-14（待確認）', ageAtCompletion: 30, isLifeFirst: true, lifeFirstTag: '海外教堂婚禮' },
+  { id: 'arch_official_21', catalogOrder: 21, dimensionId: 'dim_relationships', title: '迎來結婚一週年', milestoneTag: '婚姻紀念', completedDate: '2026-12-10', dateDisplay: '', ageAtCompletion: 31 },
+  // 自我成長與學習 (22–30)
+  { id: 'arch_official_22', catalogOrder: 22, dimensionId: 'dim_growth', title: '完成大學日文系學業', milestoneTag: '學歷成就', completedDate: '', dateDisplay: '', ageAtCompletion: null },
+  { id: 'arch_official_23', catalogOrder: 23, dimensionId: 'dim_growth', title: '多益英文能力達845分左右', milestoneTag: '語言能力', completedDate: '', dateDisplay: '', ageAtCompletion: null, beforeAfter: { metric: '多益英文能力', before: '起點', after: '845 分' } },
+  { id: 'arch_official_24', catalogOrder: 24, dimensionId: 'dim_growth', title: '具備全日文會議溝通能力', milestoneTag: '語言能力', completedDate: '', dateDisplay: '', ageAtCompletion: null },
+  { id: 'arch_official_25', catalogOrder: 25, dimensionId: 'dim_growth', title: '擁有自己的真鋼琴', milestoneTag: '音樂里程碑', completedDate: '', dateDisplay: '', ageAtCompletion: null, isLifeFirst: true, lifeFirstTag: '人生第一台真鋼琴' },
+  { id: 'arch_official_26', catalogOrder: 26, dimensionId: 'dim_growth', title: '展開持續性的鋼琴學習', milestoneTag: '音樂能力', completedDate: '', dateDisplay: '', ageAtCompletion: null },
+  { id: 'arch_official_27', catalogOrder: 27, dimensionId: 'dim_growth', title: '開始累積個人想法卡與知識筆記', milestoneTag: '知識管理', completedDate: '', dateDisplay: '', ageAtCompletion: null },
+  { id: 'arch_official_28', catalogOrder: 28, dimensionId: 'dim_growth', title: '開始構思小說《過熱》', milestoneTag: '文學創作', completedDate: '2026', dateDisplay: '', ageAtCompletion: 30 },
+  { id: 'arch_official_29', catalogOrder: 29, dimensionId: 'dim_growth', title: '啟動個人日文晨報學習系統規劃', milestoneTag: '語言學習', completedDate: '2026-12', dateDisplay: '', ageAtCompletion: 31 },
+  { id: 'arch_official_30', catalogOrder: 30, dimensionId: 'dim_growth', title: '開始運用AI Agent開發個人應用工具', milestoneTag: '科技能力', completedDate: '2026', dateDisplay: '', ageAtCompletion: 30 },
+  // 旅遊與人生體驗 (31–41)
+  { id: 'arch_official_31', catalogOrder: 31, dimensionId: 'dim_travel', title: '富士山登頂', milestoneTag: '登山冒險', completedDate: '', dateDisplay: '', ageAtCompletion: null, isLifeFirst: true, lifeFirstTag: '日本第一高峰登頂' },
+  { id: 'arch_official_32', catalogOrder: 32, dimensionId: 'dim_travel', title: '體驗露營', milestoneTag: '戶外活動', completedDate: '2022-01-29', dateDisplay: '', ageAtCompletion: 26 },
+  { id: 'arch_official_33', catalogOrder: 33, dimensionId: 'dim_travel', title: '體驗SUP立式划槳', milestoneTag: '水上活動', completedDate: '', dateDisplay: '', ageAtCompletion: null },
+  { id: 'arch_official_34', catalogOrder: 34, dimensionId: 'dim_travel', title: '體驗潛水', milestoneTag: '水上活動', completedDate: '', dateDisplay: '', ageAtCompletion: null },
+  { id: 'arch_official_35', catalogOrder: 35, dimensionId: 'dim_travel', title: '體驗滑雪', milestoneTag: '雪地運動', completedDate: '', dateDisplay: '', ageAtCompletion: null },
+  { id: 'arch_official_36', catalogOrder: 36, dimensionId: 'dim_travel', title: '澎湖旅行', milestoneTag: '台灣探索', completedDate: '', dateDisplay: '', ageAtCompletion: null },
+  { id: 'arch_official_37', catalogOrder: 37, dimensionId: 'dim_travel', title: '台南旅行', milestoneTag: '台灣探索', completedDate: '', dateDisplay: '', ageAtCompletion: null },
+  { id: 'arch_official_38', catalogOrder: 38, dimensionId: 'dim_travel', title: '沖繩旅行', milestoneTag: '世界探索', completedDate: '', dateDisplay: '', ageAtCompletion: null },
+  { id: 'arch_official_39', catalogOrder: 39, dimensionId: 'dim_travel', title: '在北海道度過跨年', milestoneTag: '特殊旅行', completedDate: '', dateDisplay: '', ageAtCompletion: null, isLifeFirst: true, lifeFirstTag: '海外雪國跨年' },
+  { id: 'arch_official_40', catalogOrder: 40, dimensionId: 'dim_travel', title: '入住日本溫泉飯店', milestoneTag: '特殊旅行', completedDate: '', dateDisplay: '', ageAtCompletion: null },
+  { id: 'arch_official_41', catalogOrder: 41, dimensionId: 'dim_travel', title: '親臨久石讓音樂會', milestoneTag: '音樂藝術', completedDate: '', dateDisplay: '', ageAtCompletion: null },
+  // 生活品質與理想生活 (42–49)
+  { id: 'arch_official_42', catalogOrder: 42, dimensionId: 'dim_lifestyle', title: '擁有羅技POP Keys鍵盤', milestoneTag: '理想物品', completedDate: '', dateDisplay: '', ageAtCompletion: null },
+  { id: 'arch_official_43', catalogOrder: 43, dimensionId: 'dim_lifestyle', title: '擁有羅技POP Mouse', milestoneTag: '理想物品', completedDate: '', dateDisplay: '', ageAtCompletion: null },
+  { id: 'arch_official_44', catalogOrder: 44, dimensionId: 'dim_lifestyle', title: '購入iPhone 14', milestoneTag: '科技生活', completedDate: '', dateDisplay: '', ageAtCompletion: null },
+  { id: 'arch_official_45', catalogOrder: 45, dimensionId: 'dim_lifestyle', title: '擁有電動牙刷', milestoneTag: '生活品質', completedDate: '', dateDisplay: '', ageAtCompletion: null },
+  { id: 'arch_official_46', catalogOrder: 46, dimensionId: 'dim_lifestyle', title: '擁有冰壩杯', milestoneTag: '生活品質', completedDate: '', dateDisplay: '', ageAtCompletion: null },
+  { id: 'arch_official_47', catalogOrder: 47, dimensionId: 'dim_lifestyle', title: '購入舒適的辦公椅', milestoneTag: '居家生活', completedDate: '', dateDisplay: '', ageAtCompletion: null },
+  { id: 'arch_official_48', catalogOrder: 48, dimensionId: 'dim_lifestyle', title: '擁有電動按摩椅', milestoneTag: '居家生活', completedDate: '', dateDisplay: '', ageAtCompletion: null },
+  { id: 'arch_official_49', catalogOrder: 49, dimensionId: 'dim_lifestyle', title: '更換Samsung Z Fold 8摺疊手機', milestoneTag: '科技生活', completedDate: '2026-11-07', dateDisplay: '', ageAtCompletion: 30 },
+  // 內在成長與精神富足 (50–56)
+  { id: 'arch_official_50', catalogOrder: 50, dimensionId: 'dim_wellbeing', title: '度過26歲生日', milestoneTag: '人生紀念', completedDate: '2021-12-10', dateDisplay: '', ageAtCompletion: 26 },
+  { id: 'arch_official_51', catalogOrder: 51, dimensionId: 'dim_wellbeing', title: '度過28歲生日', milestoneTag: '人生紀念', completedDate: '2023-12-10', dateDisplay: '', ageAtCompletion: 28 },
+  { id: 'arch_official_52', catalogOrder: 52, dimensionId: 'dim_wellbeing', title: '度過30歲生日', milestoneTag: '人生紀念', completedDate: '2025-12-10', dateDisplay: '', ageAtCompletion: 30 },
+  { id: 'arch_official_53', catalogOrder: 53, dimensionId: 'dim_wellbeing', title: '開始練習冥想', milestoneTag: '自我覺察', completedDate: '2026', dateDisplay: '', ageAtCompletion: 30 },
+  { id: 'arch_official_54', catalogOrder: 54, dimensionId: 'dim_wellbeing', title: '迎來31歲生日，重新定義人生計年方式', milestoneTag: '人生紀念', completedDate: '2026-12-10', dateDisplay: '', ageAtCompletion: 31 },
+  { id: 'arch_official_55', catalogOrder: 55, dimensionId: 'dim_wellbeing', title: '確立作家、分享講者、鋼琴、瑜珈四大人生發展方向', milestoneTag: '人生願景', completedDate: '2026-12', dateDisplay: '', ageAtCompletion: 31 },
+  { id: 'arch_official_56', catalogOrder: 56, dimensionId: 'dim_wellbeing', title: '建立Life Blueprint人生藍圖', milestoneTag: '自我探索', completedDate: '2026-12', dateDisplay: '', ageAtCompletion: 31, isLifeFirst: true, lifeFirstTag: '個人人生戰略系統啟程' },
+];
+
+function applyOfficialArchiveData(state) {
+  if (!state) return { addedCount: 0, skippedCount: 0, totalOfficial: OFFICIAL_ARCHIVE_DATA.length };
+  if (!Array.isArray(state.archive)) state.archive = [];
+
+  const existingIds = new Set(state.archive.map((a) => a && a.id).filter(Boolean));
+  const existingKeys = new Set(
+    state.archive
+      .filter(Boolean)
+      .map((a) => `${a.dimensionId || ''}::${String(a.title || '').trim().toLowerCase()}`)
+  );
+
+  let addedCount = 0;
+  let skippedCount = 0;
+
+  for (const raw of OFFICIAL_ARCHIVE_DATA) {
+    const key = `${raw.dimensionId}::${String(raw.title).trim().toLowerCase()}`;
+    if (existingIds.has(raw.id) || existingKeys.has(key)) {
+      skippedCount++;
+      continue;
+    }
+    state.archive.push({
+      id: raw.id,
+      goalId: '',
+      catalogOrder: raw.catalogOrder,
+      dimensionId: raw.dimensionId,
+      title: raw.title,
+      completedDate: raw.completedDate || '',
+      dateDisplay: raw.dateDisplay || '',
+      ageAtCompletion: raw.ageAtCompletion !== undefined ? raw.ageAtCompletion : null,
+      isLifeFirst: Boolean(raw.isLifeFirst),
+      lifeFirstTag: raw.lifeFirstTag || '',
+      milestoneTag: raw.milestoneTag || '',
+      beforeAfter: raw.beforeAfter ? { ...raw.beforeAfter } : { metric: '', before: '', after: '' },
+      reflection: '',
+      photos: [],
+      isDemo: false,
+    });
+    existingIds.add(raw.id);
+    existingKeys.add(key);
+    addedCount++;
+  }
+
+  state.importedPacks = {
+    ...(state.importedPacks || {}),
+    lifeArchiveOfficial56: true,
+  };
+  return { addedCount, skippedCount, totalOfficial: OFFICIAL_ARCHIVE_DATA.length };
 }
 
 const JOURNAL_MONTH_META = [
@@ -8562,6 +8736,8 @@ function createDemoState() {
   base.annualBlueprints = [bpCur, bpNext];
   // Populate official 2026 Year at a Glance records while keeping bpCur.isDemo = true so clear-demo-data cleanly resets demo habits/mandala while preserving all 90 official glance entries
   applyOfficial2026GlanceData(base, { overwriteExisting: true, preserveDemoFlag: true });
+  // Populate all 56 permanent official Life Archive achievements (isDemo = false so clear-demo-data always preserves them)
+  applyOfficialArchiveData(base);
   return base;
 }
 
@@ -8763,17 +8939,26 @@ const StorageEngine = {
       }
     }
 
+    if (!Array.isArray(s.archive)) s.archive = [];
+    if (!Array.isArray(s.recycleBin)) s.recycleBin = [];
+
+    if (prevVersion < 9 && !s.importedPacks.lifeArchiveOfficial56) {
+      const archRes = applyOfficialArchiveData(s);
+      s._justImportedOfficialArchive = archRes;
+      if (s.syncMeta) {
+        s.syncMeta.updatedAt = new Date().toISOString();
+      }
+    }
+
     if (prevVersion < DB_SCHEMA_VERSION) {
       s.migrationLog = Array.isArray(s.migrationLog) ? s.migrationLog : [];
       s.migrationLog.push({
         version: DB_SCHEMA_VERSION,
         date: new Date().toISOString(),
-        note: `Migrated data schema from v${prevVersion} to v${DB_SCHEMA_VERSION} (Imported official 2026 Year at a Glance records & monthly themes non-destructively)`,
+        note: `Migrated data schema from v${prevVersion} to v${DB_SCHEMA_VERSION} (Imported official 56-item Life Archive museum records non-destructively)`,
       });
       s.schemaVersion = DB_SCHEMA_VERSION;
     }
-    if (!Array.isArray(s.archive)) s.archive = [];
-    if (!Array.isArray(s.recycleBin)) s.recycleBin = [];
     if (!s.syncConfig) {
       s.syncConfig = { provider: 'supabase', enabled: true };
     }
@@ -9960,17 +10145,26 @@ const ChartRenderer = {
   },
 
   /**
-   * Archive Yearly Bar Chart
+   * Archive Yearly Bar Chart (separates undated entries into a dedicated 待補日期 bar)
    */
   renderArchiveBarChart(archiveEntries) {
     const counts = new Map();
+    let undatedCount = 0;
     for (const a of archiveEntries) {
-      const y = a.completedDate ? Number(String(a.completedDate).slice(0, 4)) : new Date().getFullYear();
-      counts.set(y, (counts.get(y) || 0) + 1);
+      const y = typeof getArchiveYear === 'function'
+        ? getArchiveYear(a)
+        : (a.completedDate && /^\d{4}/.test(String(a.completedDate)) ? Number(String(a.completedDate).slice(0, 4)) : null);
+      if (y === null) undatedCount++;
+      else counts.set(y, (counts.get(y) || 0) + 1);
     }
-    const years = Array.from(counts.keys()).sort((a, b) => a - b);
-    if (years.length === 0) return '';
-    const maxV = Math.max(3, ...Array.from(counts.values()));
+    const buckets = Array.from(counts.keys())
+      .sort((a, b) => a - b)
+      .map((y) => ({ key: String(y), label: String(y), count: counts.get(y), undated: false }));
+    if (undatedCount > 0) {
+      buckets.push({ key: 'undated', label: '待補日期', count: undatedCount, undated: true });
+    }
+    if (buckets.length === 0) return '';
+    const maxV = Math.max(3, ...buckets.map((b) => b.count));
     const w = 520;
     const h = 150;
     const padL = 24;
@@ -9979,19 +10173,22 @@ const ChartRenderer = {
     const padB = 28;
     const plotW = w - padL - padR;
     const plotH = h - padT - padB;
-    const slotW = plotW / years.length;
+    const slotW = plotW / buckets.length;
     const barW = Math.min(44, slotW * 0.52);
 
-    const bars = years.map((y, idx) => {
-      const c = counts.get(y);
-      const bh = (c / maxV) * plotH;
+    const bars = buckets.map((b, idx) => {
+      const bh = (b.count / maxV) * plotH;
       const x = padL + idx * slotW + (slotW - barW) / 2;
       const yPos = padT + plotH - bh;
+      const fill = b.undated ? '#9AA5B4' : '#C5AC85';
+      const tip = b.undated
+        ? `待補日期：共 ${b.count} 筆成就（可點篩選逐筆補上完成時間）`
+        : `${b.label} 年度：共典藏 ${b.count} 筆人生成就`;
       return `
-        <g class="archive-bar-group" style="cursor:pointer" data-tooltip="${y} 年度：共典藏 ${c} 筆人生成就">
-          <rect class="archive-bar-rect" style="animation-delay:${idx * 65}ms" x="${x.toFixed(1)}" y="${yPos.toFixed(1)}" width="${barW.toFixed(1)}" height="${bh.toFixed(1)}" rx="6" fill="#C5AC85" opacity="0.82"/>
-          <text x="${(x + barW / 2).toFixed(1)}" y="${(yPos - 6).toFixed(1)}" text-anchor="middle" font-size="11" font-weight="600" fill="#30343B">${c}</text>
-          <text x="${(x + barW / 2).toFixed(1)}" y="${(h - 8).toFixed(1)}" text-anchor="middle" font-size="11" fill="#5B616B">${y}</text>
+        <g class="archive-bar-group" style="cursor:pointer" data-tooltip="${tip}">
+          <rect class="archive-bar-rect" style="animation-delay:${idx * 65}ms" x="${x.toFixed(1)}" y="${yPos.toFixed(1)}" width="${barW.toFixed(1)}" height="${bh.toFixed(1)}" rx="6" fill="${fill}" opacity="${b.undated ? '0.68' : '0.86'}"/>
+          <text x="${(x + barW / 2).toFixed(1)}" y="${(yPos - 6).toFixed(1)}" text-anchor="middle" font-size="11" font-weight="600" fill="#30343B">${b.count}</text>
+          <text x="${(x + barW / 2).toFixed(1)}" y="${(h - 8).toFixed(1)}" text-anchor="middle" font-size="${b.undated ? '10' : '11'}" fill="${b.undated ? '#76808E' : '#5B616B'}">${b.label}</text>
         </g>
       `;
     }).join('');
@@ -10363,10 +10560,11 @@ const ViewsMain = {
     const monthlyFocus = state.goals
       .filter((g) => g.isMonthlyFocus && g.status !== 'archived')
       .slice(0, 3);
-    const recentArchive = (state.archive || []).slice(0, 4);
+    const sortedArchive = sortArchiveEntries(state.archive || []);
+    const recentArchive = sortedArchive.slice(0, 4);
 
     // Mini timeline snippets (Past / Present / Future)
-    const pastPreview = (state.archive || []).slice(0, 2);
+    const pastPreview = sortedArchive.slice(0, 2);
     const presentPreview = state.goals.filter((g) => g.status === 'in_progress').slice(0, 2);
     const futurePreview = state.goals.filter((g) => g.status === 'dreaming' || (g.targetYear && Number(g.targetYear) > currentYear && g.status !== 'completed' && g.status !== 'archived')).slice(0, 2);
 
@@ -10563,7 +10761,7 @@ const ViewsMain = {
                         <div class="dim-progress-row" style="padding:7px 10px;background:var(--bg)" data-action="navigate" data-page="archive">
                           <div style="display:flex;align-items:center;justify-content:space-between;gap:8px">
                             <span style="font-size:0.85rem;font-weight:500">${icon('award', 14)} ${escapeHtml(a.title)}</span>
-                            <span class="num" style="font-size:0.75rem;color:var(--text-muted);white-space:nowrap">${escapeHtml(a.completedDate)} · ${a.ageAtCompletion ?? '—'} 歲</span>
+                            <span class="num" style="font-size:0.75rem;color:var(--text-muted);white-space:nowrap">${escapeHtml(getArchiveDateDisplay(a))}${a.ageAtCompletion !== null && a.ageAtCompletion !== undefined ? ` · ${a.ageAtCompletion} 歲` : ''}</span>
                           </div>
                           ${a.beforeAfter?.after ? `<div style="font-size:0.74rem;color:${escapeHtml(d?.color || 'var(--primary)')}">${escapeHtml(a.beforeAfter.metric || '成果')}：${escapeHtml(a.beforeAfter.before)} → ${escapeHtml(a.beforeAfter.after)}</div>` : ''}
                         </div>
@@ -10741,7 +10939,7 @@ const ViewsMain = {
               ${pastPreview.length ? pastPreview.map((a) => `
                 <div style="padding:8px 10px;background:var(--card);border-radius:8px;border:1px solid var(--border);font-size:0.82rem;cursor:pointer" data-action="navigate" data-page="archive">
                   <div style="font-weight:500">${escapeHtml(a.title)}</div>
-                  <div style="font-size:0.73rem;color:var(--text-muted)">${escapeHtml(a.completedDate)} · ${a.ageAtCompletion ?? '—'} 歲</div>
+                  <div style="font-size:0.73rem;color:var(--text-muted)">${escapeHtml(getArchiveDateDisplay(a))}${a.ageAtCompletion !== null && a.ageAtCompletion !== undefined ? ` · ${a.ageAtCompletion} 歲` : ''}</div>
                 </div>
               `).join('') : `<div style="font-size:0.8rem;color:var(--text-muted)">尚無過去紀錄</div>`}
             </div>
@@ -11016,8 +11214,8 @@ const ViewsMain = {
     // Build unified items for Past, Present, Future
     const pastItems = [];
     const archivedGoalIds = new Set();
-    for (const a of (state.archive || [])) {
-      const y = a.completedDate ? Number(String(a.completedDate).slice(0, 4)) : currentYear;
+    for (const a of sortArchiveEntries(state.archive || [])) {
+      const y = getArchiveYear(a);
       if (a.goalId) archivedGoalIds.add(a.goalId);
       pastItems.push({
         kind: 'archive',
@@ -11025,10 +11223,11 @@ const ViewsMain = {
         goalId: a.goalId,
         title: a.title,
         dimensionId: a.dimensionId,
+        milestoneTag: a.milestoneTag || '',
         status: 'completed',
         year: y,
-        date: a.completedDate,
-        age: a.ageAtCompletion ?? calculateAgeForYear(state.profile.birthdate, y),
+        date: getArchiveDateDisplay(a),
+        age: a.ageAtCompletion !== null && a.ageAtCompletion !== undefined ? a.ageAtCompletion : (y !== null ? calculateAgeForYear(state.profile.birthdate, y) : null),
         subtitle: a.reflection || '',
         beforeAfter: a.beforeAfter,
         isLifeFirst: a.isLifeFirst,
@@ -11134,14 +11333,18 @@ const ViewsMain = {
     const upcomingMs = getUpcomingMilestones(state, todayISO(), 5);
 
     const renderPastSection = () => {
-      // Group past items by year
+      // Group past items by numeric year descending, with undated items neatly at the bottom
       const byYear = new Map();
       for (const item of filteredPast) {
-        const y = item.year || '未記年份';
+        const y = item.year !== null && item.year !== undefined ? Number(item.year) : 'undated';
         if (!byYear.has(y)) byYear.set(y, []);
         byYear.get(y).push(item);
       }
-      const sortedYears = Array.from(byYear.keys()).sort((a, b) => Number(b) - Number(a));
+      const sortedYears = Array.from(byYear.keys()).sort((a, b) => {
+        if (a === 'undated') return 1;
+        if (b === 'undated') return -1;
+        return Number(b) - Number(a);
+      });
       return `
         <section style="margin-bottom:30px">
           <div class="card-header">
@@ -11155,12 +11358,13 @@ const ViewsMain = {
             ? `<div class="empty-state">尚無符合條件的過去紀錄。</div>`
             : `<div class="timeline-spine">
                 ${sortedYears.map((y) => {
-                  const ageAtY = calculateAgeForYear(state.profile.birthdate, y);
-                  const bp = pastReviews.find((b) => Number(b.year) === Number(y));
+                  const isUndated = y === 'undated';
+                  const ageAtY = isUndated ? null : calculateAgeForYear(state.profile.birthdate, y);
+                  const bp = isUndated ? null : pastReviews.find((b) => Number(b.year) === Number(y));
                   return `
                     <div class="timeline-group-header">
-                      <span class="timeline-group-dot" style="border-color:var(--gold)"></span>
-                      <span class="timeline-year-badge num">${escapeHtml(y)} 年</span>
+                      <span class="timeline-group-dot" style="border-color:${isUndated ? '#9AA5B4' : 'var(--gold)'}"></span>
+                      <span class="timeline-year-badge num">${isUndated ? '待補日期' : `${escapeHtml(y)} 年`}</span>
                       ${ageAtY !== null ? `<span class="timeline-age-pill num">${ageAtY} 歲</span>` : ''}
                     </div>
                     ${bp ? `
@@ -11181,11 +11385,12 @@ const ViewsMain = {
                           <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:6px">
                             <div style="display:flex;align-items:center;gap:7px;flex-wrap:wrap">
                               <span class="badge badge-dim" style="--dim-color:${escapeHtml(dim?.color || '#526D82')}">${escapeHtml(dim?.zh || '')}</span>
+                              ${item.milestoneTag ? `<span class="badge" style="background:var(--sage-soft);color:#4A6B51">${escapeHtml(item.milestoneTag)}</span>` : ''}
                               <span class="badge ${isAdj ? 'badge-status-archived' : 'badge-status-completed'}">${isAdj ? '已調整／封存' : '已完成成就'}</span>
                               ${item.isLifeFirst ? `<span class="badge" style="background:var(--gold-soft);color:#7D6239">✦ 重大人生第一次</span>` : ''}
                               ${item.isDemo ? `<span class="demo-tag">示範</span>` : ''}
                             </div>
-                            <span class="num" style="font-size:0.78rem;color:var(--text-muted)">${escapeHtml(item.date || '')}${item.age !== null ? ` · ${item.age} 歲` : ''}</span>
+                            <span class="num" style="font-size:0.78rem;color:var(--text-muted)">${escapeHtml(item.date || '')}${item.age !== null && item.age !== undefined ? ` · ${item.age} 歲` : ''}</span>
                           </div>
                           <h3 style="font-size:1.02rem;margin-bottom:4px">${escapeHtml(item.title)}</h3>
                           ${item.beforeAfter?.after ? `<div style="font-size:0.81rem;color:var(--primary);margin-bottom:4px">${escapeHtml(item.beforeAfter.metric)}：${escapeHtml(item.beforeAfter.before)} → <strong>${escapeHtml(item.beforeAfter.after)}</strong></div>` : ''}
@@ -12105,15 +12310,23 @@ const ViewsSecondary = {
   renderLifeArchive(state, ui) {
     const filterYear = ui.archFilterYear || 'all';
     const filterDim = ui.archFilterDim || 'all';
+    const filterSearch = String(ui.archFilterSearch || '').trim().toLowerCase();
     const onlyFirsts = !!ui.archOnlyFirsts;
 
-    const allArchive = (state.archive || []).slice().sort((a, b) => String(b.completedDate || '').localeCompare(String(a.completedDate || '')));
-    const years = Array.from(new Set(allArchive.map((a) => a.completedDate ? String(a.completedDate).slice(0, 4) : ''))).filter(Boolean).sort((a, b) => Number(b) - Number(a));
+    const allArchive = sortArchiveEntries(state.archive || []);
+    const years = Array.from(new Set(allArchive.map((a) => getArchiveYear(a)).filter((y) => y !== null))).sort((a, b) => b - a);
+    const undatedCount = allArchive.filter((a) => getArchiveYear(a) === null).length;
 
     const filtered = allArchive.filter((a) => {
-      if (filterYear !== 'all' && !String(a.completedDate || '').startsWith(filterYear)) return false;
+      const y = getArchiveYear(a);
+      if (filterYear === 'undated' && y !== null) return false;
+      if (filterYear !== 'all' && filterYear !== 'undated' && String(y || '') !== String(filterYear)) return false;
       if (filterDim !== 'all' && a.dimensionId !== filterDim) return false;
       if (onlyFirsts && !a.isLifeFirst) return false;
+      if (filterSearch) {
+        const hay = `${a.title || ''} ${a.milestoneTag || ''} ${a.lifeFirstTag || ''} ${a.reflection || ''} ${getArchiveDateDisplay(a)}`.toLowerCase();
+        if (!hay.includes(filterSearch)) return false;
+      }
       return true;
     });
 
@@ -12139,7 +12352,7 @@ const ViewsSecondary = {
             <div class="kpi-card">
               <div class="kpi-label"><span>永久典藏成就</span>${icon('award', 16)}</div>
               <div class="kpi-value num">${allArchive.length}</div>
-              <div class="kpi-sub">獨立快照保存</div>
+              <div class="kpi-sub">${undatedCount > 0 ? `含 ${undatedCount} 筆待補日期` : '獨立快照保存'}</div>
             </div>
             <div class="kpi-card">
               <div class="kpi-label"><span>重大人生第一次</span>${icon('sparkles', 16)}</div>
@@ -12160,9 +12373,11 @@ const ViewsSecondary = {
         </section>
 
         <div class="filter-bar">
+          <input type="search" class="input" style="max-width:240px;flex:1 1 180px" placeholder="搜尋成就、子分類或心得..." value="${escapeHtml(ui.archFilterSearch || '')}" data-action="arch-filter-search"/>
           <select class="select" data-action="arch-filter-year">
-            <option value="all" ${filterYear === 'all' ? 'selected' : ''}>全部年份</option>
-            ${years.map((y) => `<option value="${y}" ${filterYear === y ? 'selected' : ''}>${y} 年</option>`).join('')}
+            <option value="all" ${filterYear === 'all' ? 'selected' : ''}>全部年份（${allArchive.length} 筆）</option>
+            ${years.map((y) => `<option value="${y}" ${String(filterYear) === String(y) ? 'selected' : ''}>${y} 年</option>`).join('')}
+            ${undatedCount > 0 ? `<option value="undated" ${filterYear === 'undated' ? 'selected' : ''}>待補日期（${undatedCount} 筆）</option>` : ''}
           </select>
           <select class="select" data-action="arch-filter-dim">
             <option value="all" ${filterDim === 'all' ? 'selected' : ''}>全部人生維度</option>
@@ -12178,20 +12393,23 @@ const ViewsSecondary = {
           : `<div style="display:flex;flex-direction:column;gap:18px">
               ${filtered.map((a) => {
                 const dim = state.dimensions.find((d) => d.id === a.dimensionId);
+                const dateLabel = getArchiveDateDisplay(a);
+                const isUndated = getArchiveYear(a) === null;
                 return `
                   <article class="museum-card" style="--dim-color:${escapeHtml(dim?.color || '#2B5F8C')}">
                     <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap">
                       <div>
                         <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:6px">
                           <span class="badge badge-dim" style="--dim-color:${escapeHtml(dim?.color || '#2B5F8C')}">${icon(dim?.icon || 'award', 12)} ${escapeHtml(dim?.zh || '人生維度')}</span>
-                          ${a.isLifeFirst ? `<span class="badge" style="background:var(--gold-soft);color:#7D6239">✦ 重大人生第一次${a.lifeFirstTag ? `：${escapeHtml(a.lifeFirstTag)}` : ''}</span>` : ''}
                           ${a.milestoneTag ? `<span class="badge" style="background:var(--sage-soft);color:#4A6B51">${escapeHtml(a.milestoneTag)}</span>` : ''}
+                          ${a.isLifeFirst ? `<span class="badge" style="background:var(--gold-soft);color:#7D6239">✦ 重大人生第一次${a.lifeFirstTag ? `：${escapeHtml(a.lifeFirstTag)}` : ''}</span>` : ''}
+                          ${isUndated ? `<span class="badge" style="background:rgba(196,131,29,0.12);color:#9A6712">待補日期</span>` : ''}
                           ${a.isDemo ? `<span class="demo-tag">示範</span>` : ''}
                         </div>
                         <h3 style="font-size:1.16rem">${escapeHtml(a.title)}</h3>
                       </div>
                       <div style="text-align:right">
-                        <div class="en-title num" style="font-size:1.05rem;font-weight:600;color:var(--primary)">${escapeHtml(a.completedDate || '未記日期')}</div>
+                        <div class="en-title num" style="font-size:1.02rem;font-weight:600;color:${isUndated ? 'var(--text-muted)' : 'var(--primary)'}">${escapeHtml(dateLabel)}</div>
                         <div class="num" style="font-size:0.78rem;color:var(--text-muted)">當時年齡：${a.ageAtCompletion !== null && a.ageAtCompletion !== undefined ? `${a.ageAtCompletion} 歲` : '—'}</div>
                       </div>
                     </div>
@@ -12216,7 +12434,7 @@ const ViewsSecondary = {
                     ` : ''}
 
                     <div style="display:flex;justify-content:flex-end;gap:6px;padding-top:8px;border-top:1px solid var(--bg-subtle)">
-                      <button class="btn btn-ghost btn-sm" data-action="edit-archive" data-id="${escapeHtml(a.id)}">${icon('edit', 13)} 補充照片與心得</button>
+                      <button class="btn btn-ghost btn-sm" data-action="edit-archive" data-id="${escapeHtml(a.id)}">${icon('edit', 13)} ${isUndated ? '補上日期與心得' : '編輯日期、照片與心得'}</button>
                       <button class="btn btn-ghost btn-sm" style="color:var(--danger)" data-action="delete-archive" data-id="${escapeHtml(a.id)}">${icon('trash', 13)} 移至回收桶</button>
                     </div>
                   </article>
@@ -12299,14 +12517,14 @@ const ViewsSecondary = {
               <div><span style="color:var(--text-muted)">儲存引擎</span><div style="font-weight:600">${escapeHtml(StorageEngine.backend)}</div></div>
               <div><span style="color:var(--text-muted)">資料庫架構版本</span><div class="num" style="font-weight:600">Schema v${state.schemaVersion || DB_SCHEMA_VERSION}</div></div>
               <div><span style="color:var(--text-muted)">最近自動儲存</span><div class="num" style="font-weight:600">${escapeHtml(savedTime)}</div></div>
-              <div><span style="color:var(--text-muted)">資料量估算</span><div class="num" style="font-weight:600">約 ${approxKB} KB（${state.goals.filter((g) => g.status !== 'archived').length} 目標）</div></div>
+              <div><span style="color:var(--text-muted)">資料量估算</span><div class="num" style="font-weight:600">約 ${approxKB} KB（${state.goals.filter((g) => g.status !== 'archived').length} 目標 · ${(state.archive || []).length} 成就）</div></div>
             </div>
 
             <div style="padding:14px;border-radius:12px;background:rgba(197,172,133,0.12);border:1px solid rgba(197,172,133,0.4)">
-              <div style="font-weight:600;font-size:0.9rem;margin-bottom:4px">示範資料控制</div>
+              <div style="font-weight:600;font-size:0.9rem;margin-bottom:4px">示範資料控制與正式資料導入</div>
               <p style="font-size:0.8rem;color:var(--text-secondary);margin-bottom:10px">
                 ${demoCount > 0
-                  ? `目前資料庫包含 ${demoCount} 筆標記為「示範」的範例資料（含「成為作家」示範專案）。清除時僅會移除示範資料，保留您自行建立的所有紀錄。`
+                  ? `目前資料庫包含 ${demoCount} 筆標記為「示範」的範例資料（含「成為作家」示範專案）。清除時僅會移除示範資料，保留您自行建立與正式導入的所有紀錄。`
                   : '目前資料庫已不含示範資料，完全為您的個人真實紀錄。'}
               </p>
               <div style="display:flex;gap:8px;flex-wrap:wrap">
@@ -12314,6 +12532,7 @@ const ViewsSecondary = {
                   ? `<button class="btn btn-gold btn-sm" id="btn-settings-clear-demo" data-action="clear-demo-data">${icon('trash', 14)} 一鍵清除示範資料</button>`
                   : `<button class="btn btn-secondary btn-sm" data-action="reload-demo-data">${icon('restore', 14)} 重新載入示範資料</button>`}
                 <button class="btn btn-soft btn-sm" id="btn-import-2026-glance" data-action="import-official-2026-glance">${icon('calendar', 14)} 導入／補齊 2026 全年一覽表正式資料</button>
+                <button class="btn btn-soft btn-sm" id="btn-import-official-archive" data-action="import-official-archive">${icon('award', 14)} 導入／補齊 56 筆人生成就正式資料</button>
                 <button class="btn btn-danger btn-sm" data-action="reset-all-blank">清空為全新空白藍圖</button>
               </div>
             </div>
@@ -14422,7 +14641,7 @@ const ViewsJournal = {
   _renderAnnualWrapped(state, bp, year) {
     const annualStats = calculateAnnualCompletion(year, state);
     const totalHabitChecks = getAnnualHabitTotalCheckins(state, bp);
-    const yearArchives = (state.archive || []).filter((a) => String(a.completedDate || '').startsWith(`${year}-`)).length;
+    const yearArchives = (state.archive || []).filter((a) => getArchiveYear(a) === Number(year)).length;
     const wrapped = bp.wrapped || { taste: [], culture: [], footsteps: [], habits: [] };
     const wrappedGroups = [
       { key: 'taste', title: '飲食與味蕾記憶', en: 'LIFESTYLE & TASTE', color: '#C9653B' },
@@ -15461,8 +15680,9 @@ const Modals = {
     const a = isEdit ? entry : {
       title: '',
       dimensionId: state.dimensions[0]?.id || 'dim_career',
-      completedDate: todayISO(),
-      ageAtCompletion: calculateAge(state.profile.birthdate),
+      completedDate: '',
+      dateDisplay: '',
+      ageAtCompletion: '',
       isLifeFirst: false,
       lifeFirstTag: '',
       milestoneTag: '',
@@ -15470,6 +15690,9 @@ const Modals = {
       reflection: '',
       photos: [],
     };
+    const isFullISO = /^\d{4}-\d{2}-\d{2}$/.test(String(a.completedDate || '').trim());
+    const exactDateVal = isFullISO ? String(a.completedDate).trim() : '';
+    const textDateVal = String(a.dateDisplay || (!isFullISO ? (a.completedDate || '') : '')).trim();
     const body = `
       <form id="archive-editor-form" data-archive-id="${escapeHtml(a.id || '')}">
         <div class="form-grid">
@@ -15484,16 +15707,20 @@ const Modals = {
             </select>
           </div>
           <div class="form-field">
-            <label class="form-label">完成日期 *</label>
-            <input type="date" class="input" name="completedDate" value="${escapeHtml(a.completedDate || '')}" required/>
+            <label class="form-label">子分類／里程碑標籤</label>
+            <input type="text" class="input" name="milestoneTag" value="${escapeHtml(a.milestoneTag || '')}" placeholder="如：職涯晉升、婚姻里程碑、登山冒險"/>
           </div>
           <div class="form-field">
-            <label class="form-label">當時年齡</label>
-            <input type="number" class="input" name="ageAtCompletion" value="${escapeHtml(a.ageAtCompletion ?? '')}"/>
+            <label class="form-label">精確完成日期 <span class="form-hint">可留空日後補填</span></label>
+            <input type="date" class="input" name="completedDate" value="${escapeHtml(exactDateVal)}"/>
           </div>
           <div class="form-field">
-            <label class="form-label">里程碑標籤</label>
-            <input type="text" class="input" name="milestoneTag" value="${escapeHtml(a.milestoneTag || '')}"/>
+            <label class="form-label">部分日期／時間備註 <span class="form-hint">選填</span></label>
+            <input type="text" class="input" name="completedDateText" value="${escapeHtml(textDateVal)}" placeholder="如：2024-04、2026、2025或更早"/>
+          </div>
+          <div class="form-field">
+            <label class="form-label">當時年齡 <span class="form-hint">留空依日期自動推算</span></label>
+            <input type="number" class="input" name="ageAtCompletion" value="${escapeHtml(a.ageAtCompletion ?? '')}" placeholder="選填"/>
           </div>
           <div class="form-field full">
             <div class="form-grid" style="grid-template-columns:repeat(3,1fr)">
@@ -17160,6 +17387,7 @@ const App = {
     mandalaDimId: null,
     archFilterYear: 'all',
     archFilterDim: 'all',
+    archFilterSearch: '',
     archOnlyFirsts: false,
     mobileMoreOpen: false,
     fabOpen: false,
@@ -17216,11 +17444,15 @@ const App = {
     this.bindGlobalEvents();
     MotionEngine.init(this);
     const autoImportInfo = this.state._justImported2026Glance || null;
-    if (autoImportInfo) {
-      delete this.state._justImported2026Glance;
-    }
+    if (autoImportInfo) delete this.state._justImported2026Glance;
+    const autoArchiveInfo = this.state._justImportedOfficialArchive || null;
+    if (autoArchiveInfo) delete this.state._justImportedOfficialArchive;
     this.render('init');
-    if (autoImportInfo && autoImportInfo.addedDays > 0) {
+    if (autoArchiveInfo && autoArchiveInfo.addedCount > 0 && autoImportInfo && autoImportInfo.addedDays > 0) {
+      this.toast(`已自動導入 2026 全年一覽表（${autoImportInfo.addedDays} 筆）與人生成就博物館（${autoArchiveInfo.addedCount} 筆）正式資料！`);
+    } else if (autoArchiveInfo && autoArchiveInfo.addedCount > 0) {
+      this.toast(`已自動導入 ${autoArchiveInfo.addedCount} 筆人生成就博物館正式資料！`);
+    } else if (autoImportInfo && autoImportInfo.addedDays > 0) {
       this.toast(`已自動導入 2026 全年一覽表正式資料（共 ${autoImportInfo.addedDays} 筆紀錄與月主題）！`);
     }
 
@@ -17230,10 +17462,14 @@ const App = {
       if (res.action === 'pulled' && res.state) {
         const pullImportInfo = res.state._justImported2026Glance || null;
         if (pullImportInfo) delete res.state._justImported2026Glance;
+        const pullArchiveInfo = res.state._justImportedOfficialArchive || null;
+        if (pullArchiveInfo) delete res.state._justImportedOfficialArchive;
         this.state = res.state;
         await StorageEngine.saveState(this.state);
         this.render('update');
-        if (pullImportInfo && pullImportInfo.addedDays > 0) {
+        if (pullArchiveInfo && pullArchiveInfo.addedCount > 0) {
+          this.toast(`已同步雲端並自動導入 ${pullArchiveInfo.addedCount} 筆人生成就博物館正式資料！`);
+        } else if (pullImportInfo && pullImportInfo.addedDays > 0) {
           this.toast(`已同步雲端並導入 2026 全年一覽表正式資料（${pullImportInfo.addedDays} 筆）！`);
         } else {
           this.toast('已從雲端載入最新跨裝置資料');
@@ -18238,7 +18474,7 @@ const App = {
         this.saveMandalaField(el, 'centerSubtitle', { immediate: false });
       } else if (action === 'update-mandala-slot-text') {
         this.saveMandalaSlotInput(el, { immediate: false });
-      } else if (['dim-filter-search', 'tl-filter-year', 'tl-filter-age'].includes(action)) {
+      } else if (['dim-filter-search', 'tl-filter-year', 'tl-filter-age', 'arch-filter-search'].includes(action)) {
         this.handleChangeAction(action, el);
       } else if (action === 'update-dim-satisfaction') {
         const d = this.state.dimensions.find((x) => x.id === el.dataset.id);
@@ -19449,7 +19685,7 @@ const App = {
             }
 
             this.ui.selectedProjectId = null;
-            this.persist('已清除所有示範資料，並完整保留 2026 全年一覽表正式資料！');
+            this.persist('已清除所有示範資料，並完整保留 2026 全年一覽表與人生成就博物館正式資料！');
             this.render();
           },
           { confirmText: '清除示範資料' }
@@ -19468,6 +19704,22 @@ const App = {
           : `2026 全年一覽表 ${res.totalOfficialDays} 筆正式資料皆已完整保留，未覆蓋您的手動修改。`;
         this.persist(msg);
         this.render('flip-open');
+        break;
+      }
+      case 'import-official-archive': {
+        const res = applyOfficialArchiveData(this.state);
+        this.ui.page = 'archive';
+        this.ui.archFilterYear = 'all';
+        this.ui.archFilterDim = 'all';
+        this.ui.archFilterSearch = '';
+        this.ui.archOnlyFirsts = false;
+        const pt = this._getEventCoords(e, el);
+        MotionEngine.burst(pt.x, pt.y, '#C4831D', 18);
+        const msg = res.addedCount > 0
+          ? `已導入／補齊 ${res.addedCount} 筆人生成就博物館正式資料（共 ${res.totalOfficial} 筆清單），並已同步保存！`
+          : `全部 ${res.totalOfficial} 筆人生成就正式資料皆已完整存在，未覆蓋您的手動修改。`;
+        this.persist(msg);
+        this.render();
         break;
       }
       case 'reload-demo-data':
@@ -19951,6 +20203,17 @@ const App = {
         this.ui.archOnlyFirsts = el.checked;
         this.render();
         break;
+      case 'arch-filter-search': {
+        const pos = el.selectionStart ?? el.value.length;
+        this.ui.archFilterSearch = el.value;
+        this.render();
+        const nextInput = document.querySelector('[data-action="arch-filter-search"]');
+        if (nextInput) {
+          nextInput.focus();
+          try { nextInput.setSelectionRange(pos, pos); } catch (_) {}
+        }
+        break;
+      }
       case 'csv-map-change':
         this.csvWizard.mapping[Number(el.dataset.colIdx)] = el.value;
         this.renderModal();
@@ -20437,13 +20700,42 @@ const App = {
       const existing = aid ? this.state.archive.find((a) => a.id === aid) : null;
       let photos = [];
       try { photos = JSON.parse(val('photosJson') || '[]'); } catch (_) {}
+
+      const exactDate = val('completedDate');
+      const textDate = val('completedDateText');
+      let completedDate = '';
+      let dateDisplay = '';
+      if (exactDate && /^\d{4}-\d{2}-\d{2}$/.test(exactDate)) {
+        completedDate = exactDate;
+        dateDisplay = (textDate && textDate !== exactDate && textDate.includes(exactDate)) ? textDate : '';
+      } else if (textDate) {
+        const dm = textDate.match(/^(\d{4}(?:-\d{2}(?:-\d{2})?)?)/);
+        if (dm) {
+          completedDate = dm[1];
+          dateDisplay = textDate === dm[1] ? '' : textDate;
+        } else {
+          completedDate = '';
+          dateDisplay = textDate;
+        }
+      }
+
+      const rawAge = val('ageAtCompletion');
+      let ageAtCompletion = null;
+      if (rawAge !== '') {
+        ageAtCompletion = Number(rawAge);
+      } else if (/^\d{4}-\d{2}-\d{2}$/.test(completedDate)) {
+        ageAtCompletion = calculateAge(this.state.profile.birthdate, completedDate);
+      }
+
       const payload = {
         id: existing ? existing.id : uid('arch'),
         goalId: existing?.goalId || '',
+        catalogOrder: existing?.catalogOrder,
         dimensionId: val('dimensionId'),
         title: val('title'),
-        completedDate: val('completedDate'),
-        ageAtCompletion: val('ageAtCompletion') !== '' ? Number(val('ageAtCompletion')) : null,
+        completedDate,
+        dateDisplay,
+        ageAtCompletion,
         isLifeFirst: fd.get('isLifeFirst') === 'on',
         lifeFirstTag: val('lifeFirstTag'),
         milestoneTag: val('milestoneTag'),
